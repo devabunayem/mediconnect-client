@@ -64,6 +64,9 @@ export interface Appointment {
   consultationFee: number;
   status: "Pending" | "Confirmed" | "In-Progress" | "Completed" | "Cancelled";
   paymentStatus: "Paid" | "Unpaid";
+  patientName?: string;
+  patientPhone?: string;
+  visitType?: "First Consultation" | "Regular Follow-up" | "Urgent Assessment";
   symptoms?: string;
   attendanceMarked: boolean;
   prescription?: string;
