@@ -94,7 +94,6 @@ export default function HomePage() {
   const [featuredDoctors, setFeaturedDoctors] = useState<AuthUser[]>([]);
   const [loading, setLoading] = useState(true);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
-  const [hoveredDept, setHoveredDept] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -162,63 +161,36 @@ export default function HomePage() {
                 />
               ))
             ) : departments.length > 0 ? (
-              departments.map((dept) => {
-                const isHovered = hoveredDept === dept._id;
-                return (
-                  <Link
-                    key={dept._id}
-                    href={`/doctors?department=${encodeURIComponent(dept.name)}`}
-                    onMouseEnter={() => setHoveredDept(dept._id)}
-                    onMouseLeave={() => setHoveredDept(null)}
-                    className={`mc-bento-card group relative isolate flex flex-col justify-between overflow-hidden p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-18px_rgba(18,86,216,0.55)] ${
-                      isHovered ? "!border-[#1256D8] !bg-[#1256D8]" : ""
-                    }`}
-                  >
-                    {isHovered && <CobaltField className="mc-hero-field" />}
-                    <div className="relative z-10">
-                      <div className="flex items-center justify-between">
-                        <span
-                          className={`flex h-10 w-10 items-center justify-center rounded-xl transition ${
-                            isHovered
-                              ? "border border-white/25 bg-white/15 text-white backdrop-blur-md"
-                              : "bg-[#1256D8]/10 text-[#1256D8] dark:bg-blue-950 dark:text-blue-400"
-                          }`}
-                        >
-                          <DepartmentAnimatedIcon
-                            department={dept.name}
-                            className="h-5 w-5"
-                          />
-                        </span>
-                        <span
-                          className={`mc-mini-pill transition ${
-                            isHovered
-                              ? "!border-white/30 !bg-white/20 !text-white backdrop-blur-md"
-                              : "opacity-85"
-                          }`}
-                        >
-                          Explore →
-                        </span>
-                      </div>
-                      <h3
-                        className={`mt-5 text-[18px] font-medium tracking-[-0.02em] transition ${
-                          isHovered ? "text-white" : "text-[#0D0D0D] dark:text-white"
-                        }`}
-                      >
-                        {dept.name}
-                      </h3>
-                      <p
-                        className={`mt-1.5 text-[13px] leading-relaxed transition ${
-                          isHovered
-                            ? "text-white/85"
-                            : "text-[#61625E] dark:text-slate-400"
-                        }`}
-                      >
-                        {dept.description}
-                      </p>
+              departments.map((dept) => (
+                <Link
+                  key={dept._id}
+                  href={`/doctors?department=${encodeURIComponent(dept.name)}`}
+                  className="mc-bento-card group relative isolate flex flex-col justify-between overflow-hidden p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-transparent hover:shadow-[0_20px_44px_-18px_rgba(18,86,216,0.55)]"
+                >
+                  <div className="mc-dept-reveal" aria-hidden="true">
+                    <CobaltField className="mc-hero-field" />
+                  </div>
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-transparent bg-[#1256D8]/10 text-[#1256D8] transition-colors duration-300 group-hover:border-white/25 group-hover:bg-white/15 group-hover:text-white dark:bg-blue-950 dark:text-blue-400">
+                        <DepartmentAnimatedIcon
+                          department={dept.name}
+                          className="h-5 w-5"
+                        />
+                      </span>
+                      <span className="mc-mini-pill opacity-85 transition-colors duration-300 group-hover:!border-white/30 group-hover:!bg-white/20 group-hover:!text-white">
+                        Explore →
+                      </span>
                     </div>
-                  </Link>
-                );
-              })
+                    <h3 className="mt-5 text-[18px] font-medium tracking-[-0.02em] text-[#0D0D0D] transition-colors duration-300 group-hover:text-white dark:text-white">
+                      {dept.name}
+                    </h3>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-[#61625E] transition-colors duration-300 group-hover:text-white/85 dark:text-slate-400">
+                      {dept.description}
+                    </p>
+                  </div>
+                </Link>
+              ))
             ) : (
               <div className="mc-bento-card col-span-full p-10 text-center text-sm text-[#61625E]">
                 Start the backend server to load live medical departments from MongoDB.
