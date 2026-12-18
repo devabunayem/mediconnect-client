@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import Background from "./Background";
@@ -433,6 +434,9 @@ function Messenger() {
 }
 
 export default function App() {
+  const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [locationQuery, setLocationQuery] = useState("");
   const [active, setActive] = useState(0);
   const [replay, setReplay] = useState(0);
   const [auto, setAuto] = useState(true);
@@ -501,6 +505,14 @@ export default function App() {
 
   const p = products[active];
 
+  function handleHeroSearch(e) {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    if (searchQuery.trim()) params.set("search", searchQuery.trim());
+    if (locationQuery.trim()) params.set("location", locationQuery.trim());
+    router.push(`/doctors?${params.toString()}`);
+  }
+
   return (
     <main>
       <section className="hero" aria-labelledby="hero-title">
@@ -525,6 +537,28 @@ export default function App() {
               Try AI Assistant
             </Link>
           </div>
+          <form className="hero-search" onSubmit={handleHeroSearch}>
+            <Icon name="search" size={16} />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Specialty, doctor, or symptom..."
+              aria-label="Search specialty or doctor"
+            />
+            <span className="hero-search-sep" aria-hidden="true" />
+            <input
+              type="text"
+              className="hero-search-city"
+              value={locationQuery}
+              onChange={(e) => setLocationQuery(e.target.value)}
+              placeholder="City"
+              aria-label="City"
+            />
+            <button type="submit" className="pill white">
+              Search
+            </button>
+          </form>
         </div>
         <div className="product-preview">
           <div
