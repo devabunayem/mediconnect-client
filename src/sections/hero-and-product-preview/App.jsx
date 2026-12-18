@@ -7,31 +7,31 @@ import { Agent, Desk, HelpCenter, Icon, Workflows } from "./Scenes";
 
 const products = [
   {
-    name: "Help Desk",
+    name: "Care Desk",
     icon: "desk",
-    path: "/help-desk",
-    text: "Answer every channel in one inbox, with AI and your team in the same conversation.",
+    path: "/dashboard/patient",
+    text: "Manage consultations, digital prescriptions, and patient follow-ups in one unified care inbox.",
     duration: 26330,
   },
   {
-    name: "Fibi AI Agent",
+    name: "MediConnect AI",
     icon: "fibi",
-    path: "/ai-agent",
-    text: "Resolve questions and take action for customers from your own docs, at any hour.",
+    path: "/ai-assistant",
+    text: "Analyze patient symptoms, recommend the right department, and match verified specialists 24/7.",
     duration: 27194,
   },
   {
-    name: "Workflows",
+    name: "Slot Workflows",
     icon: "flow",
-    path: "/automation",
-    text: "Route, tag and escalate every conversation by the customer’s account, with AI as a step.",
+    path: "/dashboard/operator",
+    text: "Prevent double-bookings, verify payments, and route appointments to doctors automatically.",
     duration: 14800,
   },
   {
     name: "Help Center",
     icon: "book",
-    path: "/help-center",
-    text: "Publish help articles and API docs in one site, the same content your AI agent answers from.",
+    path: "/contact",
+    text: "Browse patient guides, clinic onboarding docs, and instant AI answers for telehealth care.",
     duration: 14100,
   },
 ];
@@ -444,10 +444,18 @@ export default function App() {
   const [replay, setReplay] = useState(0);
   const [auto, setAuto] = useState(true);
   const [time, setTime] = useState(0);
+  const [highlightStyle, setHighlightStyle] = useState({ left: 0, width: 120 });
   const start = useRef(performance.now());
   const stage = useRef();
   const visible = useRef(true);
   const tabs = useRef([]);
+
+  useEffect(() => {
+    const el = tabs.current[active];
+    if (el) {
+      setHighlightStyle({ left: el.offsetLeft, width: el.offsetWidth });
+    }
+  }, [active]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -506,22 +514,22 @@ export default function App() {
         <Header />
         <div className="hero-copy">
           <h1 id="hero-title">
-            AI support across every channel,
+            Telehealth care across every specialty,
             <br />
-            <span>built for modern software teams</span>
+            <span>built for modern clinics &amp; patients</span>
           </h1>
           <p>
-            The complete support suite for your team and AI. Resolve up to 80% of
-            <br className="desktop-break" /> support with AI and turn every
-            conversation into a product signal.
+            The complete care booking suite for patients, doctors, and AI. Find
+            <br className="desktop-break" /> verified specialists, prevent
+            double-bookings, and get instant AI triage.
           </p>
           <div className="hero-actions">
-            <a className="pill white" href="https://auth.featurebase.app/register">
-              Start for free
-            </a>
-            <a className="pill glass" href="https://www.featurebase.app/demo">
-              Get a demo
-            </a>
+            <Link className="pill white" href="/doctors">
+              Book a Specialist
+            </Link>
+            <Link className="pill glass" href="/ai-assistant">
+              Try AI Assistant
+            </Link>
           </div>
         </div>
         <div className="product-preview">
@@ -533,10 +541,7 @@ export default function App() {
           >
             <div
               className="tab-highlight"
-              style={{
-                left: [0, 131, 278, 412][active],
-                width: [127, 143, 130, 139][active],
-              }}
+              style={highlightStyle}
             />
             {products.map((prod, i) => (
               <button
@@ -580,7 +585,7 @@ export default function App() {
                 <b>{p.name}</b>
                 <p>{p.text}</p>
               </div>
-              <a href={url(p.path)}>Learn more</a>
+              <Link href={url(p.path)}>Learn more</Link>
             </div>
           </div>
         </div>
