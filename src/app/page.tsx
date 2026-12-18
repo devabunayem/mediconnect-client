@@ -19,6 +19,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { CloudShader } from "@/components/ui/cloud-shader";
 import { apiFetch } from "@/lib/api";
 import type { AuthUser, Department } from "@/types/auth";
 
@@ -106,26 +107,15 @@ export default function HomePage() {
     <main className="flex flex-1 flex-col bg-[#FFFFFF] dark:bg-[#1a1a1a]">
       {/* Flat Minimalist Clinical Hero Section (Zero Gradients) */}
       <section className="relative flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-center overflow-hidden border-b border-[#EBEBEB] bg-[#FFFFFF] dark:border-[#303030] dark:bg-[#1a1a1a]">
-        {/* Flat decorative geometric shapes & subtle arc lines */}
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#9EA8B1]/20" />
-        <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#EBEBEB] dark:bg-[#262626]" />
-        <svg
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-40 dark:opacity-15"
-          viewBox="0 0 1440 700"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M420 -40 C 320 260, 480 540, 760 740"
-            stroke="#9EA8B1"
-            strokeWidth="1.2"
-          />
-          <path
-            d="M-40 520 C 140 580, 260 660, 340 740"
-            stroke="#9EA8B1"
-            strokeWidth="1.5"
-          />
-        </svg>
+        <CloudShader
+          className="pointer-events-none !absolute inset-0 h-full w-full"
+          speed={0.8}
+          count={5}
+          cloudColor="#FFFFFF"
+          skyTopColor="#9EA8B1"
+          skyBottomColor="#EBEBEB"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-[#FFFFFF]/45 dark:bg-[#1a1a1a]/75" />
 
         <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:py-12 lg:px-8">
           {/* Left Column */}
@@ -148,7 +138,7 @@ export default function HomePage() {
 
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight text-[#303030] sm:text-5xl lg:text-[54px] dark:text-[#FFFFFF]">
               Healthcare, <br />
-              <span className="text-[#9EA8B1]">Connected</span> to You.
+              <span className="text-[#5C6873] dark:text-[#9EA8B1]">Connected</span> to You.
             </h1>
 
             <p className="mt-4 max-w-lg text-base text-[#303030]/75 sm:text-lg dark:text-[#EBEBEB]/80">
