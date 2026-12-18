@@ -4,6 +4,7 @@ import { Activity, CheckCircle, DollarSign, ShieldAlert, Users } from "lucide-re
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
+import { PageBanner } from "@/components/PageBanner";
 import { useAuth } from "@/context/AuthContext";
 import { apiFetch } from "@/lib/api";
 import type { AuthUser } from "@/types/auth";
@@ -67,8 +68,8 @@ export default function AdminDashboardPage() {
 
   if (loading || !user) {
     return (
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-12">
-        <div className="h-64 animate-pulse rounded-2xl bg-white dark:bg-slate-900" />
+      <main className="flex flex-1 flex-col bg-[#FFFFFF]">
+        <PageBanner eyebrow="ADMIN GOVERNANCE" title="Loading platform console..." />
       </main>
     );
   }
@@ -77,95 +78,111 @@ export default function AdminDashboardPage() {
     analytics?.userCounts?.reduce((acc, item) => acc + item.count, 0) ?? 0;
 
   return (
-    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-12 sm:px-6 lg:px-8">
-      <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-        Admin Governance Dashboard
-      </h1>
-      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-        Verify specialist credentials, monitor platform metrics, and audit transactions.
-      </p>
-
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-[#E6E6E3] bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <DollarSign className="h-4 w-4 text-[#1256D8] dark:text-blue-400" />
-            Total Platform Revenue
-          </div>
-          <p className="mt-2 text-2xl font-bold">
-            ${analytics?.totalPlatformRevenue ?? 0}
-          </p>
-        </div>
-        <div className="rounded-2xl border border-[#E6E6E3] bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <Users className="h-4 w-4 text-[#1256D8] dark:text-blue-400" />
-            Total Registered Users
-          </div>
-          <p className="mt-2 text-2xl font-bold">{totalUsers}</p>
-        </div>
-        <div className="rounded-2xl border border-[#E6E6E3] bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <Activity className="h-4 w-4 text-[#1256D8] dark:text-blue-400" />
-            Active Appointments
-          </div>
-          <p className="mt-2 text-2xl font-bold">{analytics?.activeAppointments ?? 0}</p>
-        </div>
-      </div>
-
-      <section className="mt-10">
-        <h2 className="text-lg font-bold">
-          Doctor &amp; Clinic Verification ({operators.length})
-        </h2>
-
-        <div className="mt-4 space-y-3">
-          {operators.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#E6E6E3] p-8 text-center text-sm text-slate-500 dark:border-slate-700">
-              No specialist or clinic operators registered yet.
+    <main className="flex flex-1 flex-col bg-[#FFFFFF] dark:bg-[#0B0D12]">
+      <PageBanner
+        eyebrow="ADMIN GOVERNANCE"
+        title="Platform Oversight,"
+        mutedTitle="verification & analytics"
+        subtitle="Review medical credentials, manage specialist verification badges, and monitor system-wide activity."
+      >
+        <div className="mx-auto grid max-w-2xl grid-cols-3 gap-3">
+          <div className="rounded-2xl border border-white/25 bg-white/15 p-4 text-left backdrop-blur-md">
+            <div className="flex items-center gap-1.5 text-[11px] text-white/80">
+              <DollarSign className="h-3.5 w-3.5" />
+              Revenue
             </div>
-          ) : (
-            operators.map((op) => (
-              <div
-                key={op._id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E6E6E3] bg-white p-5 shadow-sm sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900"
-              >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-bold text-slate-900 dark:text-white">{op.name}</h3>
-                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold capitalize text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                      {op.verificationStatus}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-slate-500">
-                    {op.email} • {op.department || "General"} •{" "}
-                    {op.location || "Location not set"}
-                  </p>
-                  {op.licenseNumber && (
-                    <p className="mt-1 text-xs text-slate-500">
-                      License: {op.licenseNumber}
-                    </p>
-                  )}
-                </div>
+            <p className="mt-1 text-2xl font-semibold text-white">
+              ${analytics?.totalPlatformRevenue ?? 0}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-white/25 bg-white/15 p-4 text-left backdrop-blur-md">
+            <div className="flex items-center gap-1.5 text-[11px] text-white/80">
+              <Users className="h-3.5 w-3.5" />
+              Total Users
+            </div>
+            <p className="mt-1 text-2xl font-semibold text-white">{totalUsers}</p>
+          </div>
+          <div className="rounded-2xl border border-white/25 bg-white/15 p-4 text-left backdrop-blur-md">
+            <div className="flex items-center gap-1.5 text-[11px] text-white/80">
+              <Activity className="h-3.5 w-3.5" />
+              Active Visits
+            </div>
+            <p className="mt-1 text-2xl font-semibold text-white">
+              {analytics?.activeAppointments ?? 0}
+            </p>
+          </div>
+        </div>
+      </PageBanner>
 
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => handleVerifyOperator(op._id, "approved")}
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0f48b8]"
-                  >
-                    <CheckCircle className="h-3.5 w-3.5" />
-                    Approve
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleVerifyOperator(op._id, "suspended")}
-                    className="inline-flex items-center gap-1 rounded-lg border border-rose-300 px-3 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:border-rose-900"
-                  >
-                    <ShieldAlert className="h-3.5 w-3.5" />
-                    Suspend
-                  </button>
-                </div>
+      <section className="mx-auto w-full max-w-[1160px] flex-1 px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mc-bento-shell">
+          <div className="mc-bento-card p-6 sm:p-8">
+            <div className="flex items-center justify-between border-b border-[#EFEFEB] pb-4 dark:border-slate-800">
+              <div>
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#939390]">
+                  CREDENTIAL QUEUE
+                </span>
+                <h2 className="mt-1 text-xl font-medium text-[#0D0D0D] dark:text-white">
+                  Doctor &amp; Clinic Verification ({operators.length})
+                </h2>
               </div>
-            ))
-          )}
+              <span className="mc-mini-pill">Admin Only</span>
+            </div>
+
+            <div className="mt-6 space-y-3">
+              {operators.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-[#E6E6E3] p-10 text-center text-sm text-[#61625E]">
+                  No specialist or clinic operators registered yet.
+                </div>
+              ) : (
+                operators.map((op) => (
+                  <div
+                    key={op._id}
+                    className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E6E6E3] bg-[#F7F7F5]/60 p-5 sm:flex-row sm:items-center dark:border-slate-700 dark:bg-slate-800/40"
+                  >
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h3 className="text-base font-medium text-[#0D0D0D] dark:text-white">
+                          {op.name}
+                        </h3>
+                        <span className="mc-mini-pill capitalize">
+                          {op.verificationStatus}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-[#61625E]">
+                        {op.email} · {op.department || "General"} ·{" "}
+                        {op.location || "Location not set"}
+                      </p>
+                      {op.licenseNumber && (
+                        <p className="mt-1 font-mono text-[11px] text-[#939390]">
+                          LICENSE: {op.licenseNumber}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleVerifyOperator(op._id, "approved")}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#1256D8] px-4 py-1.5 text-xs font-medium text-white hover:bg-[#0f48b8]"
+                      >
+                        <CheckCircle className="h-3.5 w-3.5" />
+                        Approve
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleVerifyOperator(op._id, "suspended")}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-rose-300 bg-white px-4 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50"
+                      >
+                        <ShieldAlert className="h-3.5 w-3.5" />
+                        Suspend
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
         </div>
       </section>
     </main>

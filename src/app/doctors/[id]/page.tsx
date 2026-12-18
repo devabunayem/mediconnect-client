@@ -12,6 +12,7 @@ import {
 import { useParams, useRouter } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { toast } from "sonner";
+import { PageBanner } from "@/components/PageBanner";
 import { useAuth } from "@/context/AuthContext";
 import { apiFetch } from "@/lib/api";
 import type { AuthUser, Slot } from "@/types/auth";
@@ -102,146 +103,152 @@ function DoctorDetailContent() {
 
   if (loading) {
     return (
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12">
-        <div className="h-64 animate-pulse rounded-2xl bg-white dark:bg-slate-900" />
+      <main className="flex flex-1 flex-col bg-[#FFFFFF]">
+        <PageBanner eyebrow="SPECIALIST PROFILE" title="Loading specialist..." />
       </main>
     );
   }
 
   if (!doctor) {
     return (
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-16 text-center">
-        <h1 className="text-2xl font-bold">Specialist not found</h1>
+      <main className="flex flex-1 flex-col bg-[#FFFFFF]">
+        <PageBanner eyebrow="NOT FOUND" title="Specialist not found" />
       </main>
     );
   }
 
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12 sm:px-6 lg:px-8">
-      <div className="rounded-2xl border border-[#E6E6E3] bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-                {doctor.name}
-              </h1>
-              {doctor.isVerified && <CheckCircle2 className="h-5 w-5 text-[#1256D8] dark:text-blue-400" />}
-            </div>
-            <p className="mt-1 text-base font-semibold text-[#1256D8] dark:text-blue-400 dark:text-[#9EA8B1]">
-              {doctor.department || "General Medicine"}
-            </p>
-            <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-slate-600 dark:text-slate-400">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-[#1256D8] dark:text-blue-400" />
-                {doctor.clinicAffiliation || "Telehealth Practice"} ({doctor.location || "Online"})
-              </span>
-              <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400">
-                <Star className="h-4 w-4 fill-current" />
-                {doctor.averageRating ? doctor.averageRating.toFixed(1) : "New"} (
-                {doctor.totalReviews || 0} reviews)
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={handleToggleSave}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
-                isSaved
-                  ? "border-[#1256D8] dark:border-blue-500 bg-[#F3F3F0] text-[#1256D8] dark:text-blue-400 dark:bg-[#262626] dark:text-[#9EA8B1]"
-                  : "border-[#E6E6E3] text-slate-700 dark:border-slate-700 dark:text-slate-300"
-              }`}
-            >
-              <Bookmark className={`h-4 w-4 ${isSaved ? "fill-current" : ""}`} />
-              {isSaved ? "Saved" : "Save"}
-            </button>
-            <div className="rounded-xl bg-[#F3F3F0] px-4 py-2 text-right dark:bg-[#262626]">
-              <p className="text-xs text-slate-500 dark:text-slate-400">Consultation Fee</p>
-              <p className="text-lg font-bold text-[#1256D8] dark:text-blue-400 dark:text-[#9EA8B1]">
-                ${doctor.consultationFee ?? 0}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {doctor.qualifications && (
-          <p className="mt-5 text-sm text-slate-600 dark:text-slate-300">
-            <strong>Qualifications:</strong> {doctor.qualifications}
-          </p>
-        )}
-        {doctor.bio && (
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{doctor.bio}</p>
-        )}
-      </div>
-
-      {/* Slot Selection & Booking Form */}
-      <form
-        onSubmit={handleBookSlot}
-        className="mt-8 rounded-2xl border border-[#E6E6E3] bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+    <main className="flex flex-1 flex-col bg-[#FFFFFF] dark:bg-[#0B0D12]">
+      <PageBanner
+        eyebrow={doctor.department || "GENERAL MEDICINE"}
+        title={doctor.name}
+        mutedTitle={doctor.clinicAffiliation || "Verified Telehealth Specialist"}
+        subtitle={`${doctor.location || "Online"} · Consultation Fee $${doctor.consultationFee ?? 0}`}
       >
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-          Available Consultation Slots
-        </h2>
-
-        {slots.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-dashed border-[#E6E6E3] p-6 text-center text-sm text-slate-500 dark:border-slate-700">
-            No open slots available right now. Please check back later.
-          </p>
-        ) : (
-          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {slots.map((slot) => (
-              <button
-                key={slot._id}
-                type="button"
-                onClick={() => setSelectedSlotId(slot._id)}
-                className={`flex flex-col items-start rounded-xl border p-4 text-left transition ${
-                  selectedSlotId === slot._id
-                    ? "border-[#1256D8] dark:border-blue-500 bg-[#F3F3F0] ring-2 ring-[#1256D8]/20 dark:bg-[#262626]"
-                    : "border-[#E6E6E3] hover:border-[#1256D8] dark:border-slate-700"
-                }`}
-              >
-                <div className="flex w-full items-center justify-between text-xs font-semibold text-[#1256D8] dark:text-blue-400 dark:text-[#9EA8B1]">
-                  <span className="inline-flex items-center gap-1">
-                    <Calendar className="h-3.5 w-3.5" />
-                    {slot.date}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Video className="h-3.5 w-3.5" />
-                    {slot.mode}
-                  </span>
-                </div>
-                <div className="mt-2 flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-white">
-                  <Clock className="h-4 w-4 text-slate-400" />
-                  {slot.startTime} - {slot.endTime}
-                </div>
-                <p className="mt-1 text-xs text-slate-500">${slot.consultationFee}</p>
-              </button>
-            ))}
-          </div>
-        )}
-
-        <div className="mt-6">
-          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
-            Symptoms or Reason for Visit (Optional)
-          </label>
-          <textarea
-            rows={3}
-            value={symptoms}
-            onChange={(e) => setSymptoms(e.target.value)}
-            placeholder="Briefly describe your symptoms or questions for the specialist..."
-            className="mt-1.5 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
-          />
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <span className="mc-pill mc-glass gap-1.5">
+            <Star className="h-3.5 w-3.5 fill-amber-300 text-amber-300" />
+            {doctor.averageRating ? doctor.averageRating.toFixed(1) : "New"} (
+            {doctor.totalReviews || 0} reviews)
+          </span>
+          {doctor.isVerified && (
+            <span className="mc-pill mc-glass gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              Verified License
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={handleToggleSave}
+            className="mc-pill mc-white gap-1.5"
+          >
+            <Bookmark className={`h-3.5 w-3.5 ${isSaved ? "fill-current" : ""}`} />
+            {isSaved ? "Saved Specialist" : "Save Specialist"}
+          </button>
         </div>
+      </PageBanner>
 
-        <button
-          type="submit"
-          disabled={booking || slots.length === 0}
-          className="mt-6 rounded-xl bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0f48b8] disabled:opacity-50"
-        >
-          {booking ? "Booking Appointment..." : "Confirm Slot Booking"}
-        </button>
-      </form>
+      <section className="mx-auto w-full max-w-[1040px] flex-1 px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mc-bento-shell space-y-2">
+          {/* Bio & Qualifications */}
+          {(doctor.qualifications || doctor.bio) && (
+            <div className="mc-bento-card p-6 sm:p-8">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#939390]">
+                CREDENTIALS &amp; OVERVIEW
+              </span>
+              {doctor.qualifications && (
+                <p className="mt-2 text-sm font-medium text-[#0D0D0D] dark:text-white">
+                  {doctor.qualifications}
+                </p>
+              )}
+              {doctor.bio && (
+                <p className="mt-2 text-sm leading-relaxed text-[#61625E] dark:text-slate-400">
+                  {doctor.bio}
+                </p>
+              )}
+              <div className="mt-4 flex flex-wrap gap-2">
+                <span className="mc-mini-pill inline-flex items-center gap-1">
+                  <MapPin className="h-3 w-3 text-[#1256D8]" />
+                  {doctor.location || "Online"}
+                </span>
+                {doctor.experienceYears !== undefined && (
+                  <span className="mc-mini-pill">
+                    {doctor.experienceYears}+ Years Experience
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Slot Picker */}
+          <form onSubmit={handleBookSlot} className="mc-bento-card p-6 sm:p-8">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#939390]">
+              BOOK CONSULTATION
+            </span>
+            <h2 className="mt-1 text-2xl font-normal tracking-[-0.03em] text-[#0D0D0D] dark:text-white">
+              Select an available slot
+            </h2>
+
+            {slots.length === 0 ? (
+              <p className="mt-5 rounded-2xl border border-dashed border-[#E6E6E3] p-8 text-center text-sm text-[#61625E]">
+                No open slots available right now. Please check back later.
+              </p>
+            ) : (
+              <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {slots.map((slot) => (
+                  <button
+                    key={slot._id}
+                    type="button"
+                    onClick={() => setSelectedSlotId(slot._id)}
+                    className={`flex flex-col items-start rounded-2xl border p-4 text-left transition ${
+                      selectedSlotId === slot._id
+                        ? "border-[#1256D8] bg-[#1256D8]/5 ring-2 ring-[#1256D8]/20"
+                        : "border-[#E6E6E3] bg-[#F7F7F5]/60 hover:border-[#1256D8]/50 dark:border-slate-700 dark:bg-slate-800/40"
+                    }`}
+                  >
+                    <div className="flex w-full items-center justify-between text-xs font-medium text-[#1256D8]">
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="h-3.5 w-3.5" />
+                        {slot.date}
+                      </span>
+                      <span className="mc-mini-pill inline-flex items-center gap-1">
+                        <Video className="h-3 w-3" />
+                        {slot.mode}
+                      </span>
+                    </div>
+                    <div className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-[#0D0D0D] dark:text-white">
+                      <Clock className="h-4 w-4 text-[#939390]" />
+                      {slot.startTime} - {slot.endTime}
+                    </div>
+                    <p className="mt-1 text-xs text-[#61625E]">${slot.consultationFee}</p>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div className="mt-6">
+              <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                Symptoms or Reason for Visit (Optional)
+              </label>
+              <textarea
+                rows={3}
+                value={symptoms}
+                onChange={(e) => setSymptoms(e.target.value)}
+                placeholder="Briefly describe your symptoms or questions for the specialist..."
+                className="mt-1.5 w-full rounded-2xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-3 text-sm outline-none transition focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={booking || slots.length === 0}
+              className="mt-6 rounded-full bg-[#0D0D0D] px-7 py-3 text-sm font-medium text-white transition hover:bg-[#1256D8] disabled:opacity-50"
+            >
+              {booking ? "Booking Appointment..." : "Confirm Slot Booking →"}
+            </button>
+          </form>
+        </div>
+      </section>
     </main>
   );
 }
@@ -250,7 +257,7 @@ export default function DoctorDetailPage() {
   return (
     <Suspense
       fallback={
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12 text-sm text-slate-500">
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12 text-sm text-[#61625E]">
           Loading specialist details...
         </main>
       }

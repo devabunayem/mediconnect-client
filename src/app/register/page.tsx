@@ -1,10 +1,12 @@
 "use client";
 
-import { Lock, Mail, Stethoscope, User } from "lucide-react";
+import { Lock, Mail, User } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import { CobaltField } from "@/components/CobaltField";
+import { MediConnectWhiteLogo, SiteHeader } from "@/components/SiteHeader";
 import { useAuth } from "@/context/AuthContext";
 
 export default function RegisterPage() {
@@ -62,189 +64,195 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="flex flex-1 items-center justify-center px-4 py-12">
-      <div className="w-full max-w-lg rounded-2xl border border-[#E6E6E3] bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-col items-center text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white text-white">
-            <Stethoscope className="h-6 w-6" />
-          </span>
-          <h1 className="mt-4 text-2xl font-bold text-slate-900 dark:text-white">
-            Create your MediConnect account
+    <main className="relative isolate flex flex-1 flex-col bg-[#1256D8] pb-16 pt-28">
+      <CobaltField className="mc-hero-field" />
+      <SiteHeader />
+
+      <div className="relative z-10 mx-auto w-full max-w-[520px] px-4">
+        <div className="mb-7 text-center text-white">
+          <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/15 backdrop-blur-md">
+            <MediConnectWhiteLogo />
+          </div>
+          <h1 className="mt-4 text-3xl font-normal tracking-[-0.04em] sm:text-4xl">
+            Join MediConnect,{" "}
+            <span className="text-white/65">built for modern care</span>
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Join as a Patient or a Verified Medical Specialist / Clinic
+          <p className="mt-2 text-sm text-white/80">
+            Create a Patient or Verified Doctor / Clinic Operator account.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          <div className="grid grid-cols-2 gap-3">
-            <button
-              type="button"
-              onClick={() => setRole("patient")}
-              className={`rounded-xl border py-2.5 text-sm font-semibold transition ${
-                role === "patient"
-                  ? "border-[#1256D8] dark:border-blue-500 bg-[#F3F3F0] text-[#1256D8] dark:text-blue-400 dark:bg-[#262626] dark:text-[#9EA8B1]"
-                  : "border-[#E6E6E3] text-slate-600 dark:border-slate-700 dark:text-slate-400"
-              }`}
-            >
-              Patient
-            </button>
-            <button
-              type="button"
-              onClick={() => setRole("operator")}
-              className={`rounded-xl border py-2.5 text-sm font-semibold transition ${
-                role === "operator"
-                  ? "border-[#1256D8] dark:border-blue-500 bg-[#F3F3F0] text-[#1256D8] dark:text-blue-400 dark:bg-[#262626] dark:text-[#9EA8B1]"
-                  : "border-[#E6E6E3] text-slate-600 dark:border-slate-700 dark:text-slate-400"
-              }`}
-            >
-              Doctor / Clinic
-            </button>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
-              Full Name
-            </label>
-            <div className="relative mt-1">
-              <User className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400" />
-              <input
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder={role === "operator" ? "Dr. Ayesha Rahman" : "Your full name"}
-                className="w-full rounded-xl border border-[#E6E6E3] bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-[#1256D8] focus:ring-2 focus:ring-[#1256D8]/20 dark:border-slate-700 dark:bg-slate-950"
-              />
+        <div className="rounded-[24px] bg-white p-7 text-[#0D0D0D] shadow-[0_30px_70px_-20px_rgba(8,44,111,0.55)] ring-1 ring-white/30 sm:p-8">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid grid-cols-2 gap-2 rounded-2xl bg-[#F3F3F0] p-1">
+              <button
+                type="button"
+                onClick={() => setRole("patient")}
+                className={`rounded-xl py-2 text-xs font-semibold transition ${
+                  role === "patient"
+                    ? "bg-white text-[#0D0D0D] shadow-xs"
+                    : "text-[#61625E] hover:text-[#0D0D0D]"
+                }`}
+              >
+                Patient
+              </button>
+              <button
+                type="button"
+                onClick={() => setRole("operator")}
+                className={`rounded-xl py-2 text-xs font-semibold transition ${
+                  role === "operator"
+                    ? "bg-white text-[#0D0D0D] shadow-xs"
+                    : "text-[#61625E] hover:text-[#0D0D0D]"
+                }`}
+              >
+                Doctor / Clinic
+              </button>
             </div>
-          </div>
 
-          <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
-              Email Address
-            </label>
-            <div className="relative mt-1">
-              <Mail className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400" />
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="w-full rounded-xl border border-[#E6E6E3] bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-[#1256D8] focus:ring-2 focus:ring-[#1256D8]/20 dark:border-slate-700 dark:bg-slate-950"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
-              Password
-            </label>
-            <div className="relative mt-1">
-              <Lock className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400" />
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Min 6 chars, 1 uppercase, 1 lowercase"
-                className="w-full rounded-xl border border-[#E6E6E3] bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-[#1256D8] focus:ring-2 focus:ring-[#1256D8]/20 dark:border-slate-700 dark:bg-slate-950"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
-              Profile Image URL (Optional)
-            </label>
-            <input
-              type="url"
-              value={profileImage}
-              onChange={(e) => setProfileImage(e.target.value)}
-              placeholder="https://i.ibb.co/..."
-              className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] focus:ring-2 focus:ring-[#1256D8]/20 dark:border-slate-700 dark:bg-slate-950"
-            />
-          </div>
-
-          {role === "operator" && (
-            <div className="space-y-4 rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] p-4 dark:border-slate-800 dark:bg-slate-950/60">
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
-                    Operator Type
-                  </label>
-                  <select
-                    value={operatorType}
-                    onChange={(e) => setOperatorType(e.target.value as "doctor" | "clinic")}
-                    className="mt-1 w-full rounded-lg border border-[#E6E6E3] bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                  >
-                    <option value="doctor">Doctor</option>
-                    <option value="clinic">Clinic</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
-                    Department
-                  </label>
-                  <select
-                    value={department}
-                    onChange={(e) => setDepartment(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#E6E6E3] bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                  >
-                    <option value="Cardiology">Cardiology</option>
-                    <option value="Neurology">Neurology</option>
-                    <option value="Pediatrics">Pediatrics</option>
-                    <option value="Dermatology">Dermatology</option>
-                    <option value="Orthopedics">Orthopedics</option>
-                    <option value="General Medicine">General Medicine</option>
-                  </select>
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
-                    City / Location
-                  </label>
-                  <input
-                    type="text"
-                    value={location}
-                    onChange={(e) => setLocation(e.target.value)}
-                    placeholder="Dhaka"
-                    className="mt-1 w-full rounded-lg border border-[#E6E6E3] bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
-                    Consultation Fee ($)
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    value={consultationFee}
-                    onChange={(e) => setConsultationFee(e.target.value)}
-                    placeholder="50"
-                    className="mt-1 w-full rounded-lg border border-[#E6E6E3] bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                  />
-                </div>
+            <div>
+              <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                Full Name
+              </label>
+              <div className="relative mt-1.5">
+                <User className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#939390]" />
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder={role === "operator" ? "Dr. Ahmed Hasan" : "Your full name"}
+                  className="w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-[#1256D8] focus:bg-white"
+                />
               </div>
             </div>
-          )}
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-xl bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white py-2.5 text-sm font-semibold text-white transition hover:bg-[#0f48b8] disabled:opacity-60"
-          >
-            {submitting ? "Creating account..." : "Create Account"}
-          </button>
-        </form>
+            <div>
+              <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                Email Address
+              </label>
+              <div className="relative mt-1.5">
+                <Mail className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#939390]" />
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-[#1256D8] focus:bg-white"
+                />
+              </div>
+            </div>
 
-        <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
-          Already have an account?{" "}
-          <Link href="/login" className="font-semibold text-[#1256D8] dark:text-blue-400 hover:underline">
-            Sign in
-          </Link>
-        </p>
+            <div>
+              <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                Password
+              </label>
+              <div className="relative mt-1.5">
+                <Lock className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#939390]" />
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Min 6 chars, 1 uppercase, 1 lowercase"
+                  className="w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-[#1256D8] focus:bg-white"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                Profile Image URL (Optional)
+              </label>
+              <input
+                type="url"
+                value={profileImage}
+                onChange={(e) => setProfileImage(e.target.value)}
+                placeholder="https://i.ibb.co/..."
+                className="mt-1.5 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none transition focus:border-[#1256D8] focus:bg-white"
+              />
+            </div>
+
+            {role === "operator" && (
+              <div className="space-y-3 rounded-2xl border border-[#E6E6E3] bg-[#F7F7F5] p-4">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                      Type
+                    </label>
+                    <select
+                      value={operatorType}
+                      onChange={(e) => setOperatorType(e.target.value as "doctor" | "clinic")}
+                      className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-white px-3 py-2 text-sm outline-none focus:border-[#1256D8]"
+                    >
+                      <option value="doctor">Doctor</option>
+                      <option value="clinic">Clinic</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                      Department
+                    </label>
+                    <select
+                      value={department}
+                      onChange={(e) => setDepartment(e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-white px-3 py-2 text-sm outline-none focus:border-[#1256D8]"
+                    >
+                      <option value="Cardiology">Cardiology</option>
+                      <option value="Neurology">Neurology</option>
+                      <option value="Pediatrics">Pediatrics</option>
+                      <option value="Dermatology">Dermatology</option>
+                      <option value="Orthopedics">Orthopedics</option>
+                      <option value="General Medicine">General Medicine</option>
+                    </select>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                      City
+                    </label>
+                    <input
+                      type="text"
+                      value={location}
+                      onChange={(e) => setLocation(e.target.value)}
+                      placeholder="Dhaka"
+                      className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-white px-3 py-2 text-sm outline-none focus:border-[#1256D8]"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                      Fee ($)
+                    </label>
+                    <input
+                      type="number"
+                      min="0"
+                      value={consultationFee}
+                      onChange={(e) => setConsultationFee(e.target.value)}
+                      placeholder="50"
+                      className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-white px-3 py-2 text-sm outline-none focus:border-[#1256D8]"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="mt-2 w-full rounded-full bg-[#0D0D0D] py-3 text-sm font-medium text-white transition hover:bg-[#1256D8] disabled:opacity-60"
+            >
+              {submitting ? "Creating account..." : "Create Account →"}
+            </button>
+          </form>
+
+          <p className="mt-6 border-t border-[#EFEFEB] pt-5 text-center text-xs text-[#61625E]">
+            Already have an account?{" "}
+            <Link href="/login" className="font-semibold text-[#1256D8] hover:underline">
+              Sign in
+            </Link>
+          </p>
+        </div>
       </div>
     </main>
   );

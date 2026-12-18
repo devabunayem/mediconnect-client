@@ -8,7 +8,6 @@ import {
   CreditCard,
   Quote,
   Search,
-  ShieldCheck,
   Sparkles,
   Star,
   Stethoscope,
@@ -17,6 +16,7 @@ import {
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { CobaltField } from "@/components/CobaltField";
 import { apiFetch } from "@/lib/api";
 import "@/sections/hero-and-product-preview/style.css";
 import type { AuthUser, Department } from "@/types/auth";
@@ -29,6 +29,7 @@ const HeroAndProductPreview = dynamic(
 const HOW_IT_WORKS = [
   {
     step: "01",
+    tag: "DISCOVER",
     title: "Find a Specialist",
     description:
       "Search verified doctors and clinics by medical department, city, or consultation fee.",
@@ -36,6 +37,7 @@ const HOW_IT_WORKS = [
   },
   {
     step: "02",
+    tag: "SCHEDULE",
     title: "Pick an Available Slot",
     description:
       "Inspect real-time consultation schedules and choose In-Person or Online video care.",
@@ -43,6 +45,7 @@ const HOW_IT_WORKS = [
   },
   {
     step: "03",
+    tag: "CHECKOUT",
     title: "Instant Secure Payment",
     description:
       "Confirm your guaranteed appointment slot with encrypted online payment verification.",
@@ -50,6 +53,7 @@ const HOW_IT_WORKS = [
   },
   {
     step: "04",
+    tag: "CARE",
     title: "Get Consultation",
     description:
       "Connect with your specialist, receive digital prescriptions, and download notes.",
@@ -124,283 +128,323 @@ export default function HomePage() {
         <HeroAndProductPreview />
       </div>
 
-      {/* Browse by Department */}
+      {/* Browse by Department — Bento Stage Pattern */}
       <section
         id="departments"
-        className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
+        className="mx-auto w-full max-w-[1160px] px-4 pb-16 pt-28 sm:px-6 lg:px-8"
       >
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#1256D8] dark:text-blue-400">
-              SPECIALTIES
+            <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#939390]">
+              MEDICAL SPECIALTIES
             </span>
-            <h2 className="mt-2 text-3xl font-medium tracking-tight text-[#0D0D0D] sm:text-4xl dark:text-white">
-              Browse by Department
+            <h2 className="mt-2 text-3xl font-normal tracking-[-0.04em] text-[#0D0D0D] sm:text-[42px] sm:leading-[1.08] dark:text-white">
+              Specialist care,{" "}
+              <span className="text-[#8D8E88]">across every department</span>
             </h2>
-            <p className="mt-2 text-sm text-[#61625E] dark:text-slate-400">
-              Select a medical specialty to explore verified doctors and available slots.
-            </p>
           </div>
           <Link
             href="/doctors"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2 text-xs font-medium text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+            className="mc-mini-pill inline-flex items-center gap-1.5 self-start transition hover:border-[#1256D8] hover:text-[#1256D8] sm:self-auto"
           >
             View all specialists <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {loading ? (
-            Array.from({ length: 6 }).map((_, idx) => (
-              <div
-                key={idx}
-                className="h-36 animate-pulse rounded-[20px] border border-[#E6E6E3] bg-[#F7F7F5] p-6 dark:border-slate-800 dark:bg-slate-900"
-              />
-            ))
-          ) : departments.length > 0 ? (
-            departments.map((dept) => (
-              <Link
-                key={dept._id}
-                href={`/doctors?department=${encodeURIComponent(dept.name)}`}
-                className="group flex flex-col justify-between rounded-[20px] border border-[#E6E6E3] bg-[#F7F7F5]/60 p-6 transition hover:-translate-y-0.5 hover:border-[#1256D8]/40 hover:bg-[#FFFFFF] hover:shadow-[0_12px_32px_rgba(18,86,216,0.08)] dark:border-slate-800 dark:bg-slate-900/70 dark:hover:bg-slate-900"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1256D8]/10 text-[#1256D8] dark:bg-blue-950 dark:text-blue-400">
-                      <Stethoscope className="h-5 w-5" />
-                    </span>
-                    <h3 className="text-lg font-medium tracking-tight text-[#0D0D0D] group-hover:text-[#1256D8] dark:text-white">
-                      {dept.name}
-                    </h3>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-[#61625E] opacity-0 transition group-hover:translate-x-0.5 group-hover:text-[#1256D8] group-hover:opacity-100" />
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-[#61625E] dark:text-slate-400">
-                  {dept.description}
-                </p>
-              </Link>
-            ))
-          ) : (
-            <div className="col-span-full rounded-[20px] border border-dashed border-[#E6E6E3] p-8 text-center text-sm text-[#61625E] dark:border-slate-800">
-              Start the backend server to load live medical departments from MongoDB.
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Featured Medical Specialists */}
-      <section className="border-y border-[#E6E6E3] bg-[#F7F7F5] py-20 dark:border-slate-800 dark:bg-slate-900/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#1256D8] dark:text-blue-400">
-                VERIFIED DOCTORS
-              </span>
-              <h2 className="mt-2 text-3xl font-medium tracking-tight text-[#0D0D0D] sm:text-4xl dark:text-white">
-                Featured Medical Specialists
-              </h2>
-              <p className="mt-2 text-sm text-[#61625E] dark:text-slate-400">
-                Top-rated verified doctors and clinics ready for consultation.
-              </p>
-            </div>
-            <Link
-              href="/doctors"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E6E6E3] bg-[#FFFFFF] px-4 py-2 text-xs font-medium text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-slate-800 dark:bg-slate-900 dark:text-white"
-            >
-              Explore catalog <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredDoctors.length > 0 ? (
-              featuredDoctors.map((doc) => (
+        <div className="mc-bento-shell mt-8">
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {loading ? (
+              Array.from({ length: 6 }).map((_, idx) => (
                 <div
-                  key={doc._id}
-                  className="flex flex-col justify-between rounded-[20px] border border-[#E6E6E3] bg-[#FFFFFF] p-6 shadow-xs transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(18,86,216,0.08)] dark:border-slate-800 dark:bg-slate-900"
+                  key={idx}
+                  className="mc-bento-card h-40 animate-pulse p-6"
+                />
+              ))
+            ) : departments.length > 0 ? (
+              departments.map((dept) => (
+                <Link
+                  key={dept._id}
+                  href={`/doctors?department=${encodeURIComponent(dept.name)}`}
+                  className="mc-bento-card group flex flex-col justify-between p-6 transition hover:-translate-y-0.5 hover:border-[#1256D8]/40 hover:shadow-[0_14px_30px_-14px_rgba(18,86,216,0.2)]"
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <h3 className="text-lg font-medium tracking-tight text-[#0D0D0D] dark:text-white">
-                            {doc.name}
-                          </h3>
-                          {doc.isVerified && (
-                            <CheckCircle2 className="h-4 w-4 text-[#1256D8]" />
-                          )}
-                        </div>
-                        <span className="mt-1 inline-block rounded-full bg-[#1256D8]/10 px-2.5 py-0.5 text-xs font-medium text-[#1256D8] dark:bg-blue-950 dark:text-blue-300">
-                          {doc.department || "General Medicine"}
-                        </span>
-                      </div>
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[#E6E6E3] bg-[#F7F7F5] px-2.5 py-1 text-xs font-medium text-[#0D0D0D] dark:border-slate-700 dark:bg-slate-800 dark:text-white">
-                        <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                        {doc.averageRating ? doc.averageRating.toFixed(1) : "New"}
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1256D8]/10 text-[#1256D8] dark:bg-blue-950 dark:text-blue-400">
+                        <Stethoscope className="h-4 w-4" />
+                      </span>
+                      <span className="mc-mini-pill opacity-80 transition group-hover:border-[#1256D8]/40 group-hover:text-[#1256D8]">
+                        Explore →
                       </span>
                     </div>
-                    <p className="mt-4 text-xs text-[#61625E] dark:text-slate-400">
-                      {doc.clinicAffiliation || "Independent Specialist"} •{" "}
-                      {doc.location || "Telehealth"}
+                    <h3 className="mt-5 text-[18px] font-medium tracking-[-0.02em] text-[#0D0D0D] dark:text-white">
+                      {dept.name}
+                    </h3>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-[#61625E] dark:text-slate-400">
+                      {dept.description}
                     </p>
                   </div>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-[#E6E6E3] pt-4 dark:border-slate-800">
-                    <span className="text-base font-semibold text-[#0D0D0D] dark:text-white">
-                      ${doc.consultationFee ?? 0}{" "}
-                      <span className="text-xs font-normal text-[#61625E]">/ visit</span>
-                    </span>
-                    <Link
-                      href={`/doctors/${doc._id}`}
-                      className="rounded-full bg-[#0D0D0D] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#1256D8] dark:bg-white dark:text-[#0D0D0D]"
-                    >
-                      Book Slot
-                    </Link>
-                  </div>
-                </div>
+                </Link>
               ))
             ) : (
-              <div className="col-span-full rounded-[20px] border border-dashed border-[#E6E6E3] bg-[#FFFFFF] p-10 text-center text-sm text-[#61625E] dark:border-slate-800 dark:bg-slate-900">
-                No verified specialists are currently published. Register as a
-                Doctor/Clinic and approve via the Admin Dashboard to appear here.
+              <div className="mc-bento-card col-span-full p-10 text-center text-sm text-[#61625E]">
+                Start the backend server to load live medical departments from MongoDB.
               </div>
             )}
           </div>
         </div>
       </section>
 
-      {/* How MediConnect Works */}
-      <section
-        id="how-it-works"
-        className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
-      >
-        <div className="text-center">
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#1256D8] dark:text-blue-400">
-            WORKFLOW
-          </span>
-          <h2 className="mt-2 text-3xl font-medium tracking-tight text-[#0D0D0D] sm:text-4xl dark:text-white">
-            How MediConnect Works
-          </h2>
-          <p className="mt-2 text-sm text-[#61625E] dark:text-slate-400">
-            Four simple steps from symptom check to specialist consultation.
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {HOW_IT_WORKS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.step}
-                className="flex flex-col rounded-[20px] border border-[#E6E6E3] bg-[#F7F7F5]/60 p-6 transition hover:bg-[#FFFFFF] hover:shadow-[0_12px_32px_rgba(18,86,216,0.06)] dark:border-slate-800 dark:bg-slate-900"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1256D8]/10 text-[#1256D8] dark:bg-blue-950 dark:text-blue-400">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span className="font-mono text-xs font-semibold text-[#61625E]">
-                    {item.step}
-                  </span>
-                </div>
-                <h3 className="mt-5 text-base font-semibold tracking-tight text-[#0D0D0D] dark:text-white">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#61625E] dark:text-slate-400">
-                  {item.description}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Trust Metrics & Patient Feedback Slider */}
-      <section className="border-y border-[#E6E6E3] bg-[#F7F7F5] py-20 dark:border-slate-800 dark:bg-slate-900/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {TRUST_METRICS.map((metric) => (
-              <div
-                key={metric.label}
-                className="rounded-[20px] border border-[#E6E6E3] bg-[#FFFFFF] p-6 text-center dark:border-slate-800 dark:bg-slate-900"
-              >
-                <p className="text-3xl font-semibold tracking-tight text-[#1256D8] dark:text-blue-400">
-                  {metric.value}
-                </p>
-                <p className="mt-1 text-xs font-medium text-[#61625E] dark:text-slate-400">
-                  {metric.label}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 rounded-[24px] border border-[#E6E6E3] bg-[#FFFFFF] p-8 sm:p-10 dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-              <div className="max-w-2xl">
-                <Quote className="h-7 w-7 text-[#1256D8]/40" />
-                <p className="mt-4 text-lg font-medium leading-relaxed text-[#0D0D0D] sm:text-xl dark:text-white">
-                  &ldquo;{currentTestimonial.quote}&rdquo;
-                </p>
-                <div className="mt-5">
-                  <p className="text-sm font-semibold text-[#0D0D0D] dark:text-white">
-                    {currentTestimonial.name}
-                  </p>
-                  <p className="text-xs text-[#61625E] dark:text-slate-400">
-                    {currentTestimonial.role}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 self-start md:self-center">
-                <button
-                  type="button"
-                  aria-label="Previous testimonial"
-                  onClick={() =>
-                    setTestimonialIndex(
-                      (prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
-                    )
-                  }
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E6E6E3] bg-[#F7F7F5] text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next testimonial"
-                  onClick={() =>
-                    setTestimonialIndex((prev) => (prev + 1) % TESTIMONIALS.length)
-                  }
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E6E6E3] bg-[#F7F7F5] text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* AI Triage CTA Banner */}
-      <section className="mx-auto my-20 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-[28px] bg-[#1256D8] p-8 text-white shadow-[0_24px_60px_-20px_rgba(18,86,216,0.45)] sm:flex-row sm:items-center sm:p-12">
-          <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">
-              <Sparkles className="h-3.5 w-3.5" />
-              Verified Care &amp; AI Triage
-            </div>
-            <h2 className="mt-4 text-2xl font-medium tracking-tight sm:text-3xl">
-              Not sure which specialist to book?
+      {/* Featured Medical Specialists — Bento Desk Grid */}
+      <section className="mx-auto w-full max-w-[1160px] px-4 py-12 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#939390]">
+              VERIFIED DOCTORS &amp; CLINICS
+            </span>
+            <h2 className="mt-2 text-3xl font-normal tracking-[-0.04em] text-[#0D0D0D] sm:text-[42px] sm:leading-[1.08] dark:text-white">
+              Trusted specialists,{" "}
+              <span className="text-[#8D8E88]">ready for consultation</span>
             </h2>
-            <p className="mt-2 text-sm text-white/85">
-              Describe your symptoms to the MediConnect AI Health Assistant to get
-              instant department guidance before booking your slot.
-            </p>
           </div>
           <Link
-            href="/ai-assistant"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-[#0D0D0D] transition hover:bg-[#f1f4fc]"
+            href="/doctors"
+            className="mc-mini-pill inline-flex items-center gap-1.5 self-start transition hover:border-[#1256D8] hover:text-[#1256D8] sm:self-auto"
           >
-            <ShieldCheck className="h-4 w-4 text-[#1256D8]" />
-            Try AI Health Assistant
+            Explore catalog <ArrowRight className="h-3.5 w-3.5" />
           </Link>
+        </div>
+
+        <div className="mc-bento-shell mt-8">
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredDoctors.length > 0 ? (
+              featuredDoctors.map((doc) => (
+                <div
+                  key={doc._id}
+                  className="mc-bento-card flex flex-col justify-between p-6 transition hover:border-[#1256D8]/40"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1256D8] text-sm font-semibold text-white">
+                          {doc.name.charAt(0).toUpperCase()}
+                        </span>
+                        <div>
+                          <div className="flex items-center gap-1.5">
+                            <h3 className="text-[16px] font-medium tracking-tight text-[#0D0D0D] dark:text-white">
+                              {doc.name}
+                            </h3>
+                            {doc.isVerified && (
+                              <CheckCircle2 className="h-4 w-4 text-[#1256D8]" />
+                            )}
+                          </div>
+                          <p className="text-xs font-medium text-[#1256D8] dark:text-blue-400">
+                            {doc.department || "General Medicine"}
+                          </p>
+                        </div>
+                      </div>
+                      <span className="mc-mini-pill inline-flex items-center gap-1">
+                        <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                        {doc.averageRating ? doc.averageRating.toFixed(1) : "New"}
+                      </span>
+                    </div>
+
+                    <p className="mt-4 text-xs text-[#61625E] dark:text-slate-400">
+                      {doc.clinicAffiliation || "Independent Specialist"} ·{" "}
+                      {doc.location || "Telehealth"}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex items-center justify-between border-t border-[#EFEFEB] pt-4 dark:border-slate-800">
+                    <div>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#939390]">
+                        Fee
+                      </span>
+                      <p className="text-base font-semibold text-[#0D0D0D] dark:text-white">
+                        ${doc.consultationFee ?? 0}
+                      </p>
+                    </div>
+                    <Link
+                      href={`/doctors/${doc._id}`}
+                      className="rounded-full bg-[#0D0D0D] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#1256D8] dark:bg-white dark:text-[#0D0D0D]"
+                    >
+                      Book Slot →
+                    </Link>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className="mc-bento-card col-span-full p-10 text-center">
+                <p className="text-sm font-medium text-[#0D0D0D] dark:text-white">
+                  No verified specialists published yet
+                </p>
+                <p className="mt-1 text-xs text-[#61625E]">
+                  Register as a Doctor/Clinic and approve via Admin Dashboard, or browse
+                  open slots directly.
+                </p>
+                <div className="mt-4 flex justify-center gap-2">
+                  <Link
+                    href="/register"
+                    className="rounded-full bg-[#0D0D0D] px-4 py-2 text-xs font-medium text-white"
+                  >
+                    Register Specialist
+                  </Link>
+                  <Link href="/doctors" className="mc-mini-pill">
+                    Open Catalog
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* How MediConnect Works — Workflow Node Cards */}
+      <section
+        id="how-it-works"
+        className="mx-auto w-full max-w-[1160px] px-4 py-12 sm:px-6 lg:px-8"
+      >
+        <div>
+          <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#939390]">
+            SEAMLESS WORKFLOW
+          </span>
+          <h2 className="mt-2 text-3xl font-normal tracking-[-0.04em] text-[#0D0D0D] sm:text-[42px] sm:leading-[1.08] dark:text-white">
+            From symptom to care,{" "}
+            <span className="text-[#8D8E88]">in four clear steps</span>
+          </h2>
+        </div>
+
+        <div className="mc-bento-shell mt-8">
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {HOW_IT_WORKS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.step}
+                  className="mc-bento-card flex flex-col justify-between p-5"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[10px] font-semibold tracking-wider text-[#939390]">
+                        STEP {item.step} · {item.tag}
+                      </span>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1256D8]/10 text-[#1256D8] dark:bg-blue-950 dark:text-blue-400">
+                        <Icon className="h-4 w-4" />
+                      </span>
+                    </div>
+                    <h3 className="mt-5 text-[16px] font-medium tracking-tight text-[#0D0D0D] dark:text-white">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-[13px] leading-relaxed text-[#61625E] dark:text-slate-400">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Cobalt Light-Field Trust Metrics, Testimonials & AI Triage Banner */}
+      <section
+        id="testimonials"
+        className="mx-auto my-12 w-full max-w-[1160px] px-4 sm:px-6 lg:px-8"
+      >
+        <div className="relative isolate overflow-hidden rounded-[36px] bg-[#1256D8] p-8 text-white shadow-[0_30px_70px_-30px_rgba(8,44,111,0.45)] sm:p-12">
+          <CobaltField className="mc-hero-field" />
+
+          <div className="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 font-mono text-[10.5px] uppercase tracking-wider text-white backdrop-blur-md">
+                <Sparkles className="h-3.5 w-3.5" />
+                TRUST &amp; AI TRIAGE
+              </span>
+              <h2 className="mt-4 text-3xl font-normal tracking-[-0.04em] text-white sm:text-4xl sm:leading-[1.1]">
+                Built for trusted care,{" "}
+                <span className="text-white/60">backed by real patients</span>
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-white/85">
+                Describe your symptoms to MediConnect AI to find the right department,
+                then lock in a collision-free slot in seconds.
+              </p>
+
+              <div className="mt-6 grid grid-cols-2 gap-3">
+                {TRUST_METRICS.map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="rounded-2xl border border-white/20 bg-white/15 p-4 backdrop-blur-md"
+                  >
+                    <p className="text-2xl font-semibold tracking-tight text-white">
+                      {metric.value}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-white/80">
+                      {metric.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href="/ai-assistant" className="mc-pill mc-white">
+                  Try AI Health Assistant
+                </Link>
+                <Link href="/doctors" className="mc-pill mc-glass">
+                  Browse Specialists
+                </Link>
+              </div>
+            </div>
+
+            {/* Floating White Stage Testimonial Card */}
+            <div className="lg:col-span-7">
+              <div className="rounded-[24px] bg-white p-8 text-[#0D0D0D] shadow-[0_30px_70px_-30px_rgba(8,44,111,0.5)] sm:p-10">
+                <div className="flex items-center justify-between">
+                  <Quote className="h-7 w-7 text-[#1256D8]" />
+                  <span className="mc-mini-pill">
+                    {testimonialIndex + 1} / {TESTIMONIALS.length}
+                  </span>
+                </div>
+                <p className="mt-6 text-lg font-normal leading-relaxed tracking-[-0.01em] text-[#161715] sm:text-xl">
+                  &ldquo;{currentTestimonial.quote}&rdquo;
+                </p>
+
+                <div className="mt-8 flex items-center justify-between border-t border-[#EFEFEB] pt-5">
+                  <div>
+                    <p className="text-sm font-semibold text-[#0D0D0D]">
+                      {currentTestimonial.name}
+                    </p>
+                    <p className="text-xs text-[#61625E]">
+                      {currentTestimonial.role}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      aria-label="Previous testimonial"
+                      onClick={() =>
+                        setTestimonialIndex(
+                          (prev) =>
+                            (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
+                        )
+                      }
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E6E6E3] bg-[#F7F7F5] text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8]"
+                    >
+                      <ArrowLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next testimonial"
+                      onClick={() =>
+                        setTestimonialIndex((prev) => (prev + 1) % TESTIMONIALS.length)
+                      }
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E6E6E3] bg-[#F7F7F5] text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8]"
+                    >
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </main>

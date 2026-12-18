@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import { Toaster } from "sonner";
 import { Footer } from "@/components/Footer";
-import { InnerHeader } from "@/components/InnerHeader";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/context/ThemeContext";
 import "./globals.css";
@@ -40,7 +39,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-[#FFFFFF] text-[#0D0D0D] dark:bg-[#0B0D12] dark:text-[#F5F6FA]">
         <ThemeProvider>
           <AuthProvider>
-            <InnerHeader />
             <div className="flex flex-1 flex-col">{children}</div>
             <Footer />
             <Toaster position="top-right" richColors />

@@ -1,9 +1,10 @@
 "use client";
 
-import { Save, User as UserIcon } from "lucide-react";
+import { Save } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { PageBanner } from "@/components/PageBanner";
 import { useAuth } from "@/context/AuthContext";
 import { apiFetch } from "@/lib/api";
 
@@ -84,168 +85,192 @@ export default function ProfilePage() {
 
   if (loading || !user) {
     return (
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12">
-        <div className="h-64 animate-pulse rounded-2xl bg-white dark:bg-slate-900" />
+      <main className="flex flex-1 flex-col bg-[#FFFFFF]">
+        <PageBanner eyebrow="ACCOUNT" title="Loading profile..." />
       </main>
     );
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:px-6">
-      <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white text-white">
-          <UserIcon className="h-5 w-5" />
-        </span>
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-            Profile Settings
-          </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            {user.email} • Role: <span className="capitalize font-semibold">{user.role}</span>
-          </p>
-        </div>
-      </div>
+    <main className="flex flex-1 flex-col bg-[#FFFFFF] dark:bg-[#0B0D12]">
+      <PageBanner
+        eyebrow={`ROLE · ${user.role.toUpperCase()}`}
+        title={user.name}
+        mutedTitle="Profile & Credential Settings"
+        subtitle={user.email}
+      />
 
-      <form
-        onSubmit={handleSubmit}
-        className="mt-8 space-y-5 rounded-2xl border border-[#E6E6E3] bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900"
-      >
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label className="block text-sm font-medium">Full Name</label>
-            <input
-              type="text"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium">Phone Number</label>
-            <input
-              type="text"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="+880-17..."
-              className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
-            />
-          </div>
-        </div>
+      <section className="mx-auto w-full max-w-[860px] flex-1 px-4 py-12 sm:px-6">
+        <div className="mc-bento-shell">
+          <form onSubmit={handleSubmit} className="mc-bento-card space-y-5 p-7 sm:p-8">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#939390]">
+              PERSONAL INFORMATION
+            </span>
 
-        <div>
-          <label className="block text-sm font-medium">Avatar Image URL</label>
-          <input
-            type="url"
-            value={profileImage}
-            onChange={(e) => setProfileImage(e.target.value)}
-            placeholder="https://i.ibb.co/..."
-            className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium">Bio</label>
-          <textarea
-            rows={3}
-            value={bio}
-            onChange={(e) => setBio(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
-          />
-        </div>
-
-        {user.role === "operator" && (
-          <div className="space-y-4 border-t border-[#E6E6E3] pt-5 dark:border-slate-800">
-            <h2 className="text-base font-bold">Specialist &amp; Credential Details</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-sm font-medium">Department</label>
+                <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                  Full Name
+                </label>
                 <input
                   type="text"
-                  value={department}
-                  onChange={(e) => setDepartment(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium">Clinic Affiliation</label>
+                <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                  Phone Number
+                </label>
                 <input
                   type="text"
-                  value={clinicAffiliation}
-                  onChange={(e) => setClinicAffiliation(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium">Location</label>
-                <input
-                  type="text"
-                  value={location}
-                  onChange={(e) => setLocation(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium">Consultation Fee ($)</label>
-                <input
-                  type="number"
-                  min="0"
-                  value={consultationFee}
-                  onChange={(e) => setConsultationFee(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium">Experience (Years)</label>
-                <input
-                  type="number"
-                  min="0"
-                  value={experienceYears}
-                  onChange={(e) => setExperienceYears(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium">License Number</label>
-                <input
-                  type="text"
-                  value={licenseNumber}
-                  onChange={(e) => setLicenseNumber(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+880-17..."
+                  className="mt-1.5 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
                 />
               </div>
             </div>
+
             <div>
-              <label className="block text-sm font-medium">Qualifications</label>
-              <input
-                type="text"
-                value={qualifications}
-                onChange={(e) => setQualifications(e.target.value)}
-                placeholder="MBBS, FCPS (Cardiology)"
-                className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium">License Document URL</label>
+              <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                Avatar Image URL
+              </label>
               <input
                 type="url"
-                value={licenseDocumentUrl}
-                onChange={(e) => setLicenseDocumentUrl(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+                value={profileImage}
+                onChange={(e) => setProfileImage(e.target.value)}
+                placeholder="https://i.ibb.co/..."
+                className="mt-1.5 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
               />
             </div>
-          </div>
-        )}
 
-        <button
-          type="submit"
-          disabled={saving}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0f48b8] disabled:opacity-60"
-        >
-          <Save className="h-4 w-4" />
-          {saving ? "Saving..." : "Save Changes"}
-        </button>
-      </form>
+            <div>
+              <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                Bio
+              </label>
+              <textarea
+                rows={3}
+                value={bio}
+                onChange={(e) => setBio(e.target.value)}
+                className="mt-1.5 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
+              />
+            </div>
+
+            {user.role === "operator" && (
+              <div className="space-y-4 border-t border-[#EFEFEB] pt-5 dark:border-slate-800">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#939390]">
+                  SPECIALIST &amp; LICENSE CREDENTIALS
+                </span>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                      Department
+                    </label>
+                    <input
+                      type="text"
+                      value={department}
+                      onChange={(e) => setDepartment(e.target.value)}
+                      className="mt-1.5 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                      Clinic Affiliation
+                    </label>
+                    <input
+                      type="text"
+                      value={clinicAffiliation}
+                      onChange={(e) => setClinicAffiliation(e.target.value)}
+                      className="mt-1.5 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                      Location
+                    </label>
+                    <input
+                      type="text"
+                      value={location}
+                      onChange={(e) => setLocation(e.target.value)}
+                      className="mt-1.5 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                      Consultation Fee ($)
+                    </label>
+                    <input
+                      type="number"
+                      min="0"
+                      value={consultationFee}
+                      onChange={(e) => setConsultationFee(e.target.value)}
+                      className="mt-1.5 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                      Experience (Years)
+                    </label>
+                    <input
+                      type="number"
+                      min="0"
+                      value={experienceYears}
+                      onChange={(e) => setExperienceYears(e.target.value)}
+                      className="mt-1.5 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                      License Number
+                    </label>
+                    <input
+                      type="text"
+                      value={licenseNumber}
+                      onChange={(e) => setLicenseNumber(e.target.value)}
+                      className="mt-1.5 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                    Qualifications
+                  </label>
+                  <input
+                    type="text"
+                    value={qualifications}
+                    onChange={(e) => setQualifications(e.target.value)}
+                    placeholder="MBBS, FCPS (Cardiology)"
+                    className="mt-1.5 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
+                  />
+                </div>
+                <div>
+                  <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
+                    License Document URL
+                  </label>
+                  <input
+                    type="url"
+                    value={licenseDocumentUrl}
+                    onChange={(e) => setLicenseDocumentUrl(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
+                  />
+                </div>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={saving}
+              className="inline-flex items-center gap-2 rounded-full bg-[#0D0D0D] px-6 py-2.5 text-sm font-medium text-white transition hover:bg-[#1256D8] disabled:opacity-60"
+            >
+              <Save className="h-4 w-4" />
+              {saving ? "Saving..." : "Save Changes →"}
+            </button>
+          </form>
+        </div>
+      </section>
     </main>
   );
 }

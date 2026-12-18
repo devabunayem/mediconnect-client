@@ -2,8 +2,9 @@
 
 import { CheckCircle2, MapPin, Search, Star } from "lucide-react";
 import Link from "next/link";
-import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+import { PageBanner } from "@/components/PageBanner";
 import { apiFetch } from "@/lib/api";
 import type { AuthUser, Department } from "@/types/auth";
 
@@ -65,20 +66,16 @@ function DoctorsCatalogContent() {
   }, [search, department, location, minFee, maxFee, sort, page]);
 
   return (
-    <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-12 sm:px-6 lg:px-8">
-      <div>
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
-          Find Verified Specialists
-        </h1>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-          Filter specialists by department, location, and consultation fee.
-        </p>
-      </div>
-
-      {/* Filters */}
-      <div className="mt-8 grid gap-4 rounded-2xl border border-[#E6E6E3] bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-6 dark:border-slate-800 dark:bg-slate-900">
-        <div className="relative lg:col-span-2">
-          <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400" />
+    <main className="flex flex-1 flex-col bg-[#FFFFFF] dark:bg-[#0B0D12]">
+      <PageBanner
+        eyebrow="SPECIALIST DIRECTORY"
+        title="Find verified specialists,"
+        mutedTitle="filter by specialty & city"
+        subtitle="Explore verified medical professionals and book collision-free telehealth or in-person slots."
+      >
+        {/* Embedded Glassmorphic Search Bar matching Hero */}
+        <div className="mc-glass-search mx-auto max-w-4xl">
+          <Search className="h-4 w-4 shrink-0 text-white/80" />
           <input
             type="text"
             value={search}
@@ -86,167 +83,193 @@ function DoctorsCatalogContent() {
               setPage(1);
               setSearch(e.target.value);
             }}
-            placeholder="Doctor name or qualification..."
-            className="w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] py-2.5 pl-9 pr-3 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
+            placeholder="Search doctor, specialty, or qualification..."
+            className="min-w-0 flex-1"
           />
-        </div>
-
-        <select
-          value={department}
-          onChange={(e) => {
-            setPage(1);
-            setDepartment(e.target.value);
-          }}
-          className="rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-2.5 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
-        >
-          <option value="">All Departments</option>
-          {departments.map((d) => (
-            <option key={d._id} value={d.name}>
-              {d.name}
-            </option>
-          ))}
-        </select>
-
-        <div className="relative">
-          <MapPin className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400" />
-          <input
-            type="text"
-            value={location}
+          <span className="hidden h-5 w-px bg-white/25 sm:block" />
+          <select
+            value={department}
             onChange={(e) => {
               setPage(1);
-              setLocation(e.target.value);
+              setDepartment(e.target.value);
             }}
-            placeholder="Location"
-            className="w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] py-2.5 pl-9 pr-3 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
-          />
-        </div>
-
-        <div className="flex gap-2">
-          <input
-            type="number"
-            min="0"
-            value={minFee}
-            onChange={(e) => {
-              setPage(1);
-              setMinFee(e.target.value);
-            }}
-            placeholder="Min $"
-            className="w-1/2 rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-2.5 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
-          />
-          <input
-            type="number"
-            min="0"
-            value={maxFee}
-            onChange={(e) => {
-              setPage(1);
-              setMaxFee(e.target.value);
-            }}
-            placeholder="Max $"
-            className="w-1/2 rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-2.5 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
-          />
-        </div>
-
-        <select
-          value={sort}
-          onChange={(e) => setSort(e.target.value)}
-          className="rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-2.5 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
-        >
-          <option value="rating">Top Rated</option>
-          <option value="fee_asc">Fee: Low to High</option>
-          <option value="fee_desc">Fee: High to Low</option>
-          <option value="experience">Most Experienced</option>
-        </select>
-      </div>
-
-      {/* Results */}
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {loading ? (
-          Array.from({ length: 6 }).map((_, idx) => (
-            <div
-              key={idx}
-              className="h-48 animate-pulse rounded-2xl border border-[#E6E6E3] bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+            className="max-w-[160px]"
+          >
+            <option value="">All Departments</option>
+            {departments.map((d) => (
+              <option key={d._id} value={d.name}>
+                {d.name}
+              </option>
+            ))}
+          </select>
+          <span className="hidden h-5 w-px bg-white/25 sm:block" />
+          <div className="flex items-center gap-1.5">
+            <MapPin className="h-3.5 w-3.5 text-white/75" />
+            <input
+              type="text"
+              value={location}
+              onChange={(e) => {
+                setPage(1);
+                setLocation(e.target.value);
+              }}
+              placeholder="City"
+              className="w-24"
             />
-          ))
-        ) : doctors.length > 0 ? (
-          doctors.map((doc) => (
-            <div
-              key={doc._id}
-              className="flex flex-col justify-between rounded-2xl border border-[#E6E6E3] bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
-            >
-              <div>
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                        {doc.name}
-                      </h2>
-                      {doc.isVerified && <CheckCircle2 className="h-4 w-4 text-[#1256D8] dark:text-blue-400" />}
-                    </div>
-                    <p className="text-sm font-medium text-[#1256D8] dark:text-blue-400 dark:text-[#9EA8B1]">
-                      {doc.department || "General Medicine"}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                    <Star className="h-3.5 w-3.5 fill-current" />
-                    {doc.averageRating ? doc.averageRating.toFixed(1) : "New"}
-                  </span>
-                </div>
+          </div>
+        </div>
+      </PageBanner>
 
-                <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                  {doc.clinicAffiliation || "Telehealth Practice"} •{" "}
-                  {doc.location || "Online"}
-                </p>
-                {doc.qualifications && (
-                  <p className="mt-2 line-clamp-2 text-xs text-slate-600 dark:text-slate-400">
-                    {doc.qualifications}
-                  </p>
-                )}
-              </div>
-
-              <div className="mt-6 flex items-center justify-between border-t border-[#E6E6E3] pt-4 dark:border-slate-800">
-                <span className="text-base font-bold text-slate-900 dark:text-white">
-                  ${doc.consultationFee ?? 0}
-                </span>
-                <Link
-                  href={`/doctors/${doc._id}`}
-                  className="rounded-xl bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0f48b8]"
-                >
-                  View &amp; Book
-                </Link>
-              </div>
+      <section className="mx-auto w-full max-w-[1160px] flex-1 px-4 py-12 sm:px-6 lg:px-8">
+        {/* Fee & Sort Bar inside Bento Shell */}
+        <div className="mc-bento-shell mb-8">
+          <div className="mc-bento-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#939390]">
+                FEE RANGE:
+              </span>
+              <input
+                type="number"
+                min="0"
+                value={minFee}
+                onChange={(e) => {
+                  setPage(1);
+                  setMinFee(e.target.value);
+                }}
+                placeholder="Min $"
+                className="w-24 rounded-full border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-1.5 text-xs outline-none focus:border-[#1256D8]"
+              />
+              <input
+                type="number"
+                min="0"
+                value={maxFee}
+                onChange={(e) => {
+                  setPage(1);
+                  setMaxFee(e.target.value);
+                }}
+                placeholder="Max $"
+                className="w-24 rounded-full border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-1.5 text-xs outline-none focus:border-[#1256D8]"
+              />
             </div>
-          ))
-        ) : (
-          <div className="col-span-full rounded-2xl border border-dashed border-[#E6E6E3] p-12 text-center text-sm text-slate-500 dark:border-slate-700">
-            No specialists matched your filters.
+
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#939390]">
+                SORT:
+              </span>
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+                className="rounded-full border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-1.5 text-xs font-medium outline-none focus:border-[#1256D8]"
+              >
+                <option value="rating">Top Rated</option>
+                <option value="fee_asc">Fee: Low to High</option>
+                <option value="fee_desc">Fee: High to Low</option>
+                <option value="experience">Most Experienced</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        {/* Bento Results Grid */}
+        <div className="mc-bento-shell">
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {loading ? (
+              Array.from({ length: 6 }).map((_, idx) => (
+                <div key={idx} className="mc-bento-card h-52 animate-pulse p-6" />
+              ))
+            ) : doctors.length > 0 ? (
+              doctors.map((doc) => (
+                <div
+                  key={doc._id}
+                  className="mc-bento-card flex flex-col justify-between p-6 transition hover:border-[#1256D8]/40"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1256D8] text-sm font-semibold text-white">
+                          {doc.name.charAt(0).toUpperCase()}
+                        </span>
+                        <div>
+                          <div className="flex items-center gap-1.5">
+                            <h2 className="text-[16px] font-medium text-[#0D0D0D] dark:text-white">
+                              {doc.name}
+                            </h2>
+                            {doc.isVerified && (
+                              <CheckCircle2 className="h-4 w-4 text-[#1256D8]" />
+                            )}
+                          </div>
+                          <span className="mt-0.5 inline-block rounded-full bg-[#1256D8]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#1256D8]">
+                            {doc.department || "General Medicine"}
+                          </span>
+                        </div>
+                      </div>
+                      <span className="mc-mini-pill inline-flex items-center gap-1">
+                        <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                        {doc.averageRating ? doc.averageRating.toFixed(1) : "New"}
+                      </span>
+                    </div>
+
+                    <p className="mt-4 text-xs text-[#61625E] dark:text-slate-400">
+                      {doc.clinicAffiliation || "Telehealth Practice"} ·{" "}
+                      {doc.location || "Online"}
+                    </p>
+                    {doc.qualifications && (
+                      <p className="mt-1.5 line-clamp-2 text-xs text-[#61625E]">
+                        {doc.qualifications}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="mt-6 flex items-center justify-between border-t border-[#EFEFEB] pt-4 dark:border-slate-800">
+                    <div>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#939390]">
+                        Fee
+                      </span>
+                      <p className="text-base font-semibold text-[#0D0D0D] dark:text-white">
+                        ${doc.consultationFee ?? 0}
+                      </p>
+                    </div>
+                    <Link
+                      href={`/doctors/${doc._id}`}
+                      className="rounded-full bg-[#0D0D0D] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#1256D8] dark:bg-white dark:text-[#0D0D0D]"
+                    >
+                      View &amp; Book →
+                    </Link>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className="mc-bento-card col-span-full p-12 text-center text-sm text-[#61625E]">
+                No specialists matched your filters.
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <div className="mt-10 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              disabled={page <= 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              className="mc-mini-pill disabled:opacity-40"
+            >
+              ← Previous
+            </button>
+            <span className="font-mono text-xs text-[#61625E]">
+              Page {page} of {totalPages}
+            </span>
+            <button
+              type="button"
+              disabled={page >= totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              className="mc-mini-pill disabled:opacity-40"
+            >
+              Next →
+            </button>
           </div>
         )}
-      </div>
-
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="mt-10 flex items-center justify-center gap-3">
-          <button
-            type="button"
-            disabled={page <= 1}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="rounded-lg border border-[#E6E6E3] px-4 py-2 text-sm font-medium disabled:opacity-40 dark:border-slate-700"
-          >
-            Previous
-          </button>
-          <span className="text-sm text-slate-600 dark:text-slate-400">
-            Page {page} of {totalPages}
-          </span>
-          <button
-            type="button"
-            disabled={page >= totalPages}
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="rounded-lg border border-[#E6E6E3] px-4 py-2 text-sm font-medium disabled:opacity-40 dark:border-slate-700"
-          >
-            Next
-          </button>
-        </div>
-      )}
+      </section>
     </main>
   );
 }
@@ -255,7 +278,7 @@ export default function DoctorsPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-slate-500">
+        <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-[#61625E]">
           Loading specialists...
         </div>
       }
