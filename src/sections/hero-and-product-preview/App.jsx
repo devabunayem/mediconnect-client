@@ -1,11 +1,592 @@
 "use client";
-import {useState,useEffect,useRef} from 'react';
-import Background from './Background';
-import {Icon,Desk,Agent,Workflows,HelpCenter} from './Scenes';
-const products=[{name:'Help Desk',icon:'desk',path:'/help-desk',text:'Answer every channel in one inbox, with AI and your team in the same conversation.',duration:26330},{name:'Fibi AI Agent',icon:'fibi',path:'/ai-agent',text:'Resolve questions and take action for customers from your own docs, at any hour.',duration:27194},{name:'Workflows',icon:'flow',path:'/automation',text:'Route, tag and escalate every conversation by the customer’s account, with AI as a step.',duration:14800},{name:'Help Center',icon:'book',path:'/help-center',text:'Publish help articles and API docs in one site, the same content your AI agent answers from.',duration:14100}];
-const menus={Product:[{heading:'PRODUCTS',items:[['Help Desk','One inbox for every conversation','/help-desk','desk'],['Fibi AI Agent','Automate your support with AI','/ai-agent','fibi'],['Help Center','Let customers help themselves','/help-center','book'],['Feedback','Collect & prioritize customer feedback','/customer-feedback','plus'],['Outbound','Help customers before they ask','/outbound','plus']]},{heading:'FEATURES',items:[['Tickets','','/help-desk/tickets','sidebar'],['Live chat','','/help-desk','desk'],['Workflows','','/automation','flow'],['Reporting','','/help-desk/reporting','plus'],['API docs','','/api-documentation','plus'],['Customer Portal','','https://help.featurebase.app/en/articles/9114941-customer-portal-overview','plus']]},{heading:'MORE',items:[['Integrations','','/integrations','plus'],['MCP','','/integrations/mcp','plus']]}],Solutions:[{heading:'BY STAGE',items:[['Startups','Built for fast-moving teams','/startups','plus'],['Enterprise','Scalable for large organizations','/enterprise','plus']]},{heading:'MOVING OVER',items:[['Switch','','/switch','plus'],['ROI calculator','','/roi-calculator','plus'],['Book a demo','','/demo','plus']]}],Resources:[{heading:'LEARN',items:[['Help center','Answers to your questions','https://help.featurebase.app','book'],['Documentation','API, SDKs, and webhooks','https://help.featurebase.app/api-reference','plus'],['Academy','Essential features explained','https://help.featurebase.app/articles/2653075-help-center-demos','plus'],['Blog','Latest on all things support','/blog','plus']]},{heading:'COMPANY',items:[['Manifesto','','/about','plus'],['Careers','','/careers','plus'],['Security','','/security','plus'],['Affiliates','','https://feedback.featurebase.app/p/referral-program-for-featurebase','plus']]},{heading:"WHAT'S NEW",items:[['Updates','','https://feedback.featurebase.app/changelog','plus'],['Roadmap','','https://feedback.featurebase.app/roadmap','plus']]}]};
-const url=path=>path.startsWith('http')?path:'https://www.featurebase.app'+path;
-function Header(){const [open,setOpen]=useState(null),[scrolled,setScrolled]=useState(false);const close=useRef();useEffect(()=>{function key(e){if(e.key==='Escape')setOpen(null)}function scroll(){setScrolled(scrollY>24);setOpen(null)}addEventListener('keydown',key);addEventListener('scroll',scroll,{passive:true});return()=>{removeEventListener('keydown',key);removeEventListener('scroll',scroll)}},[]);return <header className={'site-header '+(scrolled?'scrolled':'')} onMouseLeave={()=>{close.current=setTimeout(()=>setOpen(null),140)}} onMouseEnter={()=>clearTimeout(close.current)}><div className="nav-inner"><a className="brand" href="https://www.featurebase.app/" aria-label="Featurebase home"><span className="logo-tile"><Icon name="logo" size={22}/></span><b>Featurebase</b></a><nav aria-label="Main"><div className="nav-links">{Object.keys(menus).map(name=><button key={name} onMouseEnter={()=>setOpen(name)} onFocus={()=>setOpen(name)} onClick={()=>setOpen(open===name?null:name)} aria-expanded={open===name}>{name}<Icon name="chevron" size={13}/></button>)}<a href="https://www.featurebase.app/customers" onMouseEnter={()=>setOpen(null)}>Customers</a><a href="https://www.featurebase.app/pricing" onMouseEnter={()=>setOpen(null)}>Pricing</a></div>{open&&<div className={'nav-dropdown nav-'+open.toLowerCase()}><div className="menu-cols">{menus[open].map(col=><div className="menu-col" key={col.heading}><small>{col.heading}</small>{col.items.map(([name,text,path,icon])=><a key={name} href={url(path)}><Icon name={icon}/><span><b>{name}</b>{text&&<p>{text}</p>}</span></a>)}</div>)}{open!=='Resources'&&<a className="menu-feature" href={url(open==='Product'?'/demo':'/customers/amplemarket')}><div className="feature-art"><span>✦</span></div><small>{open==='Product'?'DEMO':'CUSTOMER STORY'}</small><b>{open==='Product'?'See Featurebase live →':'Amplemarket →'}</b>{open==='Product'&&<p>Book a quick demo with our team, or try the product yourself live.</p>}</a>}</div></div>}</nav><div className="nav-actions"><a className="pill glass" href="https://auth.featurebase.app/login">Log in</a><a className="pill white" href="https://auth.featurebase.app/register">Start for free</a></div></div></header>}
-function Cookies(){const [show,setShow]=useState(()=>{try{return !sessionStorage.getItem('cookie-choice')}catch{return true}});function dismiss(){setShow(false);try{sessionStorage.setItem('cookie-choice','chosen')}catch{}}return show&&<div className="cookies" role="dialog" aria-label="Cookie preferences"><b>Choose your cookies</b><p>Cookies help this site work and improve your experience. <a href="https://help.featurebase.app/articles/1850646-cookie-policy">Cookie Settings</a></p><button onClick={dismiss}>Accept all</button><button onClick={dismiss}>Reject non-essential cookies</button></div>}
-function Messenger(){const [open,setOpen]=useState(false),[tab,setTab]=useState('Home'),[message,setMessage]=useState(false);return <><button className="messenger-launch" aria-label={open?'Close messenger':'Open messenger'} onClick={()=>setOpen(!open)}>{open?<span>⌄</span>:<svg viewBox="0 0 40 40"><path d="M31 8a15 15 0 1 0 3 22l1 6-7-2a15 15 0 0 0 3-26" fill="white"/><path d="M28 12c-9-5-19 5-13 14m1 1c7 5 16-1 15-9" fill="none" stroke="#4657ff" strokeWidth="1.5"/><path d="m13 23 3 5 5-2" fill="none" stroke="#4657ff"/></svg>}</button>{open&&<div className="messenger"><div className="messenger-body">{tab==='Home'?<><div className="messenger-hero"><span className="logo-tile"><Icon name="logo"/></span><h2>Hey there! 👋<br/>How can we help?</h2></div><button className="messenger-item" onClick={()=>{setTab('Messages');setMessage(true)}}>Send us a message <span>➤</span></button><div className="messenger-card"><p>Submit ticket</p><button onClick={()=>{setTab('Messages');setMessage(true)}}>🐛 Bug Report　›</button></div><div className="messenger-card"><p>Popular articles</p>{['Featurebase overview','Explore demos','Featurebase MCP server'].map(s=><a href="https://help.featurebase.app/" key={s}>{s}　↗</a>)}</div><div className="messenger-card"><p>Links</p><a href="https://feedback.featurebase.app/">Leave us feedback ↗</a><a href="mailto:support@featurebase.app">Reach out to us by email ↗</a></div></>:tab==='Messages'?<><h2>Messages</h2>{message?<><div className="messenger-card"><b>Hi! How can we help you?</b><p>This editable preview keeps conversations local.</p></div><textarea placeholder="Type your message…"/><button className="local-send" onClick={()=>setMessage(false)}>Save draft</button></>:<><p>Your conversations will appear here.</p><button className="local-send" onClick={()=>setMessage(true)}>Send us a message</button></>}</>:<><h2>{tab}</h2>{tab==='Help'?<><input placeholder="Search for articles…"/>{['Featurebase overview','Explore demos','Getting started'].map(s=><a className="messenger-item" href="https://help.featurebase.app" key={s}>{s}　↗</a>)}</>:<div className="messenger-card"><h3>Telegram support channel</h3><p>Connect your customers and team through Telegram.</p><a href="https://feedback.featurebase.app/changelog">Read latest updates ↗</a></div>}</>}</div><div className="messenger-tabs">{['Home','Messages','Help','Updates'].map((s,i)=><button key={s} className={s===tab?'selected':''} onClick={()=>setTab(s)}><span>{['⌂','▢','▣','♧'][i]}</span>{s}</button>)}</div><div className="powered">Powered by　<b>Featurebase</b></div></div>}</>}
-export default function App(){const [active,setActive]=useState(0),[replay,setReplay]=useState(0),[auto,setAuto]=useState(true),[time,setTime]=useState(0);const start=useRef(performance.now()),stage=useRef(),visible=useRef(true);const tabs=useRef([]);useEffect(()=>{let observer=new IntersectionObserver(([e])=>visible.current=e.isIntersecting,{threshold:.3});observer.observe(stage.current);return()=>observer.disconnect()},[]);useEffect(()=>{start.current=performance.now();setTime(0);const id=setInterval(()=>{if(!visible.current)return;const elapsed=performance.now()-start.current;const duration=products[active].duration;if(auto&&elapsed>=duration){setActive(a=>(a+1)%4);setReplay(r=>r+1)}else setTime(elapsed%(duration+3450));},60);return()=>clearInterval(id)},[active,replay,auto]);function choose(i,focus=false){setAuto(false);setActive(i);setReplay(r=>r+1);if(focus)tabs.current[i]?.focus()}function key(e){let i=e.key==='ArrowRight'||e.key==='ArrowDown'?(active+1)%4:e.key==='ArrowLeft'||e.key==='ArrowUp'?(active+3)%4:e.key==='Home'?0:e.key==='End'?3:-1;if(i>=0){e.preventDefault();choose(i,true)}}const p=products[active];return <main><section className="hero" aria-labelledby="hero-title"><Background/><Header/><div className="hero-copy"><h1 id="hero-title">AI support across every channel,<br/><span>built for modern software teams</span></h1><p>The complete support suite for your team and AI. Resolve up to 80% of<br className="desktop-break"/> support with AI and turn every conversation into a product signal.</p><div className="hero-actions"><a className="pill white" href="https://auth.featurebase.app/register">Start for free</a><a className="pill glass" href="https://www.featurebase.app/demo">Get a demo</a></div></div><div className="product-preview"><div className="product-tabs" role="tablist" aria-label="Products" onKeyDown={key}><div className="tab-highlight" style={{left:[0,131,278,412][active],width:[127,143,130,139][active]}}/>{products.map((p,i)=><button key={p.name} ref={e=>tabs.current[i]=e} role="tab" id={'product-tab-'+i} aria-selected={active===i} aria-controls={'product-panel-'+i} tabIndex={active===i?0:-1} onClick={()=>choose(i)}><Icon name={p.icon} size={15}/>{p.name}</button>)}</div><div ref={stage} className="preview-stage"><div className="scene" key={active+'-'+replay} role="tabpanel" id={'product-panel-'+active} aria-labelledby={'product-tab-'+active}>{active===0?<Desk time={time}/>:active===1?<Agent time={time}/>:active===2?<Workflows time={time}/>:<HelpCenter time={time}/>}</div><div className="preview-caption"><span className="caption-icon"><Icon name={p.icon} size={18}/></span><div><b>{p.name}</b><p>{p.text}</p></div><a href={url(p.path)}>Learn more</a></div></div></div></section><Cookies/><Messenger/></main>}
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { useAuth } from "@/context/AuthContext";
+import Background from "./Background";
+import { Agent, Desk, HelpCenter, Icon, Workflows } from "./Scenes";
+
+const products = [
+  {
+    name: "Help Desk",
+    icon: "desk",
+    path: "/help-desk",
+    text: "Answer every channel in one inbox, with AI and your team in the same conversation.",
+    duration: 26330,
+  },
+  {
+    name: "Fibi AI Agent",
+    icon: "fibi",
+    path: "/ai-agent",
+    text: "Resolve questions and take action for customers from your own docs, at any hour.",
+    duration: 27194,
+  },
+  {
+    name: "Workflows",
+    icon: "flow",
+    path: "/automation",
+    text: "Route, tag and escalate every conversation by the customer’s account, with AI as a step.",
+    duration: 14800,
+  },
+  {
+    name: "Help Center",
+    icon: "book",
+    path: "/help-center",
+    text: "Publish help articles and API docs in one site, the same content your AI agent answers from.",
+    duration: 14100,
+  },
+];
+
+const menus = {
+  Platform: [
+    {
+      heading: "CORE CARE",
+      items: [
+        ["Specialist Booking", "Book verified doctors & clinics", "/doctors", "desk"],
+        ["AI Health Assistant", "Symptom triage & department guidance", "/ai-assistant", "fibi"],
+        ["Clinics & Departments", "Explore medical specialties", "/#departments", "book"],
+        ["Video Telehealth", "Secure online consultations", "/doctors", "plus"],
+      ],
+    },
+    {
+      heading: "PORTALS",
+      items: [
+        ["Patient Dashboard", "", "/dashboard/patient", "sidebar"],
+        ["Doctor / Clinic Portal", "", "/dashboard/operator", "flow"],
+        ["Admin Governance", "", "/dashboard/admin", "plus"],
+        ["My Profile", "", "/profile", "plus"],
+      ],
+    },
+    {
+      heading: "TRUST & BILLING",
+      items: [
+        ["Verified Credentials", "", "/about", "plus"],
+        ["Secure Payments", "", "/dashboard/patient", "plus"],
+      ],
+    },
+  ],
+  "For Care": [
+    {
+      heading: "BY ROLE",
+      items: [
+        ["For Patients", "Instant slot booking & prescriptions", "/doctors", "plus"],
+        ["For Doctors & Clinics", "Manage schedules, queue & earnings", "/register", "plus"],
+      ],
+    },
+    {
+      heading: "SPECIALTIES",
+      items: [
+        ["Cardiology", "", "/doctors?department=Cardiology", "plus"],
+        ["Neurology", "", "/doctors?department=Neurology", "plus"],
+        ["Pediatrics", "", "/doctors?department=Pediatrics", "plus"],
+      ],
+    },
+  ],
+  Resources: [
+    {
+      heading: "LEARN",
+      items: [
+        ["How MediConnect Works", "4-step booking & care flow", "/#how-it-works", "book"],
+        ["AI Health Guidance", "Triage & specialist matching", "/ai-assistant", "fibi"],
+        ["Medical Specialties", "Browse all departments", "/#departments", "plus"],
+      ],
+    },
+    {
+      heading: "COMPANY",
+      items: [
+        ["About MediConnect", "", "/about", "plus"],
+        ["Contact & Support", "", "/contact", "plus"],
+        ["Emergency Helpline", "", "/contact", "plus"],
+      ],
+    },
+    {
+      heading: "DISCOVER",
+      items: [
+        ["Verified Doctors", "", "/doctors", "plus"],
+        ["Patient Reviews", "", "/#departments", "plus"],
+      ],
+    },
+  ],
+};
+
+const url = (path) =>
+  path.startsWith("http") || path.startsWith("/") ? path : "https://www.featurebase.app" + path;
+
+function MediConnectWhiteLogo() {
+  return (
+    <svg
+      width="26"
+      height="26"
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M12.5 4C12.5 2.89543 13.3954 2 14.5 2H17.5C18.6046 2 19.5 2.89543 19.5 4V12.5H28C29.1046 12.5 30 13.3954 30 14.5V17.5C30 18.6046 29.1046 19.5 28 19.5H19.5V28C19.5 29.1046 18.6046 30 17.5 30H14.5C13.3954 30 12.5 29.1046 12.5 28V19.5H4C2.89543 19.5 2 18.6046 2 17.5V14.5C2 13.3954 2.89543 12.5 4 12.5H12.5V4Z"
+        fill="#FFFFFF"
+      />
+      <circle cx="16" cy="16" r="2.6" fill="#1256D8" />
+      <circle cx="16" cy="7.5" r="1.4" fill="#1256D8" />
+      <circle cx="16" cy="24.5" r="1.4" fill="#1256D8" />
+      <circle cx="7.5" cy="16" r="1.4" fill="#1256D8" />
+      <circle cx="24.5" cy="16" r="1.4" fill="#1256D8" />
+      <path
+        d="M16 9V13.4M16 18.6V23M9 16H13.4M18.6 16H23"
+        stroke="#1256D8"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function Header() {
+  const { user, logout } = useAuth();
+  const [open, setOpen] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
+  const close = useRef();
+
+  useEffect(() => {
+    function key(e) {
+      if (e.key === "Escape") setOpen(null);
+    }
+    function scroll() {
+      setScrolled(scrollY > 24);
+      setOpen(null);
+    }
+    addEventListener("keydown", key);
+    addEventListener("scroll", scroll, { passive: true });
+    return () => {
+      removeEventListener("keydown", key);
+      removeEventListener("scroll", scroll);
+    };
+  }, []);
+
+  const dropdownClass =
+    open === "For Care" ? "nav-solutions" : open ? "nav-" + open.toLowerCase() : "";
+
+  return (
+    <header
+      className={"site-header " + (scrolled ? "scrolled" : "")}
+      onMouseLeave={() => {
+        close.current = setTimeout(() => setOpen(null), 140);
+      }}
+      onMouseEnter={() => clearTimeout(close.current)}
+    >
+      <div className="nav-inner">
+        <Link className="brand" href="/" aria-label="MediConnect home">
+          <MediConnectWhiteLogo />
+          <b>MediConnect</b>
+        </Link>
+
+        <nav aria-label="Main">
+          <div className="nav-links">
+            {Object.keys(menus).map((name) => (
+              <button
+                key={name}
+                onMouseEnter={() => setOpen(name)}
+                onFocus={() => setOpen(name)}
+                onClick={() => setOpen(open === name ? null : name)}
+                aria-expanded={open === name}
+              >
+                {name}
+                <Icon name="chevron" size={13} />
+              </button>
+            ))}
+            <Link href="/doctors" onMouseEnter={() => setOpen(null)}>
+              Specialists
+            </Link>
+            <Link href="/contact" onMouseEnter={() => setOpen(null)}>
+              Contact
+            </Link>
+          </div>
+
+          {open && (
+            <div className={"nav-dropdown " + dropdownClass}>
+              <div className="menu-cols">
+                {menus[open].map((col) => (
+                  <div className="menu-col" key={col.heading}>
+                    <small>{col.heading}</small>
+                    {col.items.map(([name, text, path, icon]) => (
+                      <Link key={name} href={path} onClick={() => setOpen(null)}>
+                        <Icon name={icon} />
+                        <span>
+                          <b>{name}</b>
+                          {text && <p>{text}</p>}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                ))}
+                {open !== "Resources" && (
+                  <Link
+                    className="menu-feature"
+                    href={open === "Platform" ? "/doctors" : "/ai-assistant"}
+                    onClick={() => setOpen(null)}
+                  >
+                    <div className="feature-art">
+                      <span>✦</span>
+                    </div>
+                    <small>{open === "Platform" ? "LIVE CARE" : "AI TRIAGE"}</small>
+                    <b>
+                      {open === "Platform"
+                        ? "Find a Verified Specialist →"
+                        : "Try AI Health Assistant →"}
+                    </b>
+                    {open === "Platform" && (
+                      <p>
+                        Browse verified doctors, inspect open consultation slots, and book
+                        instantly.
+                      </p>
+                    )}
+                  </Link>
+                )}
+              </div>
+            </div>
+          )}
+        </nav>
+
+        <div className="nav-actions">
+          {user ? (
+            <>
+              <Link className="pill glass" href={`/dashboard/${user.role}`}>
+                Dashboard
+              </Link>
+              <button type="button" className="pill white" onClick={logout}>
+                Log out
+              </button>
+            </>
+          ) : (
+            <>
+              <Link className="pill glass" href="/login">
+                Log in
+              </Link>
+              <Link className="pill white" href="/register">
+                Get Started
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function Cookies() {
+  const [show, setShow] = useState(() => {
+    try {
+      return !sessionStorage.getItem("cookie-choice");
+    } catch {
+      return true;
+    }
+  });
+  function dismiss() {
+    setShow(false);
+    try {
+      sessionStorage.setItem("cookie-choice", "chosen");
+    } catch {}
+  }
+  return (
+    show && (
+      <div className="cookies" role="dialog" aria-label="Cookie preferences">
+        <b>Choose your cookies</b>
+        <p>
+          Cookies help this site work and improve your experience.{" "}
+          <Link href="/about">Privacy Policy</Link>
+        </p>
+        <button onClick={dismiss}>Accept all</button>
+        <button onClick={dismiss}>Reject non-essential cookies</button>
+      </div>
+    )
+  );
+}
+
+function Messenger() {
+  const [open, setOpen] = useState(false);
+  const [tab, setTab] = useState("Home");
+  const [message, setMessage] = useState(false);
+  return (
+    <>
+      <button
+        className="messenger-launch"
+        aria-label={open ? "Close messenger" : "Open messenger"}
+        onClick={() => setOpen(!open)}
+      >
+        {open ? (
+          <span>⌄</span>
+        ) : (
+          <svg viewBox="0 0 40 40">
+            <path
+              d="M31 8a15 15 0 1 0 3 22l1 6-7-2a15 15 0 0 0 3-26"
+              fill="white"
+            />
+            <path
+              d="M28 12c-9-5-19 5-13 14m1 1c7 5 16-1 15-9"
+              fill="none"
+              stroke="#4657ff"
+              strokeWidth="1.5"
+            />
+            <path d="m13 23 3 5 5-2" fill="none" stroke="#4657ff" />
+          </svg>
+        )}
+      </button>
+      {open && (
+        <div className="messenger">
+          <div className="messenger-body">
+            {tab === "Home" ? (
+              <>
+                <div className="messenger-hero">
+                  <span className="logo-tile">
+                    <Icon name="logo" />
+                  </span>
+                  <h2>
+                    Hey there! 👋
+                    <br />
+                    How can we help?
+                  </h2>
+                </div>
+                <button
+                  className="messenger-item"
+                  onClick={() => {
+                    setTab("Messages");
+                    setMessage(true);
+                  }}
+                >
+                  Send us a message <span>➤</span>
+                </button>
+                <div className="messenger-card">
+                  <p>Care Support</p>
+                  <button
+                    onClick={() => {
+                      setTab("Messages");
+                      setMessage(true);
+                    }}
+                  >
+                    🩺 Specialist Booking Help ›
+                  </button>
+                </div>
+                <div className="messenger-card">
+                  <p>Quick Links</p>
+                  <Link href="/doctors">Find Verified Specialists ↗</Link>
+                  <Link href="/ai-assistant">AI Health Assistant ↗</Link>
+                  <Link href="/contact">Contact Care Desk ↗</Link>
+                </div>
+              </>
+            ) : tab === "Messages" ? (
+              <>
+                <h2>Messages</h2>
+                {message ? (
+                  <>
+                    <div className="messenger-card">
+                      <b>Hi! How can we help you?</b>
+                      <p>This editable preview keeps conversations local.</p>
+                    </div>
+                    <textarea placeholder="Type your message…" />
+                    <button className="local-send" onClick={() => setMessage(false)}>
+                      Save draft
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <p>Your conversations will appear here.</p>
+                    <button className="local-send" onClick={() => setMessage(true)}>
+                      Send us a message
+                    </button>
+                  </>
+                )}
+              </>
+            ) : (
+              <>
+                <h2>{tab}</h2>
+                {tab === "Help" ? (
+                  <>
+                    <input placeholder="Search for articles…" />
+                    <Link className="messenger-item" href="/doctors">
+                      Browse Specialists ↗
+                    </Link>
+                    <Link className="messenger-item" href="/about">
+                      About MediConnect ↗
+                    </Link>
+                  </>
+                ) : (
+                  <div className="messenger-card">
+                    <h3>MediConnect Care Updates</h3>
+                    <p>Verified specialists &amp; instant telehealth booking.</p>
+                    <Link href="/doctors">Explore specialists ↗</Link>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+          <div className="messenger-tabs">
+            {["Home", "Messages", "Help", "Updates"].map((s, i) => (
+              <button
+                key={s}
+                className={s === tab ? "selected" : ""}
+                onClick={() => setTab(s)}
+              >
+                <span>{["⌂", "▢", "▣", "♧"][i]}</span>
+                {s}
+              </button>
+            ))}
+          </div>
+          <div className="powered">
+            Powered by <b>MediConnect</b>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+export default function App() {
+  const [active, setActive] = useState(0);
+  const [replay, setReplay] = useState(0);
+  const [auto, setAuto] = useState(true);
+  const [time, setTime] = useState(0);
+  const start = useRef(performance.now());
+  const stage = useRef();
+  const visible = useRef(true);
+  const tabs = useRef([]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([e]) => (visible.current = e.isIntersecting),
+      { threshold: 0.3 }
+    );
+    observer.observe(stage.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    start.current = performance.now();
+    setTime(0);
+    const id = setInterval(() => {
+      if (!visible.current) return;
+      const elapsed = performance.now() - start.current;
+      const duration = products[active].duration;
+      if (auto && elapsed >= duration) {
+        setActive((a) => (a + 1) % 4);
+        setReplay((r) => r + 1);
+      } else setTime(elapsed % (duration + 3450));
+    }, 60);
+    return () => clearInterval(id);
+  }, [active, replay, auto]);
+
+  function choose(i, focus = false) {
+    setAuto(false);
+    setActive(i);
+    setReplay((r) => r + 1);
+    if (focus) tabs.current[i]?.focus();
+  }
+
+  function key(e) {
+    const i =
+      e.key === "ArrowRight" || e.key === "ArrowDown"
+        ? (active + 1) % 4
+        : e.key === "ArrowLeft" || e.key === "ArrowUp"
+          ? (active + 3) % 4
+          : e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? 3
+              : -1;
+    if (i >= 0) {
+      e.preventDefault();
+      choose(i, true);
+    }
+  }
+
+  const p = products[active];
+
+  return (
+    <main>
+      <section className="hero" aria-labelledby="hero-title">
+        <Background />
+        <Header />
+        <div className="hero-copy">
+          <h1 id="hero-title">
+            AI support across every channel,
+            <br />
+            <span>built for modern software teams</span>
+          </h1>
+          <p>
+            The complete support suite for your team and AI. Resolve up to 80% of
+            <br className="desktop-break" /> support with AI and turn every
+            conversation into a product signal.
+          </p>
+          <div className="hero-actions">
+            <a className="pill white" href="https://auth.featurebase.app/register">
+              Start for free
+            </a>
+            <a className="pill glass" href="https://www.featurebase.app/demo">
+              Get a demo
+            </a>
+          </div>
+        </div>
+        <div className="product-preview">
+          <div
+            className="product-tabs"
+            role="tablist"
+            aria-label="Products"
+            onKeyDown={key}
+          >
+            <div
+              className="tab-highlight"
+              style={{
+                left: [0, 131, 278, 412][active],
+                width: [127, 143, 130, 139][active],
+              }}
+            />
+            {products.map((prod, i) => (
+              <button
+                key={prod.name}
+                ref={(e) => (tabs.current[i] = e)}
+                role="tab"
+                id={"product-tab-" + i}
+                aria-selected={active === i}
+                aria-controls={"product-panel-" + i}
+                tabIndex={active === i ? 0 : -1}
+                onClick={() => choose(i)}
+              >
+                <Icon name={prod.icon} size={15} />
+                {prod.name}
+              </button>
+            ))}
+          </div>
+          <div ref={stage} className="preview-stage">
+            <div
+              className="scene"
+              key={active + "-" + replay}
+              role="tabpanel"
+              id={"product-panel-" + active}
+              aria-labelledby={"product-tab-" + active}
+            >
+              {active === 0 ? (
+                <Desk time={time} />
+              ) : active === 1 ? (
+                <Agent time={time} />
+              ) : active === 2 ? (
+                <Workflows time={time} />
+              ) : (
+                <HelpCenter time={time} />
+              )}
+            </div>
+            <div className="preview-caption">
+              <span className="caption-icon">
+                <Icon name={p.icon} size={18} />
+              </span>
+              <div>
+                <b>{p.name}</b>
+                <p>{p.text}</p>
+              </div>
+              <a href={url(p.path)}>Learn more</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <Cookies />
+      <Messenger />
+    </main>
+  );
+}
