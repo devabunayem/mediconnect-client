@@ -87,7 +87,7 @@ export function VerifiedDoctorsCarousel({
           {Array.from({ length: 5 }).map((_, idx) => (
             <div
               key={idx}
-              className="aspect-[3/4] w-[248px] shrink-0 animate-pulse rounded-[20px] bg-[#1256D8]/20 sm:w-[260px]"
+              className="aspect-[4/4.85] w-[256px] shrink-0 animate-pulse rounded-[20px] bg-[#1256D8]/20 sm:w-[272px]"
             />
           ))}
         </div>
@@ -101,7 +101,7 @@ export function VerifiedDoctorsCarousel({
             <Link
               key={doc._id}
               href={`/doctors/${doc._id}`}
-              className="group relative block aspect-[3/4] w-[248px] shrink-0 snap-start overflow-hidden rounded-[20px] bg-[#1256D8] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(18,86,216,0.22)] sm:w-[260px]"
+              className="group relative block aspect-[4/4.85] w-[256px] shrink-0 snap-start overflow-hidden rounded-[20px] bg-[#1256D8] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(18,86,216,0.22)] sm:w-[272px]"
             >
               {doc.profileImage ? (
                 <Image
@@ -109,8 +109,8 @@ export function VerifiedDoctorsCarousel({
                   alt={doc.name}
                   fill
                   unoptimized
-                  sizes="(max-width: 640px) 248px, 260px"
-                  className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  sizes="(max-width: 640px) 256px, 272px"
+                  className="object-cover object-bottom origin-bottom transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center bg-[#1256D8] text-5xl font-medium text-white/30">
@@ -119,7 +119,7 @@ export function VerifiedDoctorsCarousel({
               )}
 
               {/* Crisp editorial top-left identity */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 z-10 p-5">
+              <div className="pointer-events-none absolute inset-x-0 top-0 z-10 p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <h3 className="text-[17px] font-medium leading-tight tracking-[-0.02em] text-white">

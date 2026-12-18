@@ -155,14 +155,14 @@ function DoctorDetailContent() {
           {(doctor.qualifications || doctor.bio || doctor.profileImage) && (
             <div className="mc-bento-card flex flex-col gap-5 p-6 sm:flex-row sm:items-start sm:p-8">
               {doctor.profileImage && (
-                <div className="relative aspect-[3/4] w-24 shrink-0 overflow-hidden rounded-2xl bg-[#1256D8] sm:w-28">
+                <div className="relative aspect-[4/4.5] w-24 shrink-0 overflow-hidden rounded-2xl bg-[#1256D8] sm:w-28">
                   <Image
                     src={doctor.profileImage}
                     alt={doctor.name}
                     fill
                     unoptimized
                     sizes="112px"
-                    className="object-cover object-top"
+                    className="object-cover object-bottom"
                   />
                 </div>
               )}

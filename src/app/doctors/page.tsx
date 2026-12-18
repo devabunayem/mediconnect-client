@@ -504,7 +504,7 @@ function DoctorsCatalogContent() {
                 {/* Large Cobalt-Blue Portrait Showcase */}
                 <Link
                   href={`/doctors/${doc._id}`}
-                  className="relative block aspect-[4/4.2] w-full overflow-hidden bg-[#1256D8]"
+                  className="relative block aspect-[4/4.45] w-full overflow-hidden bg-[#1256D8]"
                 >
                   {doc.profileImage ? (
                     <Image
@@ -513,7 +513,7 @@ function DoctorsCatalogContent() {
                       fill
                       unoptimized
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
-                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      className="object-cover object-bottom origin-bottom transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center bg-[#1256D8] text-6xl font-medium text-white/30">
@@ -522,7 +522,7 @@ function DoctorsCatalogContent() {
                   )}
 
                   {/* Top Metadata Pills tucked cleanly inside upper cobalt headroom */}
-                  <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+                  <div className="pointer-events-none absolute inset-x-3.5 top-3.5 flex items-center justify-between gap-2">
                     {doc.isVerified ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11px] font-medium text-[#0D0D0D] shadow-[0_4px_14px_rgba(13,13,13,0.12)]">
                         <CheckCircle2 className="h-3.5 w-3.5 text-[#1256D8]" />
