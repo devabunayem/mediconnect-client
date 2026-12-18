@@ -103,26 +103,26 @@ export default function HomePage() {
   const spotlightDoctor = featuredDoctors[0];
 
   return (
-    <main className="flex flex-1 flex-col">
-      {/* Hero Section matching MediConnect Reference Design */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#f8fbff] via-[#eef6ff] to-[#e2effd] dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
-        {/* Decorative background blobs & curved arc */}
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-gradient-to-tr from-blue-500/30 to-sky-300/20 blur-2xl" />
-        <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-gradient-to-bl from-blue-500/25 to-sky-300/15 blur-2xl" />
+    <main className="flex flex-1 flex-col bg-[#FFFFFF] dark:bg-[#1a1a1a]">
+      {/* Flat Minimalist Clinical Hero Section (Zero Gradients) */}
+      <section className="relative overflow-hidden border-b border-[#EBEBEB] bg-[#FFFFFF] dark:border-[#303030] dark:bg-[#1a1a1a]">
+        {/* Flat decorative geometric shapes & subtle arc lines */}
+        <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#9EA8B1]/20" />
+        <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#EBEBEB] dark:bg-[#262626]" />
         <svg
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-35 dark:opacity-15"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-40 dark:opacity-15"
           viewBox="0 0 1440 700"
           fill="none"
           aria-hidden="true"
         >
           <path
             d="M420 -40 C 320 260, 480 540, 760 740"
-            stroke="#60a5fa"
+            stroke="#9EA8B1"
             strokeWidth="1.2"
           />
           <path
             d="M-40 520 C 140 580, 260 660, 340 740"
-            stroke="#38bdf8"
+            stroke="#9EA8B1"
             strokeWidth="1.5"
           />
         </svg>
@@ -137,22 +137,21 @@ export default function HomePage() {
                 className="h-11 w-11 object-contain"
               />
               <div>
-                <p className="text-lg font-extrabold tracking-wide text-blue-600 dark:text-blue-400">
-                  MEDICONNECT
+                <p className="text-lg font-extrabold tracking-wide text-[#303030] dark:text-[#FFFFFF]">
+                  MEDI<span className="text-[#9EA8B1]">CONNECT</span>
                 </p>
-                <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                <p className="text-xs font-medium text-[#9EA8B1]">
                   Better Care, Better Connect.
                 </p>
               </div>
             </div>
 
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight text-[#13233b] sm:text-5xl lg:text-[54px] dark:text-white">
+            <h1 className="mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight text-[#303030] sm:text-5xl lg:text-[54px] dark:text-[#FFFFFF]">
               Healthcare, <br />
-              <span className="text-[#0b75f0] dark:text-blue-400">Connected</span> to
-              You.
+              <span className="text-[#9EA8B1]">Connected</span> to You.
             </h1>
 
-            <p className="mt-4 max-w-lg text-base text-slate-600 sm:text-lg dark:text-slate-300">
+            <p className="mt-4 max-w-lg text-base text-[#303030]/75 sm:text-lg dark:text-[#EBEBEB]/80">
               Find trusted doctors, explore clinics and book your care with ease.
             </p>
 
@@ -160,14 +159,14 @@ export default function HomePage() {
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <Link
                 href="/doctors"
-                className="inline-flex items-center gap-2 rounded-full bg-[#0b75f0] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-700"
+                className="inline-flex items-center gap-2 rounded-full bg-[#303030] px-7 py-3.5 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#303030]/90 dark:bg-[#FFFFFF] dark:text-[#303030]"
               >
                 Find a Doctor
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/doctors?location="
-                className="inline-flex items-center rounded-full border border-slate-300 bg-white/90 px-7 py-3.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                className="inline-flex items-center rounded-full border border-[#9EA8B1] bg-[#FFFFFF] px-7 py-3.5 text-sm font-semibold text-[#303030] transition hover:bg-[#EBEBEB] dark:border-[#9EA8B1]/50 dark:bg-[#262626] dark:text-[#FFFFFF]"
               >
                 Explore Clinics
               </Link>
@@ -176,31 +175,31 @@ export default function HomePage() {
             {/* Compact Quick Search Bar */}
             <form
               onSubmit={handleHeroSearch}
-              className="mt-6 flex max-w-xl flex-col gap-2 rounded-2xl border border-blue-100 bg-white/90 p-2 shadow-md backdrop-blur-sm sm:flex-row dark:border-slate-800 dark:bg-slate-900/90"
+              className="mt-6 flex max-w-xl flex-col gap-2 rounded-2xl border border-[#EBEBEB] bg-[#FFFFFF] p-2 shadow-sm sm:flex-row dark:border-[#303030] dark:bg-[#262626]"
             >
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400" />
+                <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#9EA8B1]" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Specialty, doctor, or symptom..."
-                  className="w-full rounded-xl bg-slate-50 py-2.5 pl-9 pr-3 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl bg-[#EBEBEB]/70 py-2.5 pl-9 pr-3 text-sm text-[#303030] placeholder-[#9EA8B1] outline-none focus:ring-2 focus:ring-[#9EA8B1] dark:bg-[#1a1a1a] dark:text-[#FFFFFF]"
                 />
               </div>
               <div className="relative sm:w-40">
-                <MapPin className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400" />
+                <MapPin className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#9EA8B1]" />
                 <input
                   type="text"
                   value={locationQuery}
                   onChange={(e) => setLocationQuery(e.target.value)}
                   placeholder="City"
-                  className="w-full rounded-xl bg-slate-50 py-2.5 pl-9 pr-3 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl bg-[#EBEBEB]/70 py-2.5 pl-9 pr-3 text-sm text-[#303030] placeholder-[#9EA8B1] outline-none focus:ring-2 focus:ring-[#9EA8B1] dark:bg-[#1a1a1a] dark:text-[#FFFFFF]"
                 />
               </div>
               <button
                 type="submit"
-                className="rounded-xl bg-[#0b75f0] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                className="rounded-xl bg-[#303030] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition hover:bg-[#303030]/90 dark:bg-[#9EA8B1] dark:text-[#303030]"
               >
                 Search
               </button>
@@ -212,16 +211,14 @@ export default function HomePage() {
                 const Icon = metric.icon;
                 return (
                   <div key={metric.label} className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-200/80 bg-white/80 text-blue-600 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-blue-400">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#EBEBEB] bg-[#EBEBEB]/50 text-[#303030] dark:border-[#303030] dark:bg-[#262626] dark:text-[#9EA8B1]">
                       <Icon className="h-5 w-5" />
                     </span>
                     <div>
-                      <p className="text-base font-extrabold text-[#13233b] dark:text-white">
+                      <p className="text-base font-extrabold text-[#303030] dark:text-[#FFFFFF]">
                         {metric.value}
                       </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
-                        {metric.label}
-                      </p>
+                      <p className="text-xs text-[#9EA8B1]">{metric.label}</p>
                     </div>
                   </div>
                 );
@@ -229,29 +226,25 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Right Column: Consultation Photo + 3 Floating Glassmorphic Cards */}
+          {/* Right Column: Flat Framed Consultation Photo + 3 Floating Cards */}
           <div className="relative lg:col-span-6">
-            <div className="relative mx-auto max-w-2xl overflow-hidden rounded-3xl shadow-xl lg:shadow-none">
+            <div className="relative mx-auto max-w-2xl overflow-hidden rounded-3xl border border-[#EBEBEB] bg-[#EBEBEB] dark:border-[#303030] dark:bg-[#262626]">
               <img
                 src="/images/hero-doctor.jpg"
                 alt="Doctor consulting with patient at MediConnect"
-                className="h-[380px] w-full object-cover object-center sm:h-[460px] lg:rounded-3xl"
+                className="h-[380px] w-full object-cover object-center sm:h-[460px]"
               />
-              {/* Soft left fade so photo melts into the hero background */}
-              <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-28 bg-gradient-to-r from-[#eaf3fe] to-transparent lg:block dark:from-slate-900" />
             </div>
 
             {/* Floating Card 1: Appointment Confirmed */}
-            <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-white/80 bg-white/90 px-4 py-3 shadow-lg backdrop-blur-md sm:absolute sm:left-2 sm:top-8 sm:mt-0 sm:w-72 dark:border-slate-700 dark:bg-slate-900/90">
+            <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-[#EBEBEB] bg-[#FFFFFF] px-4 py-3 shadow-md sm:absolute sm:left-2 sm:top-8 sm:mt-0 sm:w-72 dark:border-[#303030] dark:bg-[#262626]">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EBEBEB] text-[#303030] dark:bg-[#303030] dark:text-[#FFFFFF]">
                   <Calendar className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Your Appointment
-                  </p>
-                  <p className="text-sm font-bold text-blue-600 dark:text-blue-400">
+                  <p className="text-xs font-medium text-[#9EA8B1]">Your Appointment</p>
+                  <p className="text-sm font-bold text-[#303030] dark:text-[#FFFFFF]">
                     Today, 10:30 AM
                   </p>
                 </div>
@@ -265,41 +258,41 @@ export default function HomePage() {
             {/* Floating Card 2: Specialist Spotlight */}
             <Link
               href={spotlightDoctor ? `/doctors/${spotlightDoctor._id}` : "/doctors"}
-              className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-white/80 bg-white/90 px-4 py-3 shadow-lg backdrop-blur-md transition hover:scale-[1.01] sm:absolute sm:left-8 sm:top-32 sm:mt-0 sm:w-72 dark:border-slate-700 dark:bg-slate-900/90"
+              className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-[#EBEBEB] bg-[#FFFFFF] px-4 py-3 shadow-md transition hover:border-[#9EA8B1] sm:absolute sm:left-8 sm:top-32 sm:mt-0 sm:w-72 dark:border-[#303030] dark:bg-[#262626]"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#303030] text-sm font-bold text-[#FFFFFF] dark:bg-[#9EA8B1] dark:text-[#303030]">
                   {spotlightDoctor ? spotlightDoctor.name.charAt(0).toUpperCase() : "A"}
                 </span>
                 <div>
-                  <p className="text-sm font-bold text-slate-900 dark:text-white">
+                  <p className="text-sm font-bold text-[#303030] dark:text-[#FFFFFF]">
                     {spotlightDoctor?.name || "Dr. Ahmed Hasan"}
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-[#9EA8B1]">
                     {spotlightDoctor?.department || "Cardiologist"}
                   </p>
-                  <p className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-amber-600">
-                    <Star className="h-3 w-3 fill-current" />
+                  <p className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-[#303030] dark:text-[#EBEBEB]">
+                    <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                     {spotlightDoctor?.averageRating
                       ? spotlightDoctor.averageRating.toFixed(1)
                       : "4.9"}{" "}
-                    <span className="font-normal text-slate-400">
+                    <span className="font-normal text-[#9EA8B1]">
                       ({spotlightDoctor?.totalReviews || "2.5k"} reviews)
                     </span>
                   </p>
                 </div>
               </div>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#EBEBEB] text-[#303030] dark:border-[#303030] dark:text-[#FFFFFF]">
                 <ArrowRight className="h-4 w-4" />
               </span>
             </Link>
 
             {/* Floating Card 3: Secure & Trusted Platform */}
-            <div className="mt-3 inline-flex items-center gap-2.5 rounded-2xl border border-white/80 bg-white/90 px-4 py-3 shadow-lg backdrop-blur-md sm:absolute sm:bottom-6 sm:right-2 sm:mt-0 dark:border-slate-700 dark:bg-slate-900/90">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
+            <div className="mt-3 inline-flex items-center gap-2.5 rounded-2xl border border-[#EBEBEB] bg-[#FFFFFF] px-4 py-3 shadow-md sm:absolute sm:bottom-6 sm:right-2 sm:mt-0 dark:border-[#303030] dark:bg-[#262626]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EBEBEB] text-[#303030] dark:bg-[#303030] dark:text-[#9EA8B1]">
                 <ShieldCheck className="h-5 w-5" />
               </span>
-              <span className="text-xs font-bold leading-tight text-slate-800 dark:text-slate-100">
+              <span className="text-xs font-bold leading-tight text-[#303030] dark:text-[#FFFFFF]">
                 Secure &amp; <br /> Trusted Platform
               </span>
             </div>
@@ -314,16 +307,16 @@ export default function HomePage() {
       >
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
+            <h2 className="text-2xl font-bold text-[#303030] sm:text-3xl dark:text-[#FFFFFF]">
               Browse by Department
             </h2>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-2 text-sm text-[#9EA8B1]">
               Select a medical specialty to explore verified doctors and available slots.
             </p>
           </div>
           <Link
             href="/doctors"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#303030] hover:underline dark:text-[#FFFFFF]"
           >
             View all specialists <ArrowRight className="h-4 w-4" />
           </Link>
@@ -334,7 +327,7 @@ export default function HomePage() {
             Array.from({ length: 6 }).map((_, idx) => (
               <div
                 key={idx}
-                className="h-36 animate-pulse rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+                className="h-36 animate-pulse rounded-2xl border border-[#EBEBEB] bg-[#EBEBEB]/40 p-6 dark:border-[#303030] dark:bg-[#262626]"
               />
             ))
           ) : departments.length > 0 ? (
@@ -342,23 +335,23 @@ export default function HomePage() {
               <Link
                 key={dept._id}
                 href={`/doctors?department=${encodeURIComponent(dept.name)}`}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-500 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+                className="group flex flex-col justify-between rounded-2xl border border-[#EBEBEB] bg-[#FFFFFF] p-6 transition hover:border-[#9EA8B1] dark:border-[#303030] dark:bg-[#262626]"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EBEBEB] text-[#303030] dark:bg-[#303030] dark:text-[#9EA8B1]">
                     <Stethoscope className="h-5 w-5" />
                   </span>
-                  <h3 className="text-lg font-semibold text-slate-900 group-hover:text-blue-600 dark:text-white">
+                  <h3 className="text-lg font-semibold text-[#303030] dark:text-[#FFFFFF]">
                     {dept.name}
                   </h3>
                 </div>
-                <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+                <p className="mt-3 text-sm text-[#303030]/75 dark:text-[#9EA8B1]">
                   {dept.description}
                 </p>
               </Link>
             ))
           ) : (
-            <div className="col-span-full rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">
+            <div className="col-span-full rounded-2xl border border-dashed border-[#9EA8B1] p-8 text-center text-sm text-[#9EA8B1]">
               Start the backend server to load live medical departments from MongoDB.
             </div>
           )}
@@ -366,20 +359,20 @@ export default function HomePage() {
       </section>
 
       {/* Featured Medical Specialists */}
-      <section className="bg-white py-16 dark:bg-slate-900/50">
+      <section className="bg-[#EBEBEB]/45 py-16 dark:bg-[#262626]/50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
+              <h2 className="text-2xl font-bold text-[#303030] sm:text-3xl dark:text-[#FFFFFF]">
                 Featured Medical Specialists
               </h2>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+              <p className="mt-2 text-sm text-[#9EA8B1]">
                 Top-rated verified doctors and clinics ready for consultation.
               </p>
             </div>
             <Link
               href="/doctors"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#303030] hover:underline dark:text-[#FFFFFF]"
             >
               Explore catalog <ArrowRight className="h-4 w-4" />
             </Link>
@@ -390,42 +383,42 @@ export default function HomePage() {
               featuredDoctors.map((doc) => (
                 <div
                   key={doc._id}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                  className="flex flex-col justify-between rounded-2xl border border-[#EBEBEB] bg-[#FFFFFF] p-6 dark:border-[#303030] dark:bg-[#1a1a1a]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <div className="flex items-center gap-1.5">
-                          <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                          <h3 className="text-lg font-bold text-[#303030] dark:text-[#FFFFFF]">
                             {doc.name}
                           </h3>
                           {doc.isVerified && (
-                            <CheckCircle2 className="h-4 w-4 text-blue-600" />
+                            <CheckCircle2 className="h-4 w-4 text-[#9EA8B1]" />
                           )}
                         </div>
-                        <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
+                        <p className="text-sm font-medium text-[#9EA8B1]">
                           {doc.department || "General Medicine"}
                         </p>
                       </div>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                        <Star className="h-3.5 w-3.5 fill-current" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#EBEBEB] px-2.5 py-1 text-xs font-semibold text-[#303030] dark:bg-[#303030] dark:text-[#FFFFFF]">
+                        <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                         {doc.averageRating ? doc.averageRating.toFixed(1) : "New"}
                       </span>
                     </div>
-                    <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                    <p className="mt-3 text-xs text-[#9EA8B1]">
                       {doc.clinicAffiliation || "Independent Specialist"} •{" "}
                       {doc.location || "Telehealth"}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-4 dark:border-slate-800">
-                    <span className="text-sm font-bold text-slate-900 dark:text-white">
+                  <div className="mt-6 flex items-center justify-between border-t border-[#EBEBEB] pt-4 dark:border-[#303030]">
+                    <span className="text-sm font-bold text-[#303030] dark:text-[#FFFFFF]">
                       ${doc.consultationFee ?? 0}{" "}
-                      <span className="text-xs font-normal text-slate-500">/ visit</span>
+                      <span className="text-xs font-normal text-[#9EA8B1]">/ visit</span>
                     </span>
                     <Link
                       href={`/doctors/${doc._id}`}
-                      className="rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-blue-700"
+                      className="rounded-full bg-[#303030] px-4 py-2 text-xs font-semibold text-[#FFFFFF] transition hover:bg-[#303030]/90 dark:bg-[#FFFFFF] dark:text-[#303030]"
                     >
                       Book Slot
                     </Link>
@@ -433,7 +426,7 @@ export default function HomePage() {
                 </div>
               ))
             ) : (
-              <div className="col-span-full rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">
+              <div className="col-span-full rounded-2xl border border-dashed border-[#9EA8B1] p-8 text-center text-sm text-[#9EA8B1]">
                 No verified specialists are currently published. Register as a
                 Doctor/Clinic and approve via the Admin Dashboard to appear here.
               </div>
@@ -448,10 +441,10 @@ export default function HomePage() {
         className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
       >
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
+          <h2 className="text-2xl font-bold text-[#303030] sm:text-3xl dark:text-[#FFFFFF]">
             How MediConnect Works
           </h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-2 text-sm text-[#9EA8B1]">
             Four simple steps from symptom check to specialist consultation.
           </p>
         </div>
@@ -462,18 +455,18 @@ export default function HomePage() {
             return (
               <div
                 key={item.step}
-                className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                className="flex flex-col rounded-2xl border border-[#EBEBEB] bg-[#FFFFFF] p-6 dark:border-[#303030] dark:bg-[#262626]"
               >
                 <div className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EBEBEB] text-[#303030] dark:bg-[#303030] dark:text-[#9EA8B1]">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <span className="text-xs font-bold text-slate-400">{item.step}</span>
+                  <span className="text-xs font-bold text-[#9EA8B1]">{item.step}</span>
                 </div>
-                <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="mt-4 text-base font-bold text-[#303030] dark:text-[#FFFFFF]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                <p className="mt-2 text-sm text-[#303030]/75 dark:text-[#9EA8B1]">
                   {item.description}
                 </p>
               </div>
@@ -484,9 +477,9 @@ export default function HomePage() {
 
       {/* Trust & AI Banner */}
       <section className="mx-auto mb-16 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-[#13233b] p-8 text-white sm:flex-row sm:items-center sm:p-12 dark:bg-blue-950/60 dark:ring-1 dark:ring-blue-800">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-[#303030] p-8 text-[#FFFFFF] sm:flex-row sm:items-center sm:p-12 dark:bg-[#262626]">
           <div className="max-w-xl">
-            <div className="flex items-center gap-2 text-sky-400">
+            <div className="flex items-center gap-2 text-[#9EA8B1]">
               <ShieldCheck className="h-5 w-5" />
               <span className="text-xs font-semibold uppercase tracking-wider">
                 Verified Care &amp; AI Triage
@@ -495,14 +488,14 @@ export default function HomePage() {
             <h2 className="mt-3 text-2xl font-bold sm:text-3xl">
               Not sure which specialist to book?
             </h2>
-            <p className="mt-2 text-sm text-slate-300">
+            <p className="mt-2 text-sm text-[#EBEBEB]/80">
               Describe your symptoms to the MediConnect AI Health Assistant to get
               instant department guidance before booking your slot.
             </p>
           </div>
           <Link
             href="/ai-assistant"
-            className="shrink-0 rounded-full bg-[#0b75f0] px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"
+            className="shrink-0 rounded-full bg-[#FFFFFF] px-6 py-3 text-sm font-semibold text-[#303030] transition hover:bg-[#EBEBEB]"
           >
             Try AI Health Assistant
           </Link>

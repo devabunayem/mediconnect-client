@@ -125,14 +125,14 @@ function DoctorDetailContent() {
               <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
                 {doctor.name}
               </h1>
-              {doctor.isVerified && <CheckCircle2 className="h-5 w-5 text-teal-600" />}
+              {doctor.isVerified && <CheckCircle2 className="h-5 w-5 text-[#303030] dark:text-[#FFFFFF]" />}
             </div>
-            <p className="mt-1 text-base font-semibold text-teal-600 dark:text-teal-400">
+            <p className="mt-1 text-base font-semibold text-[#303030] dark:text-[#FFFFFF] dark:text-[#9EA8B1]">
               {doctor.department || "General Medicine"}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-slate-600 dark:text-slate-400">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-teal-600" />
+                <MapPin className="h-4 w-4 text-[#303030] dark:text-[#FFFFFF]" />
                 {doctor.clinicAffiliation || "Telehealth Practice"} ({doctor.location || "Online"})
               </span>
               <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400">
@@ -149,16 +149,16 @@ function DoctorDetailContent() {
               onClick={handleToggleSave}
               className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
                 isSaved
-                  ? "border-teal-600 bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300"
+                  ? "border-[#303030] dark:border-[#9EA8B1] bg-[#EBEBEB] text-[#303030] dark:text-[#FFFFFF] dark:bg-[#262626] dark:text-[#9EA8B1]"
                   : "border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300"
               }`}
             >
               <Bookmark className={`h-4 w-4 ${isSaved ? "fill-current" : ""}`} />
               {isSaved ? "Saved" : "Save"}
             </button>
-            <div className="rounded-xl bg-teal-50 px-4 py-2 text-right dark:bg-teal-950/60">
+            <div className="rounded-xl bg-[#EBEBEB] px-4 py-2 text-right dark:bg-[#262626]">
               <p className="text-xs text-slate-500 dark:text-slate-400">Consultation Fee</p>
-              <p className="text-lg font-bold text-teal-700 dark:text-teal-300">
+              <p className="text-lg font-bold text-[#303030] dark:text-[#FFFFFF] dark:text-[#9EA8B1]">
                 ${doctor.consultationFee ?? 0}
               </p>
             </div>
@@ -197,11 +197,11 @@ function DoctorDetailContent() {
                 onClick={() => setSelectedSlotId(slot._id)}
                 className={`flex flex-col items-start rounded-xl border p-4 text-left transition ${
                   selectedSlotId === slot._id
-                    ? "border-teal-600 bg-teal-50 ring-2 ring-teal-500/20 dark:bg-teal-950/50"
-                    : "border-slate-200 hover:border-teal-400 dark:border-slate-700"
+                    ? "border-[#303030] dark:border-[#9EA8B1] bg-[#EBEBEB] ring-2 ring-[#9EA8B1]/30 dark:bg-[#262626]"
+                    : "border-slate-200 hover:border-[#9EA8B1] dark:border-slate-700"
                 }`}
               >
-                <div className="flex w-full items-center justify-between text-xs font-semibold text-teal-700 dark:text-teal-400">
+                <div className="flex w-full items-center justify-between text-xs font-semibold text-[#303030] dark:text-[#FFFFFF] dark:text-[#9EA8B1]">
                   <span className="inline-flex items-center gap-1">
                     <Calendar className="h-3.5 w-3.5" />
                     {slot.date}
@@ -230,14 +230,14 @@ function DoctorDetailContent() {
             value={symptoms}
             onChange={(e) => setSymptoms(e.target.value)}
             placeholder="Briefly describe your symptoms or questions for the specialist..."
-            className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
           />
         </div>
 
         <button
           type="submit"
           disabled={booking || slots.length === 0}
-          className="mt-6 rounded-xl bg-teal-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-50"
+          className="mt-6 rounded-xl bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#303030]/90 dark:hover:bg-[#EBEBEB] disabled:opacity-50"
         >
           {booking ? "Booking Appointment..." : "Confirm Slot Booking"}
         </button>

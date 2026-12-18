@@ -88,7 +88,7 @@ export default function AdminDashboardPage() {
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <DollarSign className="h-4 w-4 text-teal-600" />
+            <DollarSign className="h-4 w-4 text-[#303030] dark:text-[#FFFFFF]" />
             Total Platform Revenue
           </div>
           <p className="mt-2 text-2xl font-bold">
@@ -97,14 +97,14 @@ export default function AdminDashboardPage() {
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <Users className="h-4 w-4 text-teal-600" />
+            <Users className="h-4 w-4 text-[#303030] dark:text-[#FFFFFF]" />
             Total Registered Users
           </div>
           <p className="mt-2 text-2xl font-bold">{totalUsers}</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <Activity className="h-4 w-4 text-teal-600" />
+            <Activity className="h-4 w-4 text-[#303030] dark:text-[#FFFFFF]" />
             Active Appointments
           </div>
           <p className="mt-2 text-2xl font-bold">{analytics?.activeAppointments ?? 0}</p>
@@ -149,7 +149,7 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => handleVerifyOperator(op._id, "approved")}
-                    className="inline-flex items-center gap-1 rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-700"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#303030]/90 dark:hover:bg-[#EBEBEB]"
                   >
                     <CheckCircle className="h-3.5 w-3.5" />
                     Approve

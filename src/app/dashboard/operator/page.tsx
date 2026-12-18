@@ -128,7 +128,7 @@ export default function OperatorDashboardPage() {
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Status:{" "}
-            <span className="font-semibold capitalize text-teal-600">
+            <span className="font-semibold capitalize text-[#303030] dark:text-[#FFFFFF]">
               {user.verificationStatus}
             </span>
           </p>
@@ -139,21 +139,21 @@ export default function OperatorDashboardPage() {
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <Users className="h-4 w-4 text-teal-600" />
+            <Users className="h-4 w-4 text-[#303030] dark:text-[#FFFFFF]" />
             Total Appointments
           </div>
           <p className="mt-2 text-2xl font-bold">{summary?.totalAppointments ?? 0}</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <CalendarPlus className="h-4 w-4 text-teal-600" />
+            <CalendarPlus className="h-4 w-4 text-[#303030] dark:text-[#FFFFFF]" />
             Completed
           </div>
           <p className="mt-2 text-2xl font-bold">{summary?.completedAppointments ?? 0}</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <DollarSign className="h-4 w-4 text-teal-600" />
+            <DollarSign className="h-4 w-4 text-[#303030] dark:text-[#FFFFFF]" />
             Total Revenue
           </div>
           <p className="mt-2 text-2xl font-bold">${summary?.totalRevenue ?? 0}</p>
@@ -216,7 +216,7 @@ export default function OperatorDashboardPage() {
         <button
           type="submit"
           disabled={creatingSlot}
-          className="mt-4 rounded-xl bg-teal-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60"
+          className="mt-4 rounded-xl bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#303030]/90 dark:hover:bg-[#EBEBEB] disabled:opacity-60"
         >
           {creatingSlot ? "Adding Slot..." : "Add Slot"}
         </button>
@@ -289,7 +289,7 @@ export default function OperatorDashboardPage() {
                       <button
                         type="button"
                         onClick={() => handleUpdateAppointment(apt._id, "In-Progress")}
-                        className="rounded-lg border border-teal-600 px-3 py-1.5 text-xs font-semibold text-teal-600"
+                        className="rounded-lg border border-[#303030] dark:border-[#9EA8B1] px-3 py-1.5 text-xs font-semibold text-[#303030] dark:text-[#FFFFFF]"
                       >
                         In-Progress
                       </button>
@@ -302,7 +302,7 @@ export default function OperatorDashboardPage() {
                             "Follow-up consultation completed via MediConnect."
                           )
                         }
-                        className="rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white"
+                        className="rounded-lg bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] px-3 py-1.5 text-xs font-semibold text-white"
                       >
                         Complete
                       </button>

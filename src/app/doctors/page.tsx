@@ -87,7 +87,7 @@ function DoctorsCatalogContent() {
               setSearch(e.target.value);
             }}
             placeholder="Doctor name or qualification..."
-            className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-950"
+            className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
           />
         </div>
 
@@ -97,7 +97,7 @@ function DoctorsCatalogContent() {
             setPage(1);
             setDepartment(e.target.value);
           }}
-          className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-950"
+          className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
         >
           <option value="">All Departments</option>
           {departments.map((d) => (
@@ -117,7 +117,7 @@ function DoctorsCatalogContent() {
               setLocation(e.target.value);
             }}
             placeholder="Location"
-            className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-950"
+            className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
           />
         </div>
 
@@ -131,7 +131,7 @@ function DoctorsCatalogContent() {
               setMinFee(e.target.value);
             }}
             placeholder="Min $"
-            className="w-1/2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-950"
+            className="w-1/2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
           />
           <input
             type="number"
@@ -142,14 +142,14 @@ function DoctorsCatalogContent() {
               setMaxFee(e.target.value);
             }}
             placeholder="Max $"
-            className="w-1/2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-950"
+            className="w-1/2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
           />
         </div>
 
         <select
           value={sort}
           onChange={(e) => setSort(e.target.value)}
-          className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-950"
+          className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
         >
           <option value="rating">Top Rated</option>
           <option value="fee_asc">Fee: Low to High</option>
@@ -180,9 +180,9 @@ function DoctorsCatalogContent() {
                       <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                         {doc.name}
                       </h2>
-                      {doc.isVerified && <CheckCircle2 className="h-4 w-4 text-teal-600" />}
+                      {doc.isVerified && <CheckCircle2 className="h-4 w-4 text-[#303030] dark:text-[#FFFFFF]" />}
                     </div>
-                    <p className="text-sm font-medium text-teal-600 dark:text-teal-400">
+                    <p className="text-sm font-medium text-[#303030] dark:text-[#FFFFFF] dark:text-[#9EA8B1]">
                       {doc.department || "General Medicine"}
                     </p>
                   </div>
@@ -209,7 +209,7 @@ function DoctorsCatalogContent() {
                 </span>
                 <Link
                   href={`/doctors/${doc._id}`}
-                  className="rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-teal-700"
+                  className="rounded-xl bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#303030]/90 dark:hover:bg-[#EBEBEB]"
                 >
                   View &amp; Book
                 </Link>

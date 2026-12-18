@@ -93,7 +93,7 @@ export default function ProfilePage() {
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:px-6">
       <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-600 text-white">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] text-white">
           <UserIcon className="h-5 w-5" />
         </span>
         <div>
@@ -240,7 +240,7 @@ export default function ProfilePage() {
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#303030]/90 dark:hover:bg-[#EBEBEB] disabled:opacity-60"
         >
           <Save className="h-4 w-4" />
           {saving ? "Saving..." : "Save Changes"}
