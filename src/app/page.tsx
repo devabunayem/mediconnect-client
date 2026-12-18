@@ -4,12 +4,10 @@ import {
   ArrowLeft,
   ArrowRight,
   Calendar,
-  CheckCircle2,
   CreditCard,
   Quote,
   Search,
   Sparkles,
-  Star,
   Video,
 } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -17,6 +15,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CobaltField } from "@/components/CobaltField";
 import { DepartmentAnimatedIcon } from "@/components/DepartmentAnimatedIcon";
+import { VerifiedDoctorsCarousel } from "@/components/VerifiedDoctorsCarousel";
 import { apiFetch } from "@/lib/api";
 import "@/sections/hero-and-product-preview/style.css";
 import type { AuthUser, Department } from "@/types/auth";
@@ -102,7 +101,7 @@ export default function HomePage() {
         const [deptRes, docRes] = await Promise.all([
           apiFetch<{ success: boolean; departments: Department[] }>("/departments"),
           apiFetch<{ success: boolean; doctors: AuthUser[] }>(
-            "/doctors?featured=true&limit=6"
+            "/doctors?featured=true&limit=8"
           ),
         ]);
         if (!active) return;
@@ -200,109 +199,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Medical Specialists — Bento Desk Grid */}
-      <section className="mx-auto w-full max-w-[1160px] px-4 py-12 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#939390]">
-              VERIFIED DOCTORS &amp; CLINICS
-            </span>
-            <h2 className="mt-2 text-3xl font-normal tracking-[-0.04em] text-[#0D0D0D] sm:text-[42px] sm:leading-[1.08] dark:text-white">
-              Trusted specialists,{" "}
-              <span className="text-[#8D8E88]">ready for consultation</span>
-            </h2>
-          </div>
-          <Link
-            href="/doctors"
-            className="mc-mini-pill inline-flex items-center gap-1.5 self-start transition hover:border-[#1256D8] hover:text-[#1256D8] sm:self-auto"
-          >
-            Explore catalog <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-
-        <div className="mc-bento-shell mt-8">
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredDoctors.length > 0 ? (
-              featuredDoctors.map((doc) => (
-                <div
-                  key={doc._id}
-                  className="mc-bento-card flex flex-col justify-between p-6 transition hover:border-[#1256D8]/40"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1256D8] text-sm font-semibold text-white">
-                          {doc.name.charAt(0).toUpperCase()}
-                        </span>
-                        <div>
-                          <div className="flex items-center gap-1.5">
-                            <h3 className="text-[16px] font-medium tracking-tight text-[#0D0D0D] dark:text-white">
-                              {doc.name}
-                            </h3>
-                            {doc.isVerified && (
-                              <CheckCircle2 className="h-4 w-4 text-[#1256D8]" />
-                            )}
-                          </div>
-                          <p className="text-xs font-medium text-[#1256D8] dark:text-blue-400">
-                            {doc.department || "General Medicine"}
-                          </p>
-                        </div>
-                      </div>
-                      <span className="mc-mini-pill inline-flex items-center gap-1">
-                        <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                        {doc.averageRating ? doc.averageRating.toFixed(1) : "New"}
-                      </span>
-                    </div>
-
-                    <p className="mt-4 text-xs text-[#61625E] dark:text-slate-400">
-                      {doc.clinicAffiliation || "Independent Specialist"} ·{" "}
-                      {doc.location || "Telehealth"}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-[#EFEFEB] pt-4 dark:border-slate-800">
-                    <div>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#939390]">
-                        Fee
-                      </span>
-                      <p className="text-base font-semibold text-[#0D0D0D] dark:text-white">
-                        ${doc.consultationFee ?? 0}
-                      </p>
-                    </div>
-                    <Link
-                      href={`/doctors/${doc._id}`}
-                      className="rounded-full bg-[#0D0D0D] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#1256D8] dark:bg-white dark:text-[#0D0D0D]"
-                    >
-                      Book Slot →
-                    </Link>
-                  </div>
-                </div>
-              ))
-            ) : (
-              <div className="mc-bento-card col-span-full p-10 text-center">
-                <p className="text-sm font-medium text-[#0D0D0D] dark:text-white">
-                  No verified specialists published yet
-                </p>
-                <p className="mt-1 text-xs text-[#61625E]">
-                  Register as a Doctor/Clinic and approve via Admin Dashboard, or browse
-                  open slots directly.
-                </p>
-                <div className="mt-4 flex justify-center gap-2">
-                  <Link
-                    href="/register"
-                    className="rounded-full bg-[#0D0D0D] px-4 py-2 text-xs font-medium text-white"
-                  >
-                    Register Specialist
-                  </Link>
-                  <Link href="/doctors" className="mc-mini-pill">
-                    Open Catalog
-                  </Link>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
+      {/* Verified Doctors & Clinics Carousel */}
+      <VerifiedDoctorsCarousel doctors={featuredDoctors} loading={loading} />
 
       {/* How MediConnect Works — Workflow Node Cards */}
       <section

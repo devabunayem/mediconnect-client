@@ -9,6 +9,7 @@ import {
   Star,
   Video,
 } from "lucide-react";
+import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -151,31 +152,45 @@ function DoctorDetailContent() {
       <section className="mx-auto w-full max-w-[1040px] flex-1 px-4 py-12 sm:px-6 lg:px-8">
         <div className="mc-bento-shell space-y-2">
           {/* Bio & Qualifications */}
-          {(doctor.qualifications || doctor.bio) && (
-            <div className="mc-bento-card p-6 sm:p-8">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#939390]">
-                CREDENTIALS &amp; OVERVIEW
-              </span>
-              {doctor.qualifications && (
-                <p className="mt-2 text-sm font-medium text-[#0D0D0D] dark:text-white">
-                  {doctor.qualifications}
-                </p>
+          {(doctor.qualifications || doctor.bio || doctor.profileImage) && (
+            <div className="mc-bento-card flex flex-col gap-5 p-6 sm:flex-row sm:items-start sm:p-8">
+              {doctor.profileImage && (
+                <div className="relative aspect-[3/4] w-24 shrink-0 overflow-hidden rounded-2xl bg-[#1256D8] sm:w-28">
+                  <Image
+                    src={doctor.profileImage}
+                    alt={doctor.name}
+                    fill
+                    unoptimized
+                    sizes="112px"
+                    className="object-cover object-top"
+                  />
+                </div>
               )}
-              {doctor.bio && (
-                <p className="mt-2 text-sm leading-relaxed text-[#61625E] dark:text-slate-400">
-                  {doctor.bio}
-                </p>
-              )}
-              <div className="mt-4 flex flex-wrap gap-2">
-                <span className="mc-mini-pill inline-flex items-center gap-1">
-                  <MapPin className="h-3 w-3 text-[#1256D8]" />
-                  {doctor.location || "Online"}
+              <div className="min-w-0 flex-1">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#939390]">
+                  CREDENTIALS &amp; OVERVIEW
                 </span>
-                {doctor.experienceYears !== undefined && (
-                  <span className="mc-mini-pill">
-                    {doctor.experienceYears}+ Years Experience
-                  </span>
+                {doctor.qualifications && (
+                  <p className="mt-2 text-sm font-medium text-[#0D0D0D] dark:text-white">
+                    {doctor.qualifications}
+                  </p>
                 )}
+                {doctor.bio && (
+                  <p className="mt-2 text-sm leading-relaxed text-[#61625E] dark:text-slate-400">
+                    {doctor.bio}
+                  </p>
+                )}
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <span className="mc-mini-pill inline-flex items-center gap-1">
+                    <MapPin className="h-3 w-3 text-[#1256D8]" />
+                    {doctor.location || "Online"}
+                  </span>
+                  {doctor.experienceYears !== undefined && (
+                    <span className="mc-mini-pill">
+                      {doctor.experienceYears}+ Years Experience
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
           )}

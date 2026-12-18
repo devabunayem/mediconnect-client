@@ -1,6 +1,7 @@
 "use client";
 
 import { CheckCircle2, MapPin, Search, Star } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -185,8 +186,19 @@ function DoctorsCatalogContent() {
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1256D8] text-sm font-semibold text-white">
-                          {doc.name.charAt(0).toUpperCase()}
+                        <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1256D8] text-sm font-semibold text-white">
+                          {doc.profileImage ? (
+                            <Image
+                              src={doc.profileImage}
+                              alt={doc.name}
+                              fill
+                              unoptimized
+                              sizes="48px"
+                              className="object-cover object-top"
+                            />
+                          ) : (
+                            doc.name.charAt(0).toUpperCase()
+                          )}
                         </span>
                         <div>
                           <div className="flex items-center gap-1.5">
