@@ -1,4 +1,3 @@
-import { Stethoscope } from "lucide-react";
 import Link from "next/link";
 
 export function Footer() {
@@ -8,12 +7,19 @@ export function Footer() {
         <div className="grid gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white">
-                <Stethoscope className="h-5 w-5" />
-              </span>
-              <span className="text-xl font-bold text-slate-900 dark:text-white">
-                Medi<span className="text-teal-600 dark:text-teal-400">Connect</span>
-              </span>
+              <img
+                src="/images/mediconnect-icon.png"
+                alt="MediConnect Logo"
+                className="h-9 w-9 object-contain"
+              />
+              <div className="flex flex-col leading-none">
+                <span className="text-xl font-extrabold text-slate-900 dark:text-white">
+                  MEDI<span className="text-blue-600 dark:text-blue-400">CONNECT</span>
+                </span>
+                <span className="text-[11px] font-medium text-slate-500">
+                  Better Care, Better Connect.
+                </span>
+              </div>
             </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed">
               Next-generation telehealth and specialist care booking platform connecting
@@ -32,22 +38,22 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/doctors" className="hover:text-teal-600">
+                <Link href="/doctors" className="hover:text-blue-600">
                   Find Specialists
                 </Link>
               </li>
               <li>
-                <Link href="/ai-assistant" className="hover:text-teal-600">
+                <Link href="/ai-assistant" className="hover:text-blue-600">
                   AI Health Assistant
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-teal-600">
+                <Link href="/about" className="hover:text-blue-600">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-teal-600">
+                <Link href="/contact" className="hover:text-blue-600">
                   Contact &amp; Support
                 </Link>
               </li>
@@ -64,7 +70,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="X (formerly Twitter)"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:border-teal-500 hover:text-teal-600 dark:border-slate-700 dark:text-slate-300"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:text-slate-300"
               >
                 <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
