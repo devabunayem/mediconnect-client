@@ -118,21 +118,21 @@ function DoctorDetailContent() {
 
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12 sm:px-6 lg:px-8">
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-2xl border border-[#E6E6E3] bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
                 {doctor.name}
               </h1>
-              {doctor.isVerified && <CheckCircle2 className="h-5 w-5 text-[#303030] dark:text-[#FFFFFF]" />}
+              {doctor.isVerified && <CheckCircle2 className="h-5 w-5 text-[#1256D8] dark:text-blue-400" />}
             </div>
-            <p className="mt-1 text-base font-semibold text-[#303030] dark:text-[#FFFFFF] dark:text-[#9EA8B1]">
+            <p className="mt-1 text-base font-semibold text-[#1256D8] dark:text-blue-400 dark:text-[#9EA8B1]">
               {doctor.department || "General Medicine"}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-slate-600 dark:text-slate-400">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-[#303030] dark:text-[#FFFFFF]" />
+                <MapPin className="h-4 w-4 text-[#1256D8] dark:text-blue-400" />
                 {doctor.clinicAffiliation || "Telehealth Practice"} ({doctor.location || "Online"})
               </span>
               <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400">
@@ -149,16 +149,16 @@ function DoctorDetailContent() {
               onClick={handleToggleSave}
               className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
                 isSaved
-                  ? "border-[#303030] dark:border-[#9EA8B1] bg-[#EBEBEB] text-[#303030] dark:text-[#FFFFFF] dark:bg-[#262626] dark:text-[#9EA8B1]"
-                  : "border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300"
+                  ? "border-[#1256D8] dark:border-blue-500 bg-[#F3F3F0] text-[#1256D8] dark:text-blue-400 dark:bg-[#262626] dark:text-[#9EA8B1]"
+                  : "border-[#E6E6E3] text-slate-700 dark:border-slate-700 dark:text-slate-300"
               }`}
             >
               <Bookmark className={`h-4 w-4 ${isSaved ? "fill-current" : ""}`} />
               {isSaved ? "Saved" : "Save"}
             </button>
-            <div className="rounded-xl bg-[#EBEBEB] px-4 py-2 text-right dark:bg-[#262626]">
+            <div className="rounded-xl bg-[#F3F3F0] px-4 py-2 text-right dark:bg-[#262626]">
               <p className="text-xs text-slate-500 dark:text-slate-400">Consultation Fee</p>
-              <p className="text-lg font-bold text-[#303030] dark:text-[#FFFFFF] dark:text-[#9EA8B1]">
+              <p className="text-lg font-bold text-[#1256D8] dark:text-blue-400 dark:text-[#9EA8B1]">
                 ${doctor.consultationFee ?? 0}
               </p>
             </div>
@@ -178,14 +178,14 @@ function DoctorDetailContent() {
       {/* Slot Selection & Booking Form */}
       <form
         onSubmit={handleBookSlot}
-        className="mt-8 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        className="mt-8 rounded-2xl border border-[#E6E6E3] bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900"
       >
         <h2 className="text-xl font-bold text-slate-900 dark:text-white">
           Available Consultation Slots
         </h2>
 
         {slots.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 dark:border-slate-700">
+          <p className="mt-4 rounded-xl border border-dashed border-[#E6E6E3] p-6 text-center text-sm text-slate-500 dark:border-slate-700">
             No open slots available right now. Please check back later.
           </p>
         ) : (
@@ -197,11 +197,11 @@ function DoctorDetailContent() {
                 onClick={() => setSelectedSlotId(slot._id)}
                 className={`flex flex-col items-start rounded-xl border p-4 text-left transition ${
                   selectedSlotId === slot._id
-                    ? "border-[#303030] dark:border-[#9EA8B1] bg-[#EBEBEB] ring-2 ring-[#9EA8B1]/30 dark:bg-[#262626]"
-                    : "border-slate-200 hover:border-[#9EA8B1] dark:border-slate-700"
+                    ? "border-[#1256D8] dark:border-blue-500 bg-[#F3F3F0] ring-2 ring-[#1256D8]/20 dark:bg-[#262626]"
+                    : "border-[#E6E6E3] hover:border-[#1256D8] dark:border-slate-700"
                 }`}
               >
-                <div className="flex w-full items-center justify-between text-xs font-semibold text-[#303030] dark:text-[#FFFFFF] dark:text-[#9EA8B1]">
+                <div className="flex w-full items-center justify-between text-xs font-semibold text-[#1256D8] dark:text-blue-400 dark:text-[#9EA8B1]">
                   <span className="inline-flex items-center gap-1">
                     <Calendar className="h-3.5 w-3.5" />
                     {slot.date}
@@ -230,14 +230,14 @@ function DoctorDetailContent() {
             value={symptoms}
             onChange={(e) => setSymptoms(e.target.value)}
             placeholder="Briefly describe your symptoms or questions for the specialist..."
-            className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1.5 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
           />
         </div>
 
         <button
           type="submit"
           disabled={booking || slots.length === 0}
-          className="mt-6 rounded-xl bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#303030]/90 dark:hover:bg-[#EBEBEB] disabled:opacity-50"
+          className="mt-6 rounded-xl bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0f48b8] disabled:opacity-50"
         >
           {booking ? "Booking Appointment..." : "Confirm Slot Booking"}
         </button>

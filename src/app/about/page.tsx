@@ -31,7 +31,7 @@ export default function AboutPage() {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-16 sm:px-6 lg:px-8">
       <div className="max-w-3xl">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[#303030] dark:text-[#FFFFFF] dark:text-[#9EA8B1]">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#1256D8] dark:text-blue-400 dark:text-[#9EA8B1]">
           About MediConnect
         </span>
         <h1 className="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl dark:text-white">
@@ -50,9 +50,9 @@ export default function AboutPage() {
           return (
             <div
               key={pillar.title}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+              className="rounded-2xl border border-[#E6E6E3] bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EBEBEB] text-[#303030] dark:text-[#FFFFFF] dark:bg-[#262626] dark:text-[#9EA8B1]">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F3F3F0] text-[#1256D8] dark:text-blue-400 dark:bg-[#262626] dark:text-[#9EA8B1]">
                 <Icon className="h-5 w-5" />
               </span>
               <h2 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">

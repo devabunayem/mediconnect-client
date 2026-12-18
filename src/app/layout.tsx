@@ -1,21 +1,27 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Urbanist } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import { Toaster } from "sonner";
 import { Footer } from "@/components/Footer";
+import { InnerHeader } from "@/components/InnerHeader";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/context/ThemeContext";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-});
-
-const urbanist = Urbanist({
-  variable: "--font-sans",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -28,12 +34,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${urbanist.variable} h-full antialiased`}
+      className={`${geist.variable} ${inter.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col bg-[#FFFFFF] text-[#303030] dark:bg-[#1a1a1a] dark:text-[#FFFFFF]">
+      <body className="flex min-h-full flex-col bg-[#FFFFFF] text-[#0D0D0D] dark:bg-[#0B0D12] dark:text-[#F5F6FA]">
         <ThemeProvider>
           <AuthProvider>
+            <InnerHeader />
             <div className="flex flex-1 flex-col">{children}</div>
             <Footer />
             <Toaster position="top-right" richColors />

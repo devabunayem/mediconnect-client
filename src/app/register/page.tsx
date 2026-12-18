@@ -63,9 +63,9 @@ export default function RegisterPage() {
 
   return (
     <main className="flex flex-1 items-center justify-center px-4 py-12">
-      <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="w-full max-w-lg rounded-2xl border border-[#E6E6E3] bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col items-center text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] text-white">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white text-white">
             <Stethoscope className="h-6 w-6" />
           </span>
           <h1 className="mt-4 text-2xl font-bold text-slate-900 dark:text-white">
@@ -83,8 +83,8 @@ export default function RegisterPage() {
               onClick={() => setRole("patient")}
               className={`rounded-xl border py-2.5 text-sm font-semibold transition ${
                 role === "patient"
-                  ? "border-[#303030] dark:border-[#9EA8B1] bg-[#EBEBEB] text-[#303030] dark:text-[#FFFFFF] dark:bg-[#262626] dark:text-[#9EA8B1]"
-                  : "border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-400"
+                  ? "border-[#1256D8] dark:border-blue-500 bg-[#F3F3F0] text-[#1256D8] dark:text-blue-400 dark:bg-[#262626] dark:text-[#9EA8B1]"
+                  : "border-[#E6E6E3] text-slate-600 dark:border-slate-700 dark:text-slate-400"
               }`}
             >
               Patient
@@ -94,8 +94,8 @@ export default function RegisterPage() {
               onClick={() => setRole("operator")}
               className={`rounded-xl border py-2.5 text-sm font-semibold transition ${
                 role === "operator"
-                  ? "border-[#303030] dark:border-[#9EA8B1] bg-[#EBEBEB] text-[#303030] dark:text-[#FFFFFF] dark:bg-[#262626] dark:text-[#9EA8B1]"
-                  : "border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-400"
+                  ? "border-[#1256D8] dark:border-blue-500 bg-[#F3F3F0] text-[#1256D8] dark:text-blue-400 dark:bg-[#262626] dark:text-[#9EA8B1]"
+                  : "border-[#E6E6E3] text-slate-600 dark:border-slate-700 dark:text-slate-400"
               }`}
             >
               Doctor / Clinic
@@ -114,7 +114,7 @@ export default function RegisterPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={role === "operator" ? "Dr. Ayesha Rahman" : "Your full name"}
-                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-[#9EA8B1] focus:ring-2 focus:ring-[#9EA8B1]/30 dark:border-slate-700 dark:bg-slate-950"
+                className="w-full rounded-xl border border-[#E6E6E3] bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-[#1256D8] focus:ring-2 focus:ring-[#1256D8]/20 dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
           </div>
@@ -131,7 +131,7 @@ export default function RegisterPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-[#9EA8B1] focus:ring-2 focus:ring-[#9EA8B1]/30 dark:border-slate-700 dark:bg-slate-950"
+                className="w-full rounded-xl border border-[#E6E6E3] bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-[#1256D8] focus:ring-2 focus:ring-[#1256D8]/20 dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
           </div>
@@ -148,7 +148,7 @@ export default function RegisterPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Min 6 chars, 1 uppercase, 1 lowercase"
-                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-[#9EA8B1] focus:ring-2 focus:ring-[#9EA8B1]/30 dark:border-slate-700 dark:bg-slate-950"
+                className="w-full rounded-xl border border-[#E6E6E3] bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-[#1256D8] focus:ring-2 focus:ring-[#1256D8]/20 dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
           </div>
@@ -162,12 +162,12 @@ export default function RegisterPage() {
               value={profileImage}
               onChange={(e) => setProfileImage(e.target.value)}
               placeholder="https://i.ibb.co/..."
-              className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm outline-none focus:border-[#9EA8B1] focus:ring-2 focus:ring-[#9EA8B1]/30 dark:border-slate-700 dark:bg-slate-950"
+              className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] focus:ring-2 focus:ring-[#1256D8]/20 dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
 
           {role === "operator" && (
-            <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+            <div className="space-y-4 rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] p-4 dark:border-slate-800 dark:bg-slate-950/60">
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
@@ -176,7 +176,7 @@ export default function RegisterPage() {
                   <select
                     value={operatorType}
                     onChange={(e) => setOperatorType(e.target.value as "doctor" | "clinic")}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+                    className="mt-1 w-full rounded-lg border border-[#E6E6E3] bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
                   >
                     <option value="doctor">Doctor</option>
                     <option value="clinic">Clinic</option>
@@ -189,7 +189,7 @@ export default function RegisterPage() {
                   <select
                     value={department}
                     onChange={(e) => setDepartment(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+                    className="mt-1 w-full rounded-lg border border-[#E6E6E3] bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
                   >
                     <option value="Cardiology">Cardiology</option>
                     <option value="Neurology">Neurology</option>
@@ -210,7 +210,7 @@ export default function RegisterPage() {
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     placeholder="Dhaka"
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+                    className="mt-1 w-full rounded-lg border border-[#E6E6E3] bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
                   />
                 </div>
                 <div>
@@ -223,7 +223,7 @@ export default function RegisterPage() {
                     value={consultationFee}
                     onChange={(e) => setConsultationFee(e.target.value)}
                     placeholder="50"
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+                    className="mt-1 w-full rounded-lg border border-[#E6E6E3] bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
                   />
                 </div>
               </div>
@@ -233,7 +233,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] py-2.5 text-sm font-semibold text-white transition hover:bg-[#303030]/90 dark:hover:bg-[#EBEBEB] disabled:opacity-60"
+            className="w-full rounded-xl bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white py-2.5 text-sm font-semibold text-white transition hover:bg-[#0f48b8] disabled:opacity-60"
           >
             {submitting ? "Creating account..." : "Create Account"}
           </button>
@@ -241,7 +241,7 @@ export default function RegisterPage() {
 
         <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
           Already have an account?{" "}
-          <Link href="/login" className="font-semibold text-[#303030] dark:text-[#FFFFFF] hover:underline">
+          <Link href="/login" className="font-semibold text-[#1256D8] dark:text-blue-400 hover:underline">
             Sign in
           </Link>
         </p>

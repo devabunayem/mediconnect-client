@@ -137,16 +137,21 @@ function MediConnectWhiteLogo() {
 function Header() {
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(null);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const close = useRef();
 
   useEffect(() => {
     function key(e) {
-      if (e.key === "Escape") setOpen(null);
+      if (e.key === "Escape") {
+        setOpen(null);
+        setUserMenuOpen(false);
+      }
     }
     function scroll() {
       setScrolled(scrollY > 24);
       setOpen(null);
+      setUserMenuOpen(false);
     }
     addEventListener("keydown", key);
     addEventListener("scroll", scroll, { passive: true });
@@ -242,14 +247,56 @@ function Header() {
 
         <div className="nav-actions">
           {user ? (
-            <>
-              <Link className="pill glass" href={`/dashboard/${user.role}`}>
-                Dashboard
-              </Link>
-              <button type="button" className="pill white" onClick={logout}>
-                Log out
+            <div className="user-menu-wrap">
+              <button
+                type="button"
+                className="pill glass user-trigger"
+                onClick={() => setUserMenuOpen((prev) => !prev)}
+                aria-expanded={userMenuOpen}
+              >
+                <span className="user-avatar">
+                  {user.name.charAt(0).toUpperCase()}
+                </span>
+                <span className="user-name">{user.name}</span>
+                <span className="user-role-badge">{user.role}</span>
+                <Icon name="chevron" size={13} />
               </button>
-            </>
+              {userMenuOpen && (
+                <div className="user-dropdown">
+                  <Link
+                    href={`/dashboard/${user.role}`}
+                    onClick={() => setUserMenuOpen(false)}
+                  >
+                    Dashboard
+                  </Link>
+                  <Link
+                    href={`/dashboard/${user.role}`}
+                    onClick={() => setUserMenuOpen(false)}
+                  >
+                    {user.role === "operator"
+                      ? "Schedule Queue"
+                      : "My Appointments"}
+                  </Link>
+                  <Link
+                    href="/profile"
+                    onClick={() => setUserMenuOpen(false)}
+                  >
+                    Profile Settings
+                  </Link>
+                  <hr />
+                  <button
+                    type="button"
+                    className="user-logout"
+                    onClick={() => {
+                      setUserMenuOpen(false);
+                      logout();
+                    }}
+                  >
+                    Logout
+                  </button>
+                </div>
+              )}
+            </div>
           ) : (
             <>
               <Link className="pill glass" href="/login">

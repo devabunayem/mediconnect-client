@@ -128,7 +128,7 @@ export default function OperatorDashboardPage() {
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Status:{" "}
-            <span className="font-semibold capitalize text-[#303030] dark:text-[#FFFFFF]">
+            <span className="font-semibold capitalize text-[#1256D8] dark:text-blue-400">
               {user.verificationStatus}
             </span>
           </p>
@@ -137,28 +137,28 @@ export default function OperatorDashboardPage() {
 
       {/* Aggregation Analytics */}
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-[#E6E6E3] bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <Users className="h-4 w-4 text-[#303030] dark:text-[#FFFFFF]" />
+            <Users className="h-4 w-4 text-[#1256D8] dark:text-blue-400" />
             Total Appointments
           </div>
           <p className="mt-2 text-2xl font-bold">{summary?.totalAppointments ?? 0}</p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-[#E6E6E3] bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <CalendarPlus className="h-4 w-4 text-[#303030] dark:text-[#FFFFFF]" />
+            <CalendarPlus className="h-4 w-4 text-[#1256D8] dark:text-blue-400" />
             Completed
           </div>
           <p className="mt-2 text-2xl font-bold">{summary?.completedAppointments ?? 0}</p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-[#E6E6E3] bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <DollarSign className="h-4 w-4 text-[#303030] dark:text-[#FFFFFF]" />
+            <DollarSign className="h-4 w-4 text-[#1256D8] dark:text-blue-400" />
             Total Revenue
           </div>
           <p className="mt-2 text-2xl font-bold">${summary?.totalRevenue ?? 0}</p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-[#E6E6E3] bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
             <Star className="h-4 w-4 text-amber-500" />
             Average Rating
@@ -170,7 +170,7 @@ export default function OperatorDashboardPage() {
       {/* Create Slot */}
       <form
         onSubmit={handleCreateSlot}
-        className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        className="mt-8 rounded-2xl border border-[#E6E6E3] bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
       >
         <h2 className="text-lg font-bold">Create Consultation Slot</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-5">
@@ -179,21 +179,21 @@ export default function OperatorDashboardPage() {
             required
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
           />
           <input
             type="time"
             required
             value={startTime}
             onChange={(e) => setStartTime(e.target.value)}
-            className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
           />
           <input
             type="time"
             required
             value={endTime}
             onChange={(e) => setEndTime(e.target.value)}
-            className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
           />
           <input
             type="number"
@@ -202,12 +202,12 @@ export default function OperatorDashboardPage() {
             value={consultationFee}
             onChange={(e) => setConsultationFee(e.target.value)}
             placeholder="Fee ($)"
-            className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
           />
           <select
             value={mode}
             onChange={(e) => setMode(e.target.value as "Online" | "In-Person")}
-            className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
           >
             <option value="Online">Online</option>
             <option value="In-Person">In-Person</option>
@@ -216,7 +216,7 @@ export default function OperatorDashboardPage() {
         <button
           type="submit"
           disabled={creatingSlot}
-          className="mt-4 rounded-xl bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#303030]/90 dark:hover:bg-[#EBEBEB] disabled:opacity-60"
+          className="mt-4 rounded-xl bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#0f48b8] disabled:opacity-60"
         >
           {creatingSlot ? "Adding Slot..." : "Add Slot"}
         </button>
@@ -229,7 +229,7 @@ export default function OperatorDashboardPage() {
           {slots.map((slot) => (
             <div
               key={slot._id}
-              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+              className="flex items-center justify-between rounded-xl border border-[#E6E6E3] bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
             >
               <div>
                 <p className="text-sm font-bold">{slot.date}</p>
@@ -269,7 +269,7 @@ export default function OperatorDashboardPage() {
             return (
               <div
                 key={apt._id}
-                className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900"
+                className="flex flex-col justify-between gap-4 rounded-xl border border-[#E6E6E3] bg-white p-5 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900"
               >
                 <div>
                   <p className="font-bold">{patient.name}</p>
@@ -289,7 +289,7 @@ export default function OperatorDashboardPage() {
                       <button
                         type="button"
                         onClick={() => handleUpdateAppointment(apt._id, "In-Progress")}
-                        className="rounded-lg border border-[#303030] dark:border-[#9EA8B1] px-3 py-1.5 text-xs font-semibold text-[#303030] dark:text-[#FFFFFF]"
+                        className="rounded-lg border border-[#1256D8] dark:border-blue-500 px-3 py-1.5 text-xs font-semibold text-[#1256D8] dark:text-blue-400"
                       >
                         In-Progress
                       </button>
@@ -302,7 +302,7 @@ export default function OperatorDashboardPage() {
                             "Follow-up consultation completed via MediConnect."
                           )
                         }
-                        className="rounded-lg bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] px-3 py-1.5 text-xs font-semibold text-white"
+                        className="rounded-lg bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white px-3 py-1.5 text-xs font-semibold text-white"
                       >
                         Complete
                       </button>

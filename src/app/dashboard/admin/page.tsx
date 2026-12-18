@@ -86,25 +86,25 @@ export default function AdminDashboardPage() {
       </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-[#E6E6E3] bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <DollarSign className="h-4 w-4 text-[#303030] dark:text-[#FFFFFF]" />
+            <DollarSign className="h-4 w-4 text-[#1256D8] dark:text-blue-400" />
             Total Platform Revenue
           </div>
           <p className="mt-2 text-2xl font-bold">
             ${analytics?.totalPlatformRevenue ?? 0}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-[#E6E6E3] bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <Users className="h-4 w-4 text-[#303030] dark:text-[#FFFFFF]" />
+            <Users className="h-4 w-4 text-[#1256D8] dark:text-blue-400" />
             Total Registered Users
           </div>
           <p className="mt-2 text-2xl font-bold">{totalUsers}</p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-[#E6E6E3] bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <Activity className="h-4 w-4 text-[#303030] dark:text-[#FFFFFF]" />
+            <Activity className="h-4 w-4 text-[#1256D8] dark:text-blue-400" />
             Active Appointments
           </div>
           <p className="mt-2 text-2xl font-bold">{analytics?.activeAppointments ?? 0}</p>
@@ -118,14 +118,14 @@ export default function AdminDashboardPage() {
 
         <div className="mt-4 space-y-3">
           {operators.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">
+            <div className="rounded-2xl border border-dashed border-[#E6E6E3] p-8 text-center text-sm text-slate-500 dark:border-slate-700">
               No specialist or clinic operators registered yet.
             </div>
           ) : (
             operators.map((op) => (
               <div
                 key={op._id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900"
+                className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E6E6E3] bg-white p-5 shadow-sm sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900"
               >
                 <div>
                   <div className="flex items-center gap-2">
@@ -149,7 +149,7 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => handleVerifyOperator(op._id, "approved")}
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#303030]/90 dark:hover:bg-[#EBEBEB]"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0f48b8]"
                   >
                     <CheckCircle className="h-3.5 w-3.5" />
                     Approve

@@ -35,9 +35,9 @@ export default function LoginPage() {
 
   return (
     <main className="flex flex-1 items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="w-full max-w-md rounded-2xl border border-[#E6E6E3] bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col items-center text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] text-white">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white text-white">
             <Stethoscope className="h-6 w-6" />
           </span>
           <h1 className="mt-4 text-2xl font-bold text-slate-900 dark:text-white">
@@ -61,7 +61,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-[#9EA8B1] focus:ring-2 focus:ring-[#9EA8B1]/30 dark:border-slate-700 dark:bg-slate-950"
+                className="w-full rounded-xl border border-[#E6E6E3] bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-[#1256D8] focus:ring-2 focus:ring-[#1256D8]/20 dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
           </div>
@@ -78,7 +78,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-10 text-sm outline-none focus:border-[#9EA8B1] focus:ring-2 focus:ring-[#9EA8B1]/30 dark:border-slate-700 dark:bg-slate-950"
+                className="w-full rounded-xl border border-[#E6E6E3] bg-white py-2.5 pl-10 pr-10 text-sm outline-none focus:border-[#1256D8] focus:ring-2 focus:ring-[#1256D8]/20 dark:border-slate-700 dark:bg-slate-950"
               />
               <button
                 type="button"
@@ -94,7 +94,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] py-2.5 text-sm font-semibold text-white transition hover:bg-[#303030]/90 dark:hover:bg-[#EBEBEB] disabled:opacity-60"
+            className="w-full rounded-xl bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white py-2.5 text-sm font-semibold text-white transition hover:bg-[#0f48b8] disabled:opacity-60"
           >
             {submitting ? "Signing in..." : "Sign In"}
           </button>
@@ -102,7 +102,7 @@ export default function LoginPage() {
 
         <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
           Don&apos;t have an account?{" "}
-          <Link href="/register" className="font-semibold text-[#303030] dark:text-[#FFFFFF] hover:underline">
+          <Link href="/register" className="font-semibold text-[#1256D8] dark:text-blue-400 hover:underline">
             Register now
           </Link>
         </p>

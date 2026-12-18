@@ -46,15 +46,15 @@ export default function ContactPage() {
 
           <div className="mt-8 space-y-4 text-sm">
             <div className="flex items-center gap-3">
-              <Phone className="h-5 w-5 text-[#303030] dark:text-[#FFFFFF]" />
+              <Phone className="h-5 w-5 text-[#1256D8] dark:text-blue-400" />
               <span>Emergency Helpline: 999 / +880-1700-000000</span>
             </div>
             <div className="flex items-center gap-3">
-              <Mail className="h-5 w-5 text-[#303030] dark:text-[#FFFFFF]" />
+              <Mail className="h-5 w-5 text-[#1256D8] dark:text-blue-400" />
               <span>support@mediconnect.com</span>
             </div>
             <div className="flex items-center gap-3">
-              <MapPin className="h-5 w-5 text-[#303030] dark:text-[#FFFFFF]" />
+              <MapPin className="h-5 w-5 text-[#1256D8] dark:text-blue-400" />
               <span>Dhaka, Bangladesh</span>
             </div>
           </div>
@@ -62,7 +62,7 @@ export default function ContactPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm lg:col-span-3 dark:border-slate-800 dark:bg-slate-900"
+          className="space-y-4 rounded-2xl border border-[#E6E6E3] bg-white p-8 shadow-sm lg:col-span-3 dark:border-slate-800 dark:bg-slate-900"
         >
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -72,7 +72,7 @@ export default function ContactPage() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
             <div>
@@ -82,7 +82,7 @@ export default function ContactPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
           </div>
@@ -94,7 +94,7 @@ export default function ContactPage() {
               required
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
+              className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
 
@@ -105,14 +105,14 @@ export default function ContactPage() {
               rows={4}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
+              className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#303030]/90 dark:hover:bg-[#EBEBEB] disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0f48b8] disabled:opacity-60"
           >
             <Send className="h-4 w-4" />
             {submitting ? "Sending..." : "Submit Ticket"}

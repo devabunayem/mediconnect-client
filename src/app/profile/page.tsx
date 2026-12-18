@@ -93,7 +93,7 @@ export default function ProfilePage() {
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:px-6">
       <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] text-white">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white text-white">
           <UserIcon className="h-5 w-5" />
         </span>
         <div>
@@ -108,7 +108,7 @@ export default function ProfilePage() {
 
       <form
         onSubmit={handleSubmit}
-        className="mt-8 space-y-5 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        className="mt-8 space-y-5 rounded-2xl border border-[#E6E6E3] bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900"
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
@@ -118,7 +118,7 @@ export default function ProfilePage() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+              className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
           <div>
@@ -128,7 +128,7 @@ export default function ProfilePage() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+880-17..."
-              className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+              className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
         </div>
@@ -140,7 +140,7 @@ export default function ProfilePage() {
             value={profileImage}
             onChange={(e) => setProfileImage(e.target.value)}
             placeholder="https://i.ibb.co/..."
-            className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
           />
         </div>
 
@@ -150,12 +150,12 @@ export default function ProfilePage() {
             rows={3}
             value={bio}
             onChange={(e) => setBio(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+            className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
           />
         </div>
 
         {user.role === "operator" && (
-          <div className="space-y-4 border-t border-slate-200 pt-5 dark:border-slate-800">
+          <div className="space-y-4 border-t border-[#E6E6E3] pt-5 dark:border-slate-800">
             <h2 className="text-base font-bold">Specialist &amp; Credential Details</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -164,7 +164,7 @@ export default function ProfilePage() {
                   type="text"
                   value={department}
                   onChange={(e) => setDepartment(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
                 />
               </div>
               <div>
@@ -173,7 +173,7 @@ export default function ProfilePage() {
                   type="text"
                   value={clinicAffiliation}
                   onChange={(e) => setClinicAffiliation(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
                 />
               </div>
               <div>
@@ -182,7 +182,7 @@ export default function ProfilePage() {
                   type="text"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
                 />
               </div>
               <div>
@@ -192,7 +192,7 @@ export default function ProfilePage() {
                   min="0"
                   value={consultationFee}
                   onChange={(e) => setConsultationFee(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
                 />
               </div>
               <div>
@@ -202,7 +202,7 @@ export default function ProfilePage() {
                   min="0"
                   value={experienceYears}
                   onChange={(e) => setExperienceYears(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
                 />
               </div>
               <div>
@@ -211,7 +211,7 @@ export default function ProfilePage() {
                   type="text"
                   value={licenseNumber}
                   onChange={(e) => setLicenseNumber(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
                 />
               </div>
             </div>
@@ -222,7 +222,7 @@ export default function ProfilePage() {
                 value={qualifications}
                 onChange={(e) => setQualifications(e.target.value)}
                 placeholder="MBBS, FCPS (Cardiology)"
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
             <div>
@@ -231,7 +231,7 @@ export default function ProfilePage() {
                 type="url"
                 value={licenseDocumentUrl}
                 onChange={(e) => setLicenseDocumentUrl(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
+                className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950"
               />
             </div>
           </div>
@@ -240,7 +240,7 @@ export default function ProfilePage() {
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#303030]/90 dark:hover:bg-[#EBEBEB] disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0f48b8] disabled:opacity-60"
         >
           <Save className="h-4 w-4" />
           {saving ? "Saving..." : "Save Changes"}

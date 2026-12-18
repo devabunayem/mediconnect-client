@@ -76,7 +76,7 @@ function DoctorsCatalogContent() {
       </div>
 
       {/* Filters */}
-      <div className="mt-8 grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="mt-8 grid gap-4 rounded-2xl border border-[#E6E6E3] bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="relative lg:col-span-2">
           <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400" />
           <input
@@ -87,7 +87,7 @@ function DoctorsCatalogContent() {
               setSearch(e.target.value);
             }}
             placeholder="Doctor name or qualification..."
-            className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
+            className="w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] py-2.5 pl-9 pr-3 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
           />
         </div>
 
@@ -97,7 +97,7 @@ function DoctorsCatalogContent() {
             setPage(1);
             setDepartment(e.target.value);
           }}
-          className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
+          className="rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-2.5 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
         >
           <option value="">All Departments</option>
           {departments.map((d) => (
@@ -117,7 +117,7 @@ function DoctorsCatalogContent() {
               setLocation(e.target.value);
             }}
             placeholder="Location"
-            className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
+            className="w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] py-2.5 pl-9 pr-3 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
           />
         </div>
 
@@ -131,7 +131,7 @@ function DoctorsCatalogContent() {
               setMinFee(e.target.value);
             }}
             placeholder="Min $"
-            className="w-1/2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
+            className="w-1/2 rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-2.5 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
           />
           <input
             type="number"
@@ -142,14 +142,14 @@ function DoctorsCatalogContent() {
               setMaxFee(e.target.value);
             }}
             placeholder="Max $"
-            className="w-1/2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
+            className="w-1/2 rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-2.5 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
           />
         </div>
 
         <select
           value={sort}
           onChange={(e) => setSort(e.target.value)}
-          className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-[#9EA8B1] dark:border-slate-700 dark:bg-slate-950"
+          className="rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-2.5 text-sm outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-950"
         >
           <option value="rating">Top Rated</option>
           <option value="fee_asc">Fee: Low to High</option>
@@ -164,14 +164,14 @@ function DoctorsCatalogContent() {
           Array.from({ length: 6 }).map((_, idx) => (
             <div
               key={idx}
-              className="h-48 animate-pulse rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+              className="h-48 animate-pulse rounded-2xl border border-[#E6E6E3] bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
             />
           ))
         ) : doctors.length > 0 ? (
           doctors.map((doc) => (
             <div
               key={doc._id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+              className="flex flex-col justify-between rounded-2xl border border-[#E6E6E3] bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
@@ -180,9 +180,9 @@ function DoctorsCatalogContent() {
                       <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                         {doc.name}
                       </h2>
-                      {doc.isVerified && <CheckCircle2 className="h-4 w-4 text-[#303030] dark:text-[#FFFFFF]" />}
+                      {doc.isVerified && <CheckCircle2 className="h-4 w-4 text-[#1256D8] dark:text-blue-400" />}
                     </div>
-                    <p className="text-sm font-medium text-[#303030] dark:text-[#FFFFFF] dark:text-[#9EA8B1]">
+                    <p className="text-sm font-medium text-[#1256D8] dark:text-blue-400 dark:text-[#9EA8B1]">
                       {doc.department || "General Medicine"}
                     </p>
                   </div>
@@ -203,13 +203,13 @@ function DoctorsCatalogContent() {
                 )}
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-4 dark:border-slate-800">
+              <div className="mt-6 flex items-center justify-between border-t border-[#E6E6E3] pt-4 dark:border-slate-800">
                 <span className="text-base font-bold text-slate-900 dark:text-white">
                   ${doc.consultationFee ?? 0}
                 </span>
                 <Link
                   href={`/doctors/${doc._id}`}
-                  className="rounded-xl bg-[#303030] dark:bg-[#FFFFFF] dark:text-[#303030] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#303030]/90 dark:hover:bg-[#EBEBEB]"
+                  className="rounded-xl bg-[#1256D8] text-white dark:bg-[#1256D8] dark:text-white px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0f48b8]"
                 >
                   View &amp; Book
                 </Link>
@@ -217,7 +217,7 @@ function DoctorsCatalogContent() {
             </div>
           ))
         ) : (
-          <div className="col-span-full rounded-2xl border border-dashed border-slate-300 p-12 text-center text-sm text-slate-500 dark:border-slate-700">
+          <div className="col-span-full rounded-2xl border border-dashed border-[#E6E6E3] p-12 text-center text-sm text-slate-500 dark:border-slate-700">
             No specialists matched your filters.
           </div>
         )}
@@ -230,7 +230,7 @@ function DoctorsCatalogContent() {
             type="button"
             disabled={page <= 1}
             onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium disabled:opacity-40 dark:border-slate-700"
+            className="rounded-lg border border-[#E6E6E3] px-4 py-2 text-sm font-medium disabled:opacity-40 dark:border-slate-700"
           >
             Previous
           </button>
@@ -241,7 +241,7 @@ function DoctorsCatalogContent() {
             type="button"
             disabled={page >= totalPages}
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium disabled:opacity-40 dark:border-slate-700"
+            className="rounded-lg border border-[#E6E6E3] px-4 py-2 text-sm font-medium disabled:opacity-40 dark:border-slate-700"
           >
             Next
           </button>
