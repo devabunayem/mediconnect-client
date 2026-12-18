@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import Background from "./Background";
-import { Agent, Desk, HelpCenter, Icon, Workflows } from "./Scenes";
+import { Agent, Desk, HelpCenter, Icon } from "./Scenes";
 
 const products = [
   {
@@ -19,13 +19,6 @@ const products = [
     path: "/ai-assistant",
     text: "Analyze patient symptoms, recommend the right department, and match verified specialists 24/7.",
     duration: 27194,
-  },
-  {
-    name: "Slot Workflows",
-    icon: "flow",
-    path: "/dashboard/operator",
-    text: "Prevent double-bookings, verify payments, and route appointments to doctors automatically.",
-    duration: 14800,
   },
   {
     name: "Help Center",
@@ -474,7 +467,7 @@ export default function App() {
       const elapsed = performance.now() - start.current;
       const duration = products[active].duration;
       if (auto && elapsed >= duration) {
-        setActive((a) => (a + 1) % 4);
+        setActive((a) => (a + 1) % products.length);
         setReplay((r) => r + 1);
       } else setTime(elapsed % (duration + 3450));
     }, 60);
@@ -489,15 +482,16 @@ export default function App() {
   }
 
   function key(e) {
+    const len = products.length;
     const i =
       e.key === "ArrowRight" || e.key === "ArrowDown"
-        ? (active + 1) % 4
+        ? (active + 1) % len
         : e.key === "ArrowLeft" || e.key === "ArrowUp"
-          ? (active + 3) % 4
+          ? (active + len - 1) % len
           : e.key === "Home"
             ? 0
             : e.key === "End"
-              ? 3
+              ? len - 1
               : -1;
     if (i >= 0) {
       e.preventDefault();
@@ -571,8 +565,6 @@ export default function App() {
                 <Desk time={time} />
               ) : active === 1 ? (
                 <Agent time={time} />
-              ) : active === 2 ? (
-                <Workflows time={time} />
               ) : (
                 <HelpCenter time={time} />
               )}
