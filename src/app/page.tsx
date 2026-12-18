@@ -105,7 +105,7 @@ export default function HomePage() {
   return (
     <main className="flex flex-1 flex-col bg-[#FFFFFF] dark:bg-[#1a1a1a]">
       {/* Flat Minimalist Clinical Hero Section (Zero Gradients) */}
-      <section className="relative overflow-hidden border-b border-[#EBEBEB] bg-[#FFFFFF] dark:border-[#303030] dark:bg-[#1a1a1a]">
+      <section className="relative flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-center overflow-hidden border-b border-[#EBEBEB] bg-[#FFFFFF] dark:border-[#303030] dark:bg-[#1a1a1a]">
         {/* Flat decorative geometric shapes & subtle arc lines */}
         <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#9EA8B1]/20" />
         <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#EBEBEB] dark:bg-[#262626]" />
@@ -127,7 +127,7 @@ export default function HomePage() {
           />
         </svg>
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16 lg:px-8">
+        <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:py-12 lg:px-8">
           {/* Left Column */}
           <div className="z-10 lg:col-span-6">
             <div className="inline-flex items-center gap-3">
