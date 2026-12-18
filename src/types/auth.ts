@@ -26,6 +26,9 @@ export interface AuthUser {
   averageRating: number;
   totalReviews: number;
   savedSpecialists?: string[];
+  openSlotsCount?: number;
+  availableModes?: ("Online" | "In-Person")[];
+  nextSlotDate?: string | null;
 }
 
 export interface Department {

@@ -1,26 +1,68 @@
 "use client";
 
-import { CheckCircle2, MapPin, Search, Star } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  CalendarClock,
+  CheckCircle2,
+  MapPin,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+  Star,
+  Video,
+  X,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { PageBanner } from "@/components/PageBanner";
 import { apiFetch } from "@/lib/api";
 import type { AuthUser, Department } from "@/types/auth";
 
+const FEE_PRESETS = [
+  { label: "Any fee", min: "", max: "" },
+  { label: "Under $80", min: "", max: "79" },
+  { label: "$80 – $100", min: "80", max: "100" },
+  { label: "$100+", min: "101", max: "" },
+];
+
+const RATING_OPTIONS = [
+  { label: "Any rating", value: "" },
+  { label: "4.5+ Stars", value: "4.5" },
+  { label: "4.8+ Stars", value: "4.8" },
+  { label: "4.9+ Stars", value: "4.9" },
+];
+
+const EXPERIENCE_OPTIONS = [
+  { label: "Any experience", value: "" },
+  { label: "5+ years", value: "5" },
+  { label: "10+ years", value: "10" },
+  { label: "15+ years", value: "15" },
+];
+
 function DoctorsCatalogContent() {
   const searchParams = useSearchParams();
+  const initialDept = searchParams.get("department")?.trim() || "";
+
   const [search, setSearch] = useState(searchParams.get("search") || "");
-  const [department, setDepartment] = useState(searchParams.get("department") || "");
+  const [selectedDepartments, setSelectedDepartments] = useState<string[]>(
+    initialDept ? [initialDept] : []
+  );
   const [location, setLocation] = useState(searchParams.get("location") || "");
+  const [mode, setMode] = useState<string>("");
   const [minFee, setMinFee] = useState("");
   const [maxFee, setMaxFee] = useState("");
+  const [minRating, setMinRating] = useState("");
+  const [minExperience, setMinExperience] = useState("");
   const [sort, setSort] = useState("rating");
   const [page, setPage] = useState(1);
+  const [showMoreFilters, setShowMoreFilters] = useState(false);
 
   const [departments, setDepartments] = useState<Department[]>([]);
   const [doctors, setDoctors] = useState<AuthUser[]>([]);
+  const [totalCount, setTotalCount] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
 
@@ -36,26 +78,35 @@ function DoctorsCatalogContent() {
       setLoading(true);
       try {
         const params = new URLSearchParams();
-        if (search) params.set("search", search);
-        if (department) params.set("department", department);
-        if (location) params.set("location", location);
+        if (search.trim()) params.set("search", search.trim());
+        if (selectedDepartments.length > 0) {
+          params.set("departments", selectedDepartments.join(","));
+        }
+        if (location.trim()) params.set("location", location.trim());
+        if (mode) params.set("mode", mode);
         if (minFee) params.set("minFee", minFee);
         if (maxFee) params.set("maxFee", maxFee);
+        if (minRating) params.set("minRating", minRating);
+        if (minExperience) params.set("minExperience", minExperience);
         params.set("sort", sort);
         params.set("page", String(page));
-        params.set("limit", "9");
+        params.set("limit", "12");
 
         const res = await apiFetch<{
           success: boolean;
           doctors: AuthUser[];
-          pagination: { totalPages: number };
+          pagination: { total: number; totalPages: number };
         }>(`/doctors?${params.toString()}`);
 
         if (!active) return;
         setDoctors(res.doctors || []);
+        setTotalCount(res.pagination?.total ?? (res.doctors || []).length);
         setTotalPages(Math.max(1, res.pagination?.totalPages || 1));
       } catch {
-        if (active) setDoctors([]);
+        if (active) {
+          setDoctors([]);
+          setTotalCount(0);
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -64,202 +115,547 @@ function DoctorsCatalogContent() {
     return () => {
       active = false;
     };
-  }, [search, department, location, minFee, maxFee, sort, page]);
+  }, [
+    search,
+    selectedDepartments,
+    location,
+    mode,
+    minFee,
+    maxFee,
+    minRating,
+    minExperience,
+    sort,
+    page,
+  ]);
+
+  const toggleDepartment = (deptName: string) => {
+    setPage(1);
+    setSelectedDepartments((prev) =>
+      prev.includes(deptName)
+        ? prev.filter((item) => item !== deptName)
+        : [...prev, deptName]
+    );
+  };
+
+  const advancedFilterCount = useMemo(() => {
+    let count = 0;
+    if (minFee || maxFee) count += 1;
+    if (minRating) count += 1;
+    if (minExperience) count += 1;
+    return count;
+  }, [minFee, maxFee, minRating, minExperience]);
+
+  const totalActiveFilters = useMemo(() => {
+    let count = selectedDepartments.length + advancedFilterCount;
+    if (search.trim()) count += 1;
+    if (location.trim()) count += 1;
+    if (mode) count += 1;
+    return count;
+  }, [selectedDepartments.length, advancedFilterCount, search, location, mode]);
+
+  const resetAllFilters = () => {
+    setPage(1);
+    setSearch("");
+    setSelectedDepartments([]);
+    setLocation("");
+    setMode("");
+    setMinFee("");
+    setMaxFee("");
+    setMinRating("");
+    setMinExperience("");
+    setSort("rating");
+  };
 
   return (
     <main className="flex flex-1 flex-col bg-[#FFFFFF] dark:bg-[#0B0D12]">
+      {/* Clean Top Cobalt Banner without redundant search bar */}
       <PageBanner
         eyebrow="SPECIALIST DIRECTORY"
         title="Find verified specialists,"
-        mutedTitle="filter by specialty & city"
-        subtitle="Explore verified medical professionals and book collision-free telehealth or in-person slots."
-      >
-        {/* Embedded Glassmorphic Search Bar matching Hero */}
-        <div className="mc-glass-search mx-auto max-w-4xl">
-          <Search className="h-4 w-4 shrink-0 text-white/80" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => {
-              setPage(1);
-              setSearch(e.target.value);
-            }}
-            placeholder="Search doctor, specialty, or qualification..."
-            className="min-w-0 flex-1"
-          />
-          <span className="hidden h-5 w-px bg-white/25 sm:block" />
-          <select
-            value={department}
-            onChange={(e) => {
-              setPage(1);
-              setDepartment(e.target.value);
-            }}
-            className="max-w-[160px]"
-          >
-            <option value="">All Departments</option>
-            {departments.map((d) => (
-              <option key={d._id} value={d.name}>
-                {d.name}
-              </option>
-            ))}
-          </select>
-          <span className="hidden h-5 w-px bg-white/25 sm:block" />
-          <div className="flex items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 text-white/75" />
-            <input
-              type="text"
-              value={location}
-              onChange={(e) => {
-                setPage(1);
-                setLocation(e.target.value);
-              }}
-              placeholder="City"
-              className="w-24"
-            />
-          </div>
-        </div>
-      </PageBanner>
+        mutedTitle="personalized to your care"
+        subtitle="Browse board-certified doctors and trusted clinics, combine multi-criteria filters, and book collision-free consultations."
+      />
 
-      <section className="mx-auto w-full max-w-[1160px] flex-1 px-4 py-12 sm:px-6 lg:px-8">
-        {/* Fee & Sort Bar inside Bento Shell */}
-        <div className="mc-bento-shell mb-8">
-          <div className="mc-bento-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#939390]">
-                FEE RANGE:
-              </span>
+      <section className="mx-auto w-full max-w-[1180px] flex-1 px-4 py-10 sm:px-6 lg:px-8">
+        {/* Unified Multi-Filter Command Bar (White Surface Only) */}
+        <div className="mb-10 rounded-[26px] border border-[#E6E6E3] bg-white p-4 shadow-[0_12px_36px_rgba(13,13,13,0.05)] sm:p-5 dark:border-slate-800 dark:bg-[#11141B]">
+          {/* Primary Segmented Search & Inline Multi-Select Controls */}
+          <div className="flex flex-col gap-2 rounded-[20px] border border-[#EAEAE5] bg-[#FAF9F7] p-2 lg:flex-row lg:items-center lg:gap-0 dark:border-slate-800 dark:bg-slate-900/70">
+            {/* Keyword Search */}
+            <div className="flex min-w-0 flex-1 items-center gap-2.5 px-3 py-2">
+              <Search className="h-4 w-4 shrink-0 text-[#1256D8]" />
               <input
-                type="number"
-                min="0"
-                value={minFee}
+                type="text"
+                value={search}
                 onChange={(e) => {
                   setPage(1);
-                  setMinFee(e.target.value);
+                  setSearch(e.target.value);
                 }}
-                placeholder="Min $"
-                className="w-24 rounded-full border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-1.5 text-xs outline-none focus:border-[#1256D8]"
+                placeholder="Search doctor, specialty, clinic, or degree..."
+                className="w-full min-w-0 bg-transparent text-[13.5px] font-medium text-[#0D0D0D] placeholder:font-normal placeholder:text-[#8D8E88] outline-none dark:text-white"
               />
-              <input
-                type="number"
-                min="0"
-                value={maxFee}
-                onChange={(e) => {
-                  setPage(1);
-                  setMaxFee(e.target.value);
-                }}
-                placeholder="Max $"
-                className="w-24 rounded-full border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-1.5 text-xs outline-none focus:border-[#1256D8]"
-              />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPage(1);
+                    setSearch("");
+                  }}
+                  aria-label="Clear search query"
+                  className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E6E6E3] text-[#4A4B47] transition hover:bg-[#1256D8] hover:text-white"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              )}
             </div>
 
-            <div className="flex items-center gap-2">
+            <span className="hidden h-6 w-px bg-[#E2E2DD] lg:block dark:bg-slate-700" />
+
+            {/* City / Location Input with Datalist */}
+            <div className="flex items-center gap-2 px-3 py-2 lg:w-[165px]">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#7A7B76]" />
+              <input
+                type="text"
+                list="mc-city-list"
+                value={location}
+                onChange={(e) => {
+                  setPage(1);
+                  setLocation(e.target.value);
+                }}
+                placeholder="All Cities"
+                className="w-full min-w-0 bg-transparent text-[13px] font-medium text-[#0D0D0D] placeholder:font-normal placeholder:text-[#8D8E88] outline-none dark:text-white"
+              />
+              <datalist id="mc-city-list">
+                <option value="Dhaka" />
+                <option value="Chattogram" />
+                <option value="Sylhet" />
+                <option value="Rajshahi" />
+              </datalist>
+            </div>
+
+            <span className="hidden h-6 w-px bg-[#E2E2DD] lg:block dark:bg-slate-700" />
+
+            {/* Consultation Mode */}
+            <div className="flex items-center gap-2 px-3 py-2 lg:w-[165px]">
+              <Video className="h-3.5 w-3.5 shrink-0 text-[#7A7B76]" />
+              <select
+                value={mode}
+                onChange={(e) => {
+                  setPage(1);
+                  setMode(e.target.value);
+                }}
+                aria-label="Consultation mode"
+                className="w-full cursor-pointer bg-transparent text-[13px] font-medium text-[#0D0D0D] outline-none dark:text-white dark:bg-slate-900"
+              >
+                <option value="">All Consult Modes</option>
+                <option value="Online">Online Video</option>
+                <option value="In-Person">In-Person Visit</option>
+              </select>
+            </div>
+
+            <span className="hidden h-6 w-px bg-[#E2E2DD] lg:block dark:bg-slate-700" />
+
+            {/* Sort */}
+            <div className="flex items-center gap-2 px-3 py-2 lg:w-[170px]">
               <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#939390]">
-                SORT:
+                Sort
               </span>
               <select
                 value={sort}
-                onChange={(e) => setSort(e.target.value)}
-                className="rounded-full border border-[#E6E6E3] bg-[#F7F7F5] px-3 py-1.5 text-xs font-medium outline-none focus:border-[#1256D8]"
+                onChange={(e) => {
+                  setPage(1);
+                  setSort(e.target.value);
+                }}
+                aria-label="Sort specialists"
+                className="w-full cursor-pointer bg-transparent text-[13px] font-medium text-[#0D0D0D] outline-none dark:text-white dark:bg-slate-900"
               >
                 <option value="rating">Top Rated</option>
-                <option value="fee_asc">Fee: Low to High</option>
-                <option value="fee_desc">Fee: High to Low</option>
                 <option value="experience">Most Experienced</option>
+                <option value="fee_asc">Fee: Low → High</option>
+                <option value="fee_desc">Fee: High → Low</option>
               </select>
+            </div>
+
+            {/* More Filters Trigger */}
+            <div className="flex items-center pl-1 lg:pl-2">
+              <button
+                type="button"
+                onClick={() => setShowMoreFilters((prev) => !prev)}
+                className={`inline-flex w-full items-center justify-center gap-2 rounded-[14px] px-4 py-2.5 text-xs font-medium transition lg:w-auto ${
+                  showMoreFilters || advancedFilterCount > 0
+                    ? "bg-[#1256D8] text-white shadow-[0_4px_14px_rgba(18,86,216,0.24)]"
+                    : "bg-[#0D0D0D] text-white hover:bg-[#1256D8] dark:bg-white dark:text-[#0D0D0D]"
+                }`}
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                <span>More Filters</span>
+                {advancedFilterCount > 0 && (
+                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-semibold text-[#1256D8]">
+                    {advancedFilterCount}
+                  </span>
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* Expandable Fee, Rating & Experience Multi-Filter Row */}
+          {showMoreFilters && (
+            <div className="mt-3 grid gap-4 rounded-[18px] border border-[#EAEAE5] bg-[#FAF9F7] p-4 sm:grid-cols-2 lg:grid-cols-3 dark:border-slate-800 dark:bg-slate-900/50">
+              {/* Fee Range + Presets */}
+              <div>
+                <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#939390]">
+                  Consultation Fee Budget
+                </span>
+                <div className="mt-2 flex items-center gap-2">
+                  <input
+                    type="number"
+                    min="0"
+                    value={minFee}
+                    onChange={(e) => {
+                      setPage(1);
+                      setMinFee(e.target.value);
+                    }}
+                    placeholder="Min $"
+                    className="w-full rounded-xl border border-[#E2E2DD] bg-white px-3 py-1.5 text-xs font-medium outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-900"
+                  />
+                  <span className="text-xs text-[#939390]">–</span>
+                  <input
+                    type="number"
+                    min="0"
+                    value={maxFee}
+                    onChange={(e) => {
+                      setPage(1);
+                      setMaxFee(e.target.value);
+                    }}
+                    placeholder="Max $"
+                    className="w-full rounded-xl border border-[#E2E2DD] bg-white px-3 py-1.5 text-xs font-medium outline-none focus:border-[#1256D8] dark:border-slate-700 dark:bg-slate-900"
+                  />
+                </div>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {FEE_PRESETS.map((preset) => {
+                    const isSelected = minFee === preset.min && maxFee === preset.max;
+                    return (
+                      <button
+                        key={preset.label}
+                        type="button"
+                        onClick={() => {
+                          setPage(1);
+                          setMinFee(preset.min);
+                          setMaxFee(preset.max);
+                        }}
+                        className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
+                          isSelected
+                            ? "border-[#1256D8] bg-[#1256D8] text-white"
+                            : "border-[#E2E2DD] bg-white text-[#61625E] hover:border-[#1256D8] hover:text-[#1256D8]"
+                        }`}
+                      >
+                        {preset.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Minimum Rating Filter */}
+              <div>
+                <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#939390]">
+                  Minimum Patient Rating
+                </span>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {RATING_OPTIONS.map((opt) => {
+                    const active = minRating === opt.value;
+                    return (
+                      <button
+                        key={opt.label}
+                        type="button"
+                        onClick={() => {
+                          setPage(1);
+                          setMinRating(opt.value);
+                        }}
+                        className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+                          active
+                            ? "border-[#1256D8] bg-[#1256D8] text-white"
+                            : "border-[#E2E2DD] bg-white text-[#4A4B47] hover:border-[#1256D8] hover:text-[#1256D8]"
+                        }`}
+                      >
+                        {opt.value && (
+                          <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                        )}
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Minimum Experience Filter */}
+              <div>
+                <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#939390]">
+                  Clinical Experience
+                </span>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {EXPERIENCE_OPTIONS.map((opt) => {
+                    const active = minExperience === opt.value;
+                    return (
+                      <button
+                        key={opt.label}
+                        type="button"
+                        onClick={() => {
+                          setPage(1);
+                          setMinExperience(opt.value);
+                        }}
+                        className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+                          active
+                            ? "border-[#1256D8] bg-[#1256D8] text-white"
+                            : "border-[#E2E2DD] bg-white text-[#4A4B47] hover:border-[#1256D8] hover:text-[#1256D8]"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Multi-Select Specialty Chips + Live Count & Clear Bar */}
+          <div className="mt-4 flex flex-col gap-3 border-t border-[#EFEFEB] pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="mr-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#939390]">
+                SPECIALTIES:
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setPage(1);
+                  setSelectedDepartments([]);
+                }}
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                  selectedDepartments.length === 0
+                    ? "border-[#0D0D0D] bg-[#0D0D0D] text-white dark:border-white dark:bg-white dark:text-[#0D0D0D]"
+                    : "border-[#E6E6E3] bg-[#F7F7F5] text-[#61625E] hover:border-[#1256D8] hover:text-[#1256D8]"
+                }`}
+              >
+                All Specialties
+              </button>
+
+              {departments.map((dept) => {
+                const isActive = selectedDepartments.includes(dept.name);
+                return (
+                  <button
+                    key={dept._id}
+                    type="button"
+                    onClick={() => toggleDepartment(dept.name)}
+                    className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                      isActive
+                        ? "border-[#1256D8] bg-[#1256D8] text-white shadow-[0_4px_12px_rgba(18,86,216,0.2)]"
+                        : "border-[#E6E6E3] bg-white text-[#4A4B47] hover:border-[#1256D8]/60 hover:text-[#1256D8] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                    }`}
+                  >
+                    {dept.name}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex shrink-0 items-center gap-3">
+              <span className="font-mono text-[11px] font-medium text-[#7A7B76]">
+                {loading
+                  ? "Searching..."
+                  : `${totalCount} verified specialist${totalCount === 1 ? "" : "s"}`}
+              </span>
+              {totalActiveFilters > 0 && (
+                <button
+                  type="button"
+                  onClick={resetAllFilters}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E6E6E3] bg-[#FAF9F7] px-3 py-1 text-[11.5px] font-medium text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  Clear ({totalActiveFilters})
+                </button>
+              )}
             </div>
           </div>
         </div>
 
-        {/* Bento Results Grid */}
-        <div className="mc-bento-shell">
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {loading ? (
-              Array.from({ length: 6 }).map((_, idx) => (
-                <div key={idx} className="mc-bento-card h-52 animate-pulse p-6" />
-              ))
-            ) : doctors.length > 0 ? (
-              doctors.map((doc) => (
-                <div
-                  key={doc._id}
-                  className="mc-bento-card flex flex-col justify-between p-6 transition hover:border-[#1256D8]/40"
+        {/* Tall Editorial Portrait Cards Grid */}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {loading ? (
+            Array.from({ length: 6 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="flex h-[540px] animate-pulse flex-col overflow-hidden rounded-[24px] border border-[#E6E6E3] bg-white dark:border-slate-800 dark:bg-slate-900"
+              >
+                <div className="h-[310px] w-full bg-[#1256D8]/20" />
+                <div className="flex-1 space-y-3 p-6">
+                  <div className="h-4 w-24 rounded-full bg-[#EFEFEB]" />
+                  <div className="h-6 w-2/3 rounded bg-[#EFEFEB]" />
+                  <div className="h-4 w-full rounded bg-[#EFEFEB]" />
+                </div>
+              </div>
+            ))
+          ) : doctors.length > 0 ? (
+            doctors.map((doc) => (
+              <article
+                key={doc._id}
+                className="group flex flex-col overflow-hidden rounded-[24px] border border-[#E6E6E3] bg-white transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(13,13,13,0.08)] dark:border-slate-800 dark:bg-[#11141B]"
+              >
+                {/* Large Cobalt-Blue Portrait Showcase */}
+                <Link
+                  href={`/doctors/${doc._id}`}
+                  className="relative block aspect-[4/4.2] w-full overflow-hidden bg-[#1256D8]"
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-3">
-                        <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1256D8] text-sm font-semibold text-white">
-                          {doc.profileImage ? (
-                            <Image
-                              src={doc.profileImage}
-                              alt={doc.name}
-                              fill
-                              unoptimized
-                              sizes="48px"
-                              className="object-cover object-top"
-                            />
-                          ) : (
-                            doc.name.charAt(0).toUpperCase()
-                          )}
-                        </span>
-                        <div>
-                          <div className="flex items-center gap-1.5">
-                            <h2 className="text-[16px] font-medium text-[#0D0D0D] dark:text-white">
-                              {doc.name}
-                            </h2>
-                            {doc.isVerified && (
-                              <CheckCircle2 className="h-4 w-4 text-[#1256D8]" />
-                            )}
-                          </div>
-                          <span className="mt-0.5 inline-block rounded-full bg-[#1256D8]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#1256D8]">
-                            {doc.department || "General Medicine"}
-                          </span>
-                        </div>
-                      </div>
-                      <span className="mc-mini-pill inline-flex items-center gap-1">
-                        <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                        {doc.averageRating ? doc.averageRating.toFixed(1) : "New"}
+                  {doc.profileImage ? (
+                    <Image
+                      src={doc.profileImage}
+                      alt={doc.name}
+                      fill
+                      unoptimized
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-[#1256D8] text-6xl font-medium text-white/30">
+                      {doc.name.charAt(0).toUpperCase()}
+                    </div>
+                  )}
+
+                  {/* Top Metadata Pills tucked cleanly inside upper cobalt headroom */}
+                  <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+                    {doc.isVerified ? (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                        Verified
                       </span>
+                    ) : (
+                      <span />
+                    )}
+
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#0D0D0D]/70 px-3 py-1 text-[11.5px] font-medium text-white backdrop-blur-md">
+                      <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                      {doc.averageRating ? doc.averageRating.toFixed(2) : "New"}
+                      {doc.totalReviews > 0 && (
+                        <span className="text-white/70">({doc.totalReviews})</span>
+                      )}
+                    </span>
+                  </div>
+                </Link>
+
+                {/* Detailed Clinical Card Content Below Photo */}
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center rounded-full bg-[#1256D8]/10 px-3 py-1 text-[11px] font-medium text-[#1256D8] dark:bg-blue-500/15 dark:text-blue-300">
+                        {doc.department || "General Medicine"}
+                      </span>
+                      {doc.experienceYears !== undefined && (
+                        <span className="font-mono text-[11px] font-medium text-[#7A7B76]">
+                          {doc.experienceYears}+ yrs exp
+                        </span>
+                      )}
                     </div>
 
-                    <p className="mt-4 text-xs text-[#61625E] dark:text-slate-400">
-                      {doc.clinicAffiliation || "Telehealth Practice"} ·{" "}
-                      {doc.location || "Online"}
-                    </p>
+                    <Link href={`/doctors/${doc._id}`} className="mt-3 block">
+                      <h2 className="text-[21px] font-medium leading-snug tracking-[-0.03em] text-[#0D0D0D] transition-colors group-hover:text-[#1256D8] dark:text-white">
+                        {doc.name}
+                      </h2>
+                    </Link>
+
                     {doc.qualifications && (
-                      <p className="mt-1.5 line-clamp-2 text-xs text-[#61625E]">
+                      <p className="mt-1 line-clamp-1 text-[13px] font-medium text-[#4A4B47] dark:text-slate-300">
                         {doc.qualifications}
+                      </p>
+                    )}
+
+                    <div className="mt-4 space-y-2 border-t border-[#F2F2EE] pt-3.5 text-[12.5px] text-[#61625E] dark:border-slate-800 dark:text-slate-400">
+                      <div className="flex items-center gap-2">
+                        <Building2 className="h-3.5 w-3.5 shrink-0 text-[#1256D8]" />
+                        <span className="truncate">
+                          {doc.clinicAffiliation || "Telehealth Practice"} ·{" "}
+                          {doc.location || "Online"}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <CalendarClock
+                          className={`h-3.5 w-3.5 shrink-0 ${
+                            (doc.openSlotsCount ?? 0) > 0
+                              ? "text-emerald-600"
+                              : "text-[#939390]"
+                          }`}
+                        />
+                        {(doc.openSlotsCount ?? 0) > 0 ? (
+                          <span className="font-medium text-emerald-700 dark:text-emerald-400">
+                            {doc.openSlotsCount} open slot
+                            {doc.openSlotsCount === 1 ? "" : "s"}
+                            {doc.availableModes && doc.availableModes.length > 0
+                              ? ` · ${doc.availableModes.join(" & ")}`
+                              : ""}
+                          </span>
+                        ) : (
+                          <span>Check profile for upcoming schedule</span>
+                        )}
+                      </div>
+                    </div>
+
+                    {doc.bio && (
+                      <p className="mt-3 line-clamp-2 text-[13px] leading-relaxed text-[#61625E] dark:text-slate-400">
+                        {doc.bio}
                       </p>
                     )}
                   </div>
 
+                  {/* Card Footer: Fee & Action */}
                   <div className="mt-6 flex items-center justify-between border-t border-[#EFEFEB] pt-4 dark:border-slate-800">
                     <div>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#939390]">
-                        Fee
+                      <span className="block font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#939390]">
+                        Consultation Fee
                       </span>
-                      <p className="text-base font-semibold text-[#0D0D0D] dark:text-white">
+                      <p className="text-[22px] font-semibold tracking-[-0.03em] text-[#0D0D0D] dark:text-white">
                         ${doc.consultationFee ?? 0}
+                        <span className="ml-1 text-[11.5px] font-normal text-[#8D8E88]">
+                          / visit
+                        </span>
                       </p>
                     </div>
+
                     <Link
                       href={`/doctors/${doc._id}`}
-                      className="rounded-full bg-[#0D0D0D] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#1256D8] dark:bg-white dark:text-[#0D0D0D]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#0D0D0D] px-5 py-2.5 text-xs font-medium text-white transition group-hover:bg-[#1256D8] dark:bg-white dark:text-[#0D0D0D] dark:group-hover:bg-[#1256D8] dark:group-hover:text-white"
                     >
-                      View &amp; Book →
+                      View &amp; Book <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
                 </div>
-              ))
-            ) : (
-              <div className="mc-bento-card col-span-full p-12 text-center text-sm text-[#61625E]">
-                No specialists matched your filters.
-              </div>
-            )}
-          </div>
+              </article>
+            ))
+          ) : (
+            <div className="col-span-full rounded-[24px] border border-[#E6E6E3] bg-[#FAF9F7] p-14 text-center dark:border-slate-800 dark:bg-slate-900">
+              <p className="text-base font-medium text-[#0D0D0D] dark:text-white">
+                No verified specialists matched your selected filters
+              </p>
+              <p className="mt-1.5 text-sm text-[#61625E]">
+                Try removing a filter or resetting specialties to browse all available
+                doctors.
+              </p>
+              {totalActiveFilters > 0 && (
+                <button
+                  type="button"
+                  onClick={resetAllFilters}
+                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#1256D8] px-5 py-2.5 text-xs font-medium text-white transition hover:bg-[#0D46B8]"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Reset all filters
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="mt-10 flex items-center justify-center gap-3">
+          <div className="mt-12 flex items-center justify-center gap-3">
             <button
               type="button"
               disabled={page <= 1}
