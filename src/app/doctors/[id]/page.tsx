@@ -127,21 +127,21 @@ function DoctorDetailContent() {
         subtitle={`${doctor.location || "Online"} · Consultation Fee $${doctor.consultationFee ?? 0}`}
       >
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <span className="mc-pill mc-glass gap-1.5">
-            <Star className="h-3.5 w-3.5 fill-amber-300 text-amber-300" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-medium text-[#0D0D0D] shadow-[0_4px_14px_rgba(13,13,13,0.1)]">
+            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
             {doctor.averageRating ? doctor.averageRating.toFixed(1) : "New"} (
             {doctor.totalReviews || 0} reviews)
           </span>
           {doctor.isVerified && (
-            <span className="mc-pill mc-glass gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-medium text-[#0D0D0D] shadow-[0_4px_14px_rgba(13,13,13,0.1)]">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#1256D8]" />
               Verified License
             </span>
           )}
           <button
             type="button"
             onClick={handleToggleSave}
-            className="mc-pill mc-white gap-1.5"
+            className="mc-pill bg-[#0D0D0D] text-white hover:bg-[#1a1a1a] gap-1.5"
           >
             <Bookmark className={`h-3.5 w-3.5 ${isSaved ? "fill-current" : ""}`} />
             {isSaved ? "Saved Specialist" : "Save Specialist"}

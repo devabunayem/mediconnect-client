@@ -524,19 +524,19 @@ function DoctorsCatalogContent() {
                   {/* Top Metadata Pills tucked cleanly inside upper cobalt headroom */}
                   <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between gap-2">
                     {doc.isVerified ? (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md">
-                        <CheckCircle2 className="h-3.5 w-3.5" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11px] font-medium text-[#0D0D0D] shadow-[0_4px_14px_rgba(13,13,13,0.12)]">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#1256D8]" />
                         Verified
                       </span>
                     ) : (
                       <span />
                     )}
 
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#0D0D0D]/70 px-3 py-1 text-[11.5px] font-medium text-white backdrop-blur-md">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11.5px] font-medium text-[#0D0D0D] shadow-[0_4px_14px_rgba(13,13,13,0.12)]">
                       <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                       {doc.averageRating ? doc.averageRating.toFixed(2) : "New"}
                       {doc.totalReviews > 0 && (
-                        <span className="text-white/70">({doc.totalReviews})</span>
+                        <span className="text-[#61625E]">({doc.totalReviews})</span>
                       )}
                     </span>
                   </div>
