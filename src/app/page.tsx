@@ -115,7 +115,6 @@ export default function HomePage() {
           skyTopColor="#9EA8B1"
           skyBottomColor="#EBEBEB"
         />
-        <div className="pointer-events-none absolute inset-0 bg-[#FFFFFF]/45 dark:bg-[#1a1a1a]/75" />
 
         <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:py-12 lg:px-8">
           {/* Left Column */}
