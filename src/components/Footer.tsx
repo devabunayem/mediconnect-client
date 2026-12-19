@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Mail, Phone, Sparkles } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { CobaltField } from "./CobaltField";
 import { FooterWordmark } from "./FooterWordmark";
@@ -27,11 +27,11 @@ const ACCOUNT_LINKS = [
   { label: "Create Account", href: "/register" },
 ];
 
-const TRUST_POINTS = [
-  "Verified Credentials",
-  "Collision-Free Slots",
-  "Online & In-Person Care",
-  "Transparent Pricing",
+const LEGAL_LINKS = [
+  { label: "Privacy Policy", href: "/about" },
+  { label: "Terms of Service", href: "/about" },
+  { label: "Patient Support", href: "/contact" },
+  { label: "Emergency Care", href: "/contact" },
 ];
 
 export function Footer() {
@@ -75,8 +75,8 @@ export function Footer() {
         </div>
 
         {/* Main 5-Column Editorial Directory Grid */}
-        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          {/* Brand Column */}
+        <div className="grid gap-10 border-b border-[#EFEFEB] pb-12 pt-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 dark:border-slate-800">
+          {/* Brand & Realistic Contact Column */}
           <div className="sm:col-span-2 lg:col-span-4 lg:pr-6">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1256D8]">
@@ -88,18 +88,27 @@ export function Footer() {
             </Link>
 
             <p className="mt-4 max-w-sm text-[13.5px] leading-relaxed text-[#61625E] dark:text-slate-400">
-              Next-generation telehealth and specialist care booking platform
-              connecting patients with verified doctors, clinics, and diagnostic
-              centers.
+              Dhaka-based telehealth and specialist care platform connecting
+              patients with BMDC-verified doctors and partner diagnostic clinics.
             </p>
 
-            {/* Single-Line Emergency Helpline Pill */}
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#E6E6E3] bg-[#FAF9F7] px-3.5 py-2 text-xs whitespace-nowrap dark:border-slate-800 dark:bg-slate-900">
-              <Phone className="h-3.5 w-3.5 shrink-0 text-[#1256D8]" />
-              <span className="text-[#61625E]">Emergency:</span>
-              <span className="font-semibold text-[#0D0D0D] dark:text-white">
-                999 · +880 1700-000000
-              </span>
+            {/* Realistic Contact Details */}
+            <div className="mt-5 space-y-2 text-xs text-[#4A4B47] dark:text-slate-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#E6E6E3] bg-[#FAF9F7] px-3.5 py-2 whitespace-nowrap dark:border-slate-800 dark:bg-slate-900">
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[#1256D8]" />
+                <span className="text-[#61625E]">24/7 Helpline:</span>
+                <span className="font-semibold text-[#0D0D0D] dark:text-white">
+                  +880 9612-345678
+                </span>
+              </div>
+              <p className="flex items-center gap-2 pt-1">
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[#1256D8]" />
+                <span>care@mediconnect.com.bd</span>
+              </p>
+              <p className="flex items-center gap-2">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#1256D8]" />
+                <span>House 42, Road 11, Banani, Dhaka 1213</span>
+              </p>
             </div>
 
             {/* Social Links */}
@@ -201,57 +210,28 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Care & Trust Column */}
+          {/* Privacy, Terms & Support Column (Moved Up) */}
           <div className="lg:col-span-2">
             <h3 className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#939390]">
-              CARE STANDARDS
+              LEGAL &amp; SUPPORT
             </h3>
-            <ul className="mt-4 space-y-2.5 text-[13px]">
-              {TRUST_POINTS.map((point) => (
-                <li key={point} className="flex items-center gap-2 text-[#4A4B47] dark:text-slate-300">
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#1256D8]" />
-                  <span>{point}</span>
+            <ul className="mt-4 space-y-2.5 text-[13.5px]">
+              {LEGAL_LINKS.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="transition hover:text-[#1256D8] dark:hover:text-blue-400"
+                  >
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
         </div>
-
-        {/* Full-Width Medical Disclaimer Strip */}
-        <div className="rounded-2xl bg-[#FAF9F7] px-5 py-3.5 text-center text-[12px] leading-relaxed text-[#61625E] sm:text-left dark:bg-slate-900/70 dark:text-slate-400">
-          <strong className="font-semibold text-[#0D0D0D] dark:text-white">
-            Medical Disclaimer:
-          </strong>{" "}
-          MediConnect facilitates telehealth scheduling and AI triage guidance.
-          Platform content and AI suggestions do not replace professional medical
-          diagnosis or emergency care.
-        </div>
-
-        {/* Bottom Legal & Status Bar */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-[#EFEFEB] py-6 text-xs sm:flex-row dark:border-slate-800">
-          <p className="text-[#7A7B76]">
-            © 2026 MediConnect Healthcare Platform. All rights reserved.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-5 text-[#61625E]">
-            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-emerald-700 dark:text-emerald-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              All systems operational
-            </span>
-            <Link href="/about" className="transition hover:text-[#1256D8]">
-              Privacy
-            </Link>
-            <Link href="/about" className="transition hover:text-[#1256D8]">
-              Terms
-            </Link>
-            <Link href="/contact" className="transition hover:text-[#1256D8]">
-              Support
-            </Link>
-          </div>
-        </div>
       </div>
 
-      {/* Full-Width Animated Cobalt Sheen Wordmark */}
+      {/* Full-Width Animated Cobalt Sheen Wordmark with © */}
       <FooterWordmark />
     </footer>
   );

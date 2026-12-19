@@ -1,21 +1,21 @@
 "use client";
 
 /**
- * Full-width MediConnect footer wordmark with a continuous diagonal cobalt sheen sweep,
- * inspired by uddoktapay.com's bottom logotype while honoring reduced-motion settings.
+ * Full-width © MediConnect footer wordmark with a continuous diagonal cobalt sheen sweep,
+ * honoring reduced-motion preferences.
  */
 export function FooterWordmark() {
   return (
-    <div className="mx-auto max-w-[1160px] px-4 pb-8 pt-2 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1160px] px-4 pb-8 pt-4 sm:px-6 lg:px-8">
       <div
-        aria-label="MediConnect"
-        className="mc-wordmark-sheen flex w-full select-none items-center justify-center whitespace-nowrap text-[clamp(2.6rem,12.2vw,9.2rem)] leading-[0.95] tracking-[-0.055em]"
+        aria-label="© MediConnect"
+        className="mc-wordmark-sheen flex w-full select-none items-center justify-center whitespace-nowrap text-[clamp(2.3rem,10.8vw,8.2rem)] leading-[0.95] tracking-[-0.055em]"
       >
-        <span className="sr-only">MediConnect</span>
-        <span
-          aria-hidden="true"
-          className="inline-flex items-baseline"
-        >
+        <span className="sr-only">© MediConnect</span>
+        <span aria-hidden="true" className="inline-flex items-baseline">
+          <span className="mr-[0.14em] text-[0.72em] font-normal align-baseline">
+            ©
+          </span>
           <span className="font-semibold">Medi</span>
           <span className="font-normal">Connect</span>
         </span>
