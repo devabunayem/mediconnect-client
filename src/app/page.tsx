@@ -3,12 +3,8 @@
 import {
   ArrowLeft,
   ArrowRight,
-  Calendar,
-  CreditCard,
   Quote,
-  Search,
   Sparkles,
-  Video,
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -16,6 +12,7 @@ import { useEffect, useState } from "react";
 import { CobaltField } from "@/components/CobaltField";
 import { DepartmentAnimatedIcon } from "@/components/DepartmentAnimatedIcon";
 import { VerifiedDoctorsCarousel } from "@/components/VerifiedDoctorsCarousel";
+import { WorkflowShowcase } from "@/components/WorkflowShowcase";
 import { apiFetch } from "@/lib/api";
 import "@/sections/hero-and-product-preview/style.css";
 import type { AuthUser, Department } from "@/types/auth";
@@ -24,41 +21,6 @@ const HeroAndProductPreview = dynamic(
   () => import("@/sections/hero-and-product-preview/App.jsx"),
   { ssr: false }
 );
-
-const HOW_IT_WORKS = [
-  {
-    step: "01",
-    tag: "DISCOVER",
-    title: "Find a Specialist",
-    description:
-      "Search verified doctors and clinics by medical department, city, or consultation fee.",
-    icon: Search,
-  },
-  {
-    step: "02",
-    tag: "SCHEDULE",
-    title: "Pick an Available Slot",
-    description:
-      "Inspect real-time consultation schedules and choose In-Person or Online video care.",
-    icon: Calendar,
-  },
-  {
-    step: "03",
-    tag: "CHECKOUT",
-    title: "Instant Secure Payment",
-    description:
-      "Confirm your guaranteed appointment slot with encrypted online payment verification.",
-    icon: CreditCard,
-  },
-  {
-    step: "04",
-    tag: "CARE",
-    title: "Get Consultation",
-    description:
-      "Connect with your specialist, receive digital prescriptions, and download notes.",
-    icon: Video,
-  },
-];
 
 const TRUST_METRICS = [
   { value: "10,000+", label: "Consultations Completed" },
@@ -209,52 +171,8 @@ export default function HomePage() {
       {/* Verified Doctors & Clinics Carousel */}
       <VerifiedDoctorsCarousel doctors={featuredDoctors} loading={loading} />
 
-      {/* How MediConnect Works — Workflow Node Cards */}
-      <section
-        id="how-it-works"
-        className="mx-auto w-full max-w-[1160px] px-4 py-12 sm:px-6 lg:px-8"
-      >
-        <div>
-          <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#939390]">
-            SEAMLESS WORKFLOW
-          </span>
-          <h2 className="mt-2 text-3xl font-normal tracking-[-0.04em] text-[#0D0D0D] sm:text-[42px] sm:leading-[1.08] dark:text-white">
-            From symptom to care,{" "}
-            <span className="text-[#8D8E88]">in four clear steps</span>
-          </h2>
-        </div>
-
-        <div className="mc-bento-shell mt-8">
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            {HOW_IT_WORKS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.step}
-                  className="mc-bento-card flex flex-col justify-between p-5"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] font-semibold tracking-wider text-[#939390]">
-                        STEP {item.step} · {item.tag}
-                      </span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1256D8]/10 text-[#1256D8] dark:bg-blue-950 dark:text-blue-400">
-                        <Icon className="h-4 w-4" />
-                      </span>
-                    </div>
-                    <h3 className="mt-5 text-[16px] font-medium tracking-tight text-[#0D0D0D] dark:text-white">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-[13px] leading-relaxed text-[#61625E] dark:text-slate-400">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* How MediConnect Works — Interactive Split Showcase */}
+      <WorkflowShowcase />
 
       {/* Cobalt Light-Field Trust Metrics, Testimonials & AI Triage Banner */}
       <section
