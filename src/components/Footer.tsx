@@ -28,10 +28,10 @@ const ACCOUNT_LINKS = [
 ];
 
 const LEGAL_LINKS = [
-  { label: "Privacy Policy", href: "/about" },
-  { label: "Terms of Service", href: "/about" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Service", href: "/terms" },
   { label: "Patient Support", href: "/contact" },
-  { label: "Emergency Care", href: "/contact" },
+  { label: "Emergency Care", href: "/emergency" },
 ];
 
 export function Footer() {
