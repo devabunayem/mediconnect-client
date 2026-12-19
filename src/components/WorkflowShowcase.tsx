@@ -93,7 +93,7 @@ export function WorkflowShowcase() {
         </div>
 
         <span className="mc-mini-pill self-start font-mono text-[11px] sm:self-auto">
-          STEP {current.step} OF 04
+          {current.step} / 04
         </span>
       </div>
 
@@ -102,9 +102,9 @@ export function WorkflowShowcase() {
         onMouseLeave={() => setPaused(false)}
         className="mc-bento-shell mt-8"
       >
-        <div className="grid gap-3 lg:grid-cols-12">
-          {/* Left: Interactive 4-Step Accordion / Selector */}
-          <div className="flex flex-col gap-2 lg:col-span-5">
+        <div className="grid items-stretch gap-3 lg:grid-cols-12">
+          {/* Left: Clean Minimal 4-Step Selector */}
+          <div className="flex flex-col justify-between gap-2 lg:col-span-5">
             {STEPS.map((item, idx) => {
               const Icon = item.icon;
               const isActive = idx === activeIndex;
@@ -114,13 +114,13 @@ export function WorkflowShowcase() {
                   key={item.step}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className={`group relative overflow-hidden rounded-[20px] border p-5 text-left transition-all duration-300 ${
+                  className={`group relative flex flex-1 flex-col justify-center overflow-hidden rounded-[20px] border px-5 py-4 text-left transition-all duration-300 ${
                     isActive
-                      ? "border-[#1256D8]/30 bg-white shadow-[0_12px_32px_rgba(18,86,216,0.08)] dark:border-blue-800/60 dark:bg-[#11141B]"
-                      : "border-transparent bg-transparent hover:border-[#E6E6E3] hover:bg-white/70 dark:hover:border-slate-800 dark:hover:bg-slate-900/50"
+                      ? "border-[#E6E6E3] bg-white shadow-[0_12px_32px_rgba(13,13,13,0.06)] dark:border-slate-700 dark:bg-[#11141B]"
+                      : "border-transparent bg-transparent hover:border-[#E6E6E3]/80 hover:bg-white/60 dark:hover:border-slate-800 dark:hover:bg-slate-900/40"
                   }`}
                 >
-                  <div className="flex items-start gap-3.5">
+                  <div className="flex items-start gap-4">
                     <span
                       className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 ${
                         isActive
@@ -132,34 +132,30 @@ export function WorkflowShowcase() {
                     </span>
 
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-baseline gap-2.5">
                         <span
-                          className={`font-mono text-[10px] font-semibold tracking-[0.12em] ${
+                          className={`font-mono text-[11px] font-semibold tracking-wider ${
                             isActive ? "text-[#1256D8]" : "text-[#939390]"
                           }`}
                         >
-                          STEP {item.step} · {item.tag}
+                          {item.step}
                         </span>
-                        {isActive && (
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#1256D8]" />
-                        )}
+                        <h3
+                          className={`text-[16px] font-medium tracking-[-0.02em] transition-colors ${
+                            isActive
+                              ? "text-[#0D0D0D] dark:text-white"
+                              : "text-[#4A4B47] group-hover:text-[#0D0D0D] dark:text-slate-400"
+                          }`}
+                        >
+                          {item.title}
+                        </h3>
                       </div>
 
-                      <h3
-                        className={`mt-1 text-[16.5px] font-medium tracking-[-0.02em] transition-colors ${
-                          isActive
-                            ? "text-[#0D0D0D] dark:text-white"
-                            : "text-[#4A4B47] group-hover:text-[#0D0D0D] dark:text-slate-400"
-                        }`}
-                      >
-                        {item.title}
-                      </h3>
-
                       <p
-                        className={`mt-1.5 text-[13px] leading-relaxed transition-colors ${
+                        className={`mt-1.5 text-[12.5px] leading-relaxed transition-colors ${
                           isActive
                             ? "text-[#61625E] dark:text-slate-300"
-                            : "line-clamp-2 text-[#8D8E88]"
+                            : "text-[#8D8E88]"
                         }`}
                       >
                         {item.description}
@@ -167,13 +163,13 @@ export function WorkflowShowcase() {
                     </div>
                   </div>
 
-                  {/* Subtle flat auto-progress indicator on active step */}
+                  {/* Subtle flat auto-progress indicator on active card */}
                   {isActive && (
-                    <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[#1256D8]/10">
+                    <div className="absolute inset-x-0 bottom-0 h-[2.5px] bg-[#1256D8]/10">
                       <div
                         key={`progress-${activeIndex}-${paused ? "p" : "r"}`}
                         className={`h-full bg-[#1256D8] ${
-                          paused ? "w-full opacity-40" : "mc-step-progress"
+                          paused ? "w-full opacity-35" : "mc-step-progress"
                         }`}
                       />
                     </div>
@@ -184,19 +180,38 @@ export function WorkflowShowcase() {
           </div>
 
           {/* Right: Cobalt Living Preview Stage with Mini UI Mockups */}
-          <div className="relative isolate flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[22px] bg-[#1256D8] p-6 sm:p-8 lg:col-span-7">
+          <div className="relative isolate flex min-h-[430px] flex-col justify-between overflow-hidden rounded-[22px] bg-[#1256D8] p-6 sm:p-8 lg:col-span-7">
             <CobaltField className="mc-hero-field" />
 
-            {/* Top Stage Label */}
-            <div className="relative z-10 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#0D0D0D] shadow-[0_4px_14px_rgba(13,13,13,0.12)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#1256D8]" />
-                {current.tag} PREVIEW
-              </span>
-              <span className="font-mono text-[11px] font-medium text-white/80">
-                {paused ? "Paused" : "Auto-advancing"}
-              </span>
-            </div>
+            {/* Plain Text Nav-Style Stage Header directly on Cobalt BG */}
+            <nav
+              aria-label="Workflow preview tabs"
+              className="relative z-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-white/15 pb-3.5"
+            >
+              {STEPS.map((s, idx) => {
+                const active = idx === activeIndex;
+                return (
+                  <button
+                    key={s.step}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    className={`relative text-[13px] tracking-[-0.01em] transition-colors ${
+                      active
+                        ? "font-medium text-white"
+                        : "font-normal text-white/55 hover:text-white/85"
+                    }`}
+                  >
+                    <span className="mr-1.5 font-mono text-[10.5px] opacity-70">
+                      {s.step}
+                    </span>
+                    {s.tag.charAt(0) + s.tag.slice(1).toLowerCase()}
+                    {active && (
+                      <span className="absolute inset-x-0 -bottom-[15px] h-[2px] bg-white" />
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
 
             {/* Floating White Stage Card */}
             <div
