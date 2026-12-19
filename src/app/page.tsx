@@ -93,6 +93,15 @@ export default function HomePage() {
   const [featuredDoctors, setFeaturedDoctors] = useState<AuthUser[]>([]);
   const [loading, setLoading] = useState(true);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
+  const [isTestimonialPaused, setIsTestimonialPaused] = useState(false);
+
+  useEffect(() => {
+    if (isTestimonialPaused) return;
+    const timer = window.setInterval(() => {
+      setTestimonialIndex((prev) => (prev + 1) % TESTIMONIALS.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [isTestimonialPaused, testimonialIndex]);
 
   useEffect(() => {
     let active = true;
@@ -118,8 +127,6 @@ export default function HomePage() {
       active = false;
     };
   }, []);
-
-  const currentTestimonial = TESTIMONIALS[testimonialIndex];
 
   return (
     <main className="flex flex-1 flex-col bg-[#FFFFFF] dark:bg-[#0B0D12]">
@@ -300,50 +307,105 @@ export default function HomePage() {
 
             {/* Floating White Stage Testimonial Card */}
             <div className="lg:col-span-7">
-              <div className="rounded-[24px] bg-white p-8 text-[#0D0D0D] shadow-[0_30px_70px_-30px_rgba(8,44,111,0.5)] sm:p-10">
+              <div
+                onMouseEnter={() => setIsTestimonialPaused(true)}
+                onMouseLeave={() => setIsTestimonialPaused(false)}
+                className="rounded-[24px] bg-white p-8 text-[#0D0D0D] shadow-[0_30px_70px_-30px_rgba(8,44,111,0.5)] sm:p-10"
+              >
                 <div className="flex items-center justify-between">
                   <Quote className="h-7 w-7 text-[#1256D8]" />
                   <span className="mc-mini-pill">
                     {testimonialIndex + 1} / {TESTIMONIALS.length}
                   </span>
                 </div>
-                <p className="mt-6 text-lg font-normal leading-relaxed tracking-[-0.01em] text-[#161715] sm:text-xl">
-                  &ldquo;{currentTestimonial.quote}&rdquo;
-                </p>
 
-                <div className="mt-8 flex items-center justify-between border-t border-[#EFEFEB] pt-5">
-                  <div>
-                    <p className="text-sm font-semibold text-[#0D0D0D]">
-                      {currentTestimonial.name}
-                    </p>
-                    <p className="text-xs text-[#61625E]">
-                      {currentTestimonial.role}
-                    </p>
+                {/* Sliding Quote Track */}
+                <div className="mt-6 overflow-hidden">
+                  <div
+                    className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    style={{ transform: `translateX(-${testimonialIndex * 100}%)` }}
+                  >
+                    {TESTIMONIALS.map((item, idx) => (
+                      <div
+                        key={item.name}
+                        className={`w-full shrink-0 transition-opacity duration-500 ${
+                          idx === testimonialIndex ? "opacity-100" : "opacity-30"
+                        }`}
+                      >
+                        <p className="min-h-[96px] text-lg font-normal leading-relaxed tracking-[-0.01em] text-[#161715] sm:text-xl">
+                          &ldquo;{item.quote}&rdquo;
+                        </p>
+                      </div>
+                    ))}
                   </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      aria-label="Previous testimonial"
-                      onClick={() =>
-                        setTestimonialIndex(
-                          (prev) =>
-                            (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
-                        )
-                      }
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E6E6E3] bg-[#F7F7F5] text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8]"
+                </div>
+
+                <div className="mt-8 flex items-center justify-between gap-4 border-t border-[#EFEFEB] pt-5">
+                  <div className="min-w-0 flex-1 overflow-hidden">
+                    <div
+                      className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      style={{ transform: `translateX(-${testimonialIndex * 100}%)` }}
                     >
-                      <ArrowLeft className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Next testimonial"
-                      onClick={() =>
-                        setTestimonialIndex((prev) => (prev + 1) % TESTIMONIALS.length)
-                      }
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E6E6E3] bg-[#F7F7F5] text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8]"
-                    >
-                      <ArrowRight className="h-4 w-4" />
-                    </button>
+                      {TESTIMONIALS.map((item, idx) => (
+                        <div
+                          key={item.name}
+                          className={`w-full shrink-0 transition-opacity duration-500 ${
+                            idx === testimonialIndex ? "opacity-100" : "opacity-0"
+                          }`}
+                        >
+                          <p className="truncate text-sm font-semibold text-[#0D0D0D]">
+                            {item.name}
+                          </p>
+                          <p className="truncate text-xs text-[#61625E]">
+                            {item.role}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-3">
+                    <div className="hidden items-center gap-1.5 sm:flex">
+                      {TESTIMONIALS.map((item, idx) => (
+                        <button
+                          key={item.name}
+                          type="button"
+                          aria-label={`Go to testimonial ${idx + 1}`}
+                          onClick={() => setTestimonialIndex(idx)}
+                          className={`h-1.5 rounded-full transition-all duration-300 ${
+                            idx === testimonialIndex
+                              ? "w-5 bg-[#1256D8]"
+                              : "w-1.5 bg-[#D4D5D0] hover:bg-[#1256D8]/50"
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        aria-label="Previous testimonial"
+                        onClick={() =>
+                          setTestimonialIndex(
+                            (prev) =>
+                              (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
+                          )
+                        }
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E6E6E3] bg-[#F7F7F5] text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8]"
+                      >
+                        <ArrowLeft className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Next testimonial"
+                        onClick={() =>
+                          setTestimonialIndex((prev) => (prev + 1) % TESTIMONIALS.length)
+                        }
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E6E6E3] bg-[#F7F7F5] text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8]"
+                      >
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
