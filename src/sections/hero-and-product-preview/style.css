@@ -62,5 +62,10 @@
 .hero-actions{animation:heroTextBlurUp .72s cubic-bezier(.22,1,.36,1) .3s both}
 .hero-search{animation:heroTextBlurUp .74s cubic-bezier(.22,1,.36,1) .4s both}
 .product-preview{animation:heroPreviewRise .88s cubic-bezier(.22,1,.36,1) .34s both}
+.preview-caption{width:min(820px,calc(100% - 48px));padding:14px 16px;gap:16px;border:1px solid #e6e6e3;border-radius:18px;background:#ffffff;backdrop-filter:none;box-shadow:0 18px 44px -14px rgba(8,44,111,.24),0 2px 8px rgba(13,13,13,.05)}
+.preview-caption>div{min-width:0;flex:1}
+.preview-caption p{white-space:normal;line-height:1.45;margin-top:3px}
+.preview-caption a{flex-shrink:0;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:500}
+.preview-caption a:hover{background:#1256d8}
 
 }
