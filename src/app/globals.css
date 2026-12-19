@@ -519,9 +519,14 @@ h1, h2, h3, h4, h5, h6 {
   clip-path: circle(155% at 100% 100%);
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 /* Exact-height Hero placeholder matching .hero so Section 2 never flashes on refresh */
 .hero-ssr-placeholder {
-  height: 1294px;
+  height: 1210px;
   width: 100%;
   border-radius: 0 0 40px 40px;
   background: #1256d8;
@@ -529,14 +534,14 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 900px) {
   .hero-ssr-placeholder {
-    height: calc(630px + (100vw - 64px) * 0.576923);
-    min-height: 950px;
+    height: calc(560px + (100vw - 32px) * 0.576923);
+    min-height: 780px;
   }
 }
 
 @media (max-width: 650px) {
   .hero-ssr-placeholder {
-    height: 1100px;
+    height: 720px;
     border-radius: 0 0 28px 28px;
   }
 }

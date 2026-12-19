@@ -101,8 +101,53 @@ export function WorkflowShowcase() {
         className="mc-bento-shell mt-8"
       >
         <div className="grid items-stretch gap-3 lg:h-[490px] lg:grid-cols-12">
-          {/* Left: Clean Borderless 4-Step Selector with Large Hero-Font Numerals */}
-          <div className="flex h-full flex-col justify-between gap-2 lg:col-span-5">
+          {/* Mobile & Tablet Compact 1-Screen Step Bar (< lg) */}
+          <div className="space-y-3 lg:hidden">
+            <div className="grid grid-cols-4 gap-1.5 rounded-[16px] bg-white p-1.5">
+              {STEPS.map((item, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={item.step}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    className={`flex flex-col items-center justify-center rounded-xl py-2.5 text-center transition-colors duration-200 ${
+                      isActive
+                        ? "bg-[#1256D8] text-white"
+                        : "bg-transparent text-[#61625E] hover:bg-[#F3F6FD]"
+                    }`}
+                  >
+                    <span className="text-[18px] font-medium leading-none tracking-[-0.04em] tabular-nums">
+                      {item.num}
+                    </span>
+                    <span
+                      className={`mt-1 line-clamp-1 px-1 text-[10px] font-medium ${
+                        isActive ? "text-white/90" : "text-[#8D8E88]"
+                      }`}
+                    >
+                      {item.title.split(" ")[0]}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="rounded-[18px] bg-[#EDF2FC] px-4 py-3.5 dark:bg-blue-950/40">
+              <div className="flex items-baseline gap-2.5">
+                <span className="text-[22px] font-normal leading-none tracking-[-0.04em] text-[#1256D8] tabular-nums">
+                  {current.num}
+                </span>
+                <h3 className="text-[15.5px] font-medium tracking-[-0.02em] text-[#0D0D0D] dark:text-white">
+                  {current.title}
+                </h3>
+              </div>
+              <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#4A4B47] dark:text-slate-300">
+                {current.description}
+              </p>
+            </div>
+          </div>
+
+          {/* Desktop Left: Clean Borderless 4-Step Selector with Large Hero-Font Numerals */}
+          <div className="hidden h-full flex-col justify-between gap-2 lg:col-span-5 lg:flex">
             {STEPS.map((item, idx) => {
               const isActive = idx === activeIndex;
 
@@ -256,7 +301,7 @@ export function WorkflowShowcase() {
                           30-minute consultation session
                         </p>
                       </div>
-                      <div className="inline-flex rounded-full border border-[#E6E6E3] bg-[#FAF9F7] p-0.5 text-[11px] font-medium">
+                      <div className="inline-flex shrink-0 rounded-full border border-[#E6E6E3] bg-[#FAF9F7] p-0.5 text-[11px] font-medium whitespace-nowrap">
                         <span className="rounded-full bg-[#1256D8] px-3 py-1 text-white">
                           Online
                         </span>
@@ -319,8 +364,8 @@ export function WorkflowShowcase() {
 
                 {activeIndex === 2 && (
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
                         <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-[#1256D8]">
                           <Image
                             src="/images/doctors/doctor-1.jpg"
@@ -331,8 +376,8 @@ export function WorkflowShowcase() {
                             className="object-cover object-top"
                           />
                         </div>
-                        <div>
-                          <p className="text-sm font-semibold text-[#0D0D0D]">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold text-[#0D0D0D]">
                             Dr. Ahmed Hasan
                           </p>
                           <p className="text-xs text-[#61625E]">
@@ -340,7 +385,7 @@ export function WorkflowShowcase() {
                           </p>
                         </div>
                       </div>
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700">
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700 whitespace-nowrap">
                         <ShieldCheck className="h-3.5 w-3.5" />
                         Slot Locked
                       </span>
@@ -365,12 +410,12 @@ export function WorkflowShowcase() {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between rounded-xl bg-[#0D0D0D] px-4 py-3 text-xs font-medium text-white">
-                      <span className="inline-flex items-center gap-2">
-                        <CreditCard className="h-4 w-4 text-white/80" />
-                        Encrypted Online Payment Verified
+                    <div className="flex items-center justify-between gap-2 rounded-xl bg-[#0D0D0D] px-3.5 py-3 text-xs font-medium text-white sm:px-4">
+                      <span className="inline-flex min-w-0 items-center gap-2">
+                        <CreditCard className="h-4 w-4 shrink-0 text-white/80" />
+                        <span className="truncate">Encrypted Payment Verified</span>
                       </span>
-                      <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-semibold text-[#0D0D0D]">
+                      <span className="shrink-0 whitespace-nowrap rounded-full bg-white px-2.5 py-0.5 text-[10px] font-semibold text-[#0D0D0D]">
                         Stripe Ready
                       </span>
                     </div>

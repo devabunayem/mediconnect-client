@@ -170,18 +170,18 @@ export default function AiAssistantPage() {
               )}
             </div>
 
-            <form onSubmit={handleAnalyze} className="mt-6 flex gap-2">
+            <form onSubmit={handleAnalyze} className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:gap-2">
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Describe your symptoms..."
-                className="flex-1 rounded-full border border-[#E6E6E3] bg-[#F7F7F5] px-5 py-3 text-sm outline-none transition focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
+                className="min-w-0 flex-1 rounded-full border border-[#E6E6E3] bg-[#F7F7F5] px-5 py-3 text-sm outline-none transition focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
               />
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0D0D0D] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#1256D8] disabled:opacity-60"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#0D0D0D] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#1256D8] disabled:opacity-60"
               >
                 <Send className="h-4 w-4" />
                 {loading ? "Analyzing..." : "Analyze"}

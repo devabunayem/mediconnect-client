@@ -194,66 +194,72 @@ export default function HomePage() {
         id="testimonials"
         className="mx-auto my-12 w-full max-w-[1160px] px-4 sm:px-6 lg:px-8"
       >
-        <div className="relative isolate overflow-hidden rounded-[36px] bg-[#1256D8] p-8 text-white shadow-[0_30px_70px_-30px_rgba(8,44,111,0.45)] sm:p-12">
+        <div className="relative isolate overflow-hidden rounded-[26px] bg-[#1256D8] p-5 text-white shadow-[0_30px_70px_-30px_rgba(8,44,111,0.45)] sm:rounded-[36px] sm:p-8 lg:p-12">
           <CobaltField className="mc-hero-field" />
 
-          <div className="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="relative z-10 grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
             <div className="lg:col-span-5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 font-mono text-[10.5px] uppercase tracking-wider text-white backdrop-blur-md">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white backdrop-blur-md sm:text-[10.5px]">
                 <Sparkles className="h-3.5 w-3.5" />
                 TRUST &amp; AI TRIAGE
               </span>
-              <h2 className="mt-4 text-3xl font-normal tracking-[-0.04em] text-white sm:text-4xl sm:leading-[1.1]">
+              <h2 className="mt-4 text-[26px] font-normal leading-[1.12] tracking-[-0.04em] text-white sm:text-4xl sm:leading-[1.1]">
                 Built for trusted care,{" "}
                 <span className="text-white/60">backed by real patients</span>
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/85">
+              <p className="mt-3 text-[13.5px] leading-relaxed text-white/85 sm:text-sm">
                 Describe your symptoms to MediConnect AI to find the right department,
                 then lock in a collision-free slot in seconds.
               </p>
 
-              <div className="mt-6 grid grid-cols-2 gap-3">
+              <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-3">
                 {TRUST_METRICS.map((metric) => (
                   <div
                     key={metric.label}
-                    className="rounded-2xl border border-white/20 bg-white/15 p-4 backdrop-blur-md"
+                    className="rounded-2xl border border-white/20 bg-white/15 p-3.5 backdrop-blur-md sm:p-4"
                   >
-                    <p className="text-2xl font-semibold tracking-tight text-white">
+                    <p className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
                       {metric.value}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-white/80">
+                    <p className="mt-0.5 text-[10.5px] leading-snug text-white/80 sm:text-[11px]">
                       {metric.label}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/ai-assistant" className="mc-pill mc-white">
+              <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-3">
+                <Link
+                  href="/ai-assistant"
+                  className="mc-pill mc-white justify-center text-center"
+                >
                   Try AI Health Assistant
                 </Link>
-                <Link href="/doctors" className="mc-pill mc-glass">
+                <Link
+                  href="/doctors"
+                  className="mc-pill mc-glass justify-center text-center"
+                >
                   Browse Specialists
                 </Link>
               </div>
             </div>
 
             {/* Floating White Stage Testimonial Card */}
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <div
                 onMouseEnter={() => setIsTestimonialPaused(true)}
                 onMouseLeave={() => setIsTestimonialPaused(false)}
-                className="rounded-[24px] bg-white p-8 text-[#0D0D0D] shadow-[0_30px_70px_-30px_rgba(8,44,111,0.5)] sm:p-10"
+                className="rounded-[22px] bg-white p-5 text-[#0D0D0D] shadow-[0_30px_70px_-30px_rgba(8,44,111,0.5)] sm:rounded-[24px] sm:p-8 lg:p-10"
               >
                 <div className="flex items-center justify-between">
-                  <Quote className="h-7 w-7 text-[#1256D8]" />
+                  <Quote className="h-6 w-6 text-[#1256D8] sm:h-7 sm:w-7" />
                   <span className="mc-mini-pill">
                     {testimonialIndex + 1} / {TESTIMONIALS.length}
                   </span>
                 </div>
 
                 {/* Sliding Quote Track */}
-                <div className="mt-6 overflow-hidden">
+                <div className="mt-5 overflow-hidden sm:mt-6">
                   <div
                     className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{ transform: `translateX(-${testimonialIndex * 100}%)` }}
@@ -265,7 +271,7 @@ export default function HomePage() {
                           idx === testimonialIndex ? "opacity-100" : "opacity-30"
                         }`}
                       >
-                        <p className="min-h-[96px] text-lg font-normal leading-relaxed tracking-[-0.01em] text-[#161715] sm:text-xl">
+                        <p className="min-h-[84px] text-[15.5px] font-normal leading-relaxed tracking-[-0.01em] text-[#161715] sm:min-h-[96px] sm:text-xl">
                           &ldquo;{item.quote}&rdquo;
                         </p>
                       </div>
@@ -273,7 +279,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="mt-8 flex items-center justify-between gap-4 border-t border-[#EFEFEB] pt-5">
+                <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#EFEFEB] pt-4 sm:mt-8 sm:gap-4 sm:pt-5">
                   <div className="min-w-0 flex-1 overflow-hidden">
                     <div
                       className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"

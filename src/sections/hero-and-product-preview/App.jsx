@@ -489,10 +489,26 @@ export default function App() {
   const [auto, setAuto] = useState(true);
   const [time, setTime] = useState(0);
   const [highlightStyle, setHighlightStyle] = useState({ left: 0, width: 120 });
+  const [stageScale, setStageScale] = useState(1);
   const start = useRef(performance.now());
   const stage = useRef();
   const visible = useRef(true);
   const tabs = useRef([]);
+
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const updateScale = () => {
+      const w = el.clientWidth;
+      if (w > 0) {
+        setStageScale(Math.min(1, w / 1040));
+      }
+    };
+    updateScale();
+    const ro = new ResizeObserver(updateScale);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     const el = tabs.current[active];
@@ -567,7 +583,7 @@ export default function App() {
         <Header />
         <div className="hero-copy">
           <h1 id="hero-title">
-            Telehealth care across every specialty,
+            Telehealth care across every specialty,{" "}
             <br />
             <span>built for modern clinics &amp; patients</span>
           </h1>
@@ -634,7 +650,14 @@ export default function App() {
               </button>
             ))}
           </div>
-          <div ref={stage} className="preview-stage">
+          <div
+            ref={stage}
+            className="preview-stage"
+            style={{
+              height: `${Math.round(600 * stageScale)}px`,
+              "--preview-scale": stageScale,
+            }}
+          >
             <div
               className="scene"
               key={active + "-" + replay}
@@ -642,24 +665,34 @@ export default function App() {
               id={"product-panel-" + active}
               aria-labelledby={"product-tab-" + active}
             >
-              {active === 0 ? (
-                <Desk time={time} />
-              ) : active === 1 ? (
-                <Agent time={time} />
-              ) : (
-                <HelpCenter time={time} />
-              )}
-            </div>
-            <div className="preview-caption">
-              <span className="caption-icon">
-                <Icon name={p.icon} size={18} />
-              </span>
-              <div>
-                <b>{p.name}</b>
-                <p>{p.text}</p>
+              <div
+                className="scene-scale-wrap"
+                style={{
+                  width: 1040,
+                  height: 600,
+                  transform: `scale(${stageScale})`,
+                  transformOrigin: "top left",
+                }}
+              >
+                {active === 0 ? (
+                  <Desk time={time} />
+                ) : active === 1 ? (
+                  <Agent time={time} />
+                ) : (
+                  <HelpCenter time={time} />
+                )}
               </div>
-              <Link href={url(p.path)}>Learn more</Link>
             </div>
+          </div>
+          <div className="preview-caption">
+            <span className="caption-icon">
+              <Icon name={p.icon} size={18} />
+            </span>
+            <div>
+              <b>{p.name}</b>
+              <p>{p.text}</p>
+            </div>
+            <Link href={url(p.path)}>Learn more</Link>
           </div>
         </div>
       </section>
