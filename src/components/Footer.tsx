@@ -1,6 +1,7 @@
 import { ArrowRight, CheckCircle2, Mail, Phone, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { CobaltField } from "./CobaltField";
+import { FooterWordmark } from "./FooterWordmark";
 import { MediConnectWhiteLogo } from "./SiteHeader";
 
 const DEPARTMENT_LINKS = [
@@ -250,15 +251,8 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Oversized Subtle Editorial Wordmark */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none overflow-hidden text-center"
-      >
-        <p className="-mb-3 text-[clamp(3.6rem,13.5vw,10.5rem)] font-medium leading-[0.82] tracking-[-0.06em] text-[#0D0D0D]/[0.045] dark:text-white/[0.04]">
-          MediConnect
-        </p>
-      </div>
+      {/* Full-Width Animated Cobalt Sheen Wordmark */}
+      <FooterWordmark />
     </footer>
   );
 }
