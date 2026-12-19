@@ -118,44 +118,31 @@ export function VerifiedDoctorsCarousel({
                 </div>
               )}
 
-              {/* Crisp editorial top-left identity */}
+              {/* Crisp editorial top-left identity & top-right rating */}
               <div className="pointer-events-none absolute inset-x-0 top-0 z-10 p-4">
                 <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 className="text-[17px] font-medium leading-tight tracking-[-0.02em] text-white">
-                      {doc.name}
-                    </h3>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <h3 className="truncate text-[17px] font-medium leading-tight tracking-[-0.02em] text-white">
+                        {doc.name}
+                      </h3>
+                      {doc.isVerified && (
+                        <span
+                          title="Verified Specialist"
+                          className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-white text-[#1256D8] shadow-[0_2px_8px_rgba(13,13,13,0.14)]"
+                        >
+                          <CheckCircle2 className="h-3 w-3" />
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-1 text-[12px] font-normal text-white/80">
                       {doc.department || "General Medicine"}
                     </p>
                   </div>
-                  {doc.isVerified && (
-                    <span
-                      title="Verified Specialist"
-                      className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[#1256D8] shadow-[0_2px_10px_rgba(13,13,13,0.14)]"
-                    >
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                    </span>
-                  )}
-                </div>
-              </div>
 
-              {/* Hover metadata drawer without cluttering resting portrait */}
-              <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 translate-y-2 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
-                <div className="flex items-center justify-between gap-2 rounded-[14px] bg-white px-3.5 py-2.5 text-[#0D0D0D] shadow-[0_10px_28px_rgba(13,13,13,0.16)]">
-                  <div className="min-w-0">
-                    <p className="truncate text-[11.5px] font-medium text-[#0D0D0D]">
-                      {doc.clinicAffiliation || "MediConnect Clinic"}
-                    </p>
-                    <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#61625E]">
-                      <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                      {doc.averageRating ? doc.averageRating.toFixed(1) : "New"}
-                      <span>·</span>
-                      <span>${doc.consultationFee ?? 0}</span>
-                    </p>
-                  </div>
-                  <span className="shrink-0 rounded-full bg-[#1256D8] px-2.5 py-1 text-[11px] font-medium text-white">
-                    Book →
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-[#0D0D0D] shadow-[0_4px_12px_rgba(13,13,13,0.12)]">
+                    <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                    {doc.averageRating ? doc.averageRating.toFixed(1) : "New"}
                   </span>
                 </div>
               </div>
