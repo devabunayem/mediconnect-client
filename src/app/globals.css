@@ -518,3 +518,64 @@ h1, h2, h3, h4, h5, h6 {
   opacity: 1;
   clip-path: circle(155% at 100% 100%);
 }
+
+/* Exact-height Hero placeholder matching .hero so Section 2 never flashes on refresh */
+.hero-ssr-placeholder {
+  height: 1294px;
+  width: 100%;
+  border-radius: 0 0 40px 40px;
+  background: #1256d8;
+}
+
+@media (max-width: 900px) {
+  .hero-ssr-placeholder {
+    height: calc(630px + (100vw - 64px) * 0.576923);
+    min-height: 950px;
+  }
+}
+
+@media (max-width: 650px) {
+  .hero-ssr-placeholder {
+    height: 1100px;
+    border-radius: 0 0 28px 28px;
+  }
+}
+
+/* Reusable shimmer skeleton utilities */
+@keyframes mcSkeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.mc-skeleton {
+  background: linear-gradient(90deg, #f0f0ec 25%, #e4e4df 50%, #f0f0ec 75%);
+  background-size: 200% 100%;
+  animation: mcSkeletonShimmer 1.45s ease-in-out infinite;
+}
+
+.dark .mc-skeleton {
+  background: linear-gradient(90deg, #1a1f2b 25%, #252c3d 50%, #1a1f2b 75%);
+  background-size: 200% 100%;
+}
+
+.mc-skeleton-cobalt {
+  background: linear-gradient(
+    90deg,
+    rgba(18, 86, 216, 0.14) 25%,
+    rgba(18, 86, 216, 0.24) 50%,
+    rgba(18, 86, 216, 0.14) 75%
+  );
+  background-size: 200% 100%;
+  animation: mcSkeletonShimmer 1.55s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-skeleton,
+  .mc-skeleton-cobalt {
+    animation: none;
+  }
+}

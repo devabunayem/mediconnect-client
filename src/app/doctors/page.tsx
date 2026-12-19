@@ -485,13 +485,37 @@ function DoctorsCatalogContent() {
             Array.from({ length: 6 }).map((_, idx) => (
               <div
                 key={idx}
-                className="flex h-[540px] animate-pulse flex-col overflow-hidden rounded-[24px] border border-[#E6E6E3] bg-white dark:border-slate-800 dark:bg-slate-900"
+                className="flex flex-col overflow-hidden rounded-[24px] border border-[#E6E6E3] bg-white dark:border-slate-800 dark:bg-[#11141B]"
               >
-                <div className="h-[310px] w-full bg-[#1256D8]/20" />
-                <div className="flex-1 space-y-3 p-6">
-                  <div className="h-4 w-24 rounded-full bg-[#EFEFEB]" />
-                  <div className="h-6 w-2/3 rounded bg-[#EFEFEB]" />
-                  <div className="h-4 w-full rounded bg-[#EFEFEB]" />
+                <div className="mc-skeleton-cobalt relative aspect-[4/4.45] w-full overflow-hidden">
+                  <div className="flex items-center justify-between p-3.5">
+                    <div className="h-6 w-20 rounded-full bg-white/85" />
+                    <div className="h-6 w-20 rounded-full bg-white/85" />
+                  </div>
+                  <div className="absolute inset-x-12 bottom-0 h-[64%] rounded-t-[56px] bg-white/25" />
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <div className="mc-skeleton h-6 w-24 rounded-full" />
+                      <div className="mc-skeleton h-3.5 w-16 rounded" />
+                    </div>
+                    <div className="mc-skeleton mt-3.5 h-6 w-3/5 rounded-md" />
+                    <div className="mc-skeleton mt-2 h-3.5 w-4/5 rounded" />
+                    <div className="mt-4 space-y-2 border-t border-[#F2F2EE] pt-3.5 dark:border-slate-800">
+                      <div className="mc-skeleton h-3.5 w-3/4 rounded" />
+                      <div className="mc-skeleton h-3.5 w-2/3 rounded" />
+                    </div>
+                    <div className="mc-skeleton mt-3 h-3 w-full rounded" />
+                    <div className="mc-skeleton mt-1.5 h-3 w-5/6 rounded" />
+                  </div>
+                  <div className="mt-6 flex items-center justify-between border-t border-[#EFEFEB] pt-4 dark:border-slate-800">
+                    <div className="space-y-1.5">
+                      <div className="mc-skeleton h-2.5 w-20 rounded" />
+                      <div className="mc-skeleton h-6 w-16 rounded" />
+                    </div>
+                    <div className="mc-skeleton h-9 w-28 rounded-full" />
+                  </div>
                 </div>
               </div>
             ))

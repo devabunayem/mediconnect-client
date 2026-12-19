@@ -83,12 +83,21 @@ export function VerifiedDoctorsCarousel({
       </div>
 
       {loading ? (
-        <div className="mt-8 flex gap-4 overflow-hidden">
+        <div className="mt-8 flex gap-4 overflow-hidden pb-2">
           {Array.from({ length: 5 }).map((_, idx) => (
             <div
               key={idx}
-              className="aspect-[4/4.85] w-[256px] shrink-0 animate-pulse rounded-[20px] bg-[#1256D8]/20 sm:w-[272px]"
-            />
+              className="mc-skeleton-cobalt relative aspect-[4/4.85] w-[256px] shrink-0 overflow-hidden rounded-[20px] sm:w-[272px]"
+            >
+              <div className="flex items-start justify-between p-4">
+                <div className="space-y-2">
+                  <div className="h-4 w-32 rounded bg-white/55" />
+                  <div className="h-3 w-20 rounded bg-white/40" />
+                </div>
+                <div className="h-6 w-12 rounded-full bg-white/80" />
+              </div>
+              <div className="absolute inset-x-10 bottom-0 h-[62%] rounded-t-[44px] bg-white/25" />
+            </div>
           ))}
         </div>
       ) : doctors.length > 0 ? (

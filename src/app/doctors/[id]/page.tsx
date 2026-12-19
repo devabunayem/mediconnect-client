@@ -315,8 +315,109 @@ function DoctorDetailContent() {
 
   if (loading) {
     return (
-      <main className="flex flex-1 flex-col bg-[#FFFFFF]">
-        <PageBanner eyebrow="SPECIALIST PROFILE" title="Loading specialist..." />
+      <main className="flex flex-1 flex-col bg-[#FFFFFF] dark:bg-[#0B0D12]">
+        <PageBanner
+          eyebrow="SPECIALIST PROFILE"
+          title="Loading specialist profile"
+          subtitle="Fetching verified credentials and live consultation slots..."
+        />
+        <section className="mx-auto w-full max-w-[1160px] flex-1 space-y-6 px-4 py-12 sm:px-6 lg:px-8">
+          {/* Split Profile Card Skeleton */}
+          <div className="mc-bento-shell">
+            <div className="mc-bento-card p-5 sm:p-8">
+              <div className="grid gap-8 lg:grid-cols-12">
+                <div className="lg:col-span-5">
+                  <div className="mc-skeleton-cobalt relative aspect-[4/4.55] w-full overflow-hidden rounded-[22px]">
+                    <div className="flex items-center justify-between p-4">
+                      <div className="h-6 w-28 rounded-full bg-white/85" />
+                      <div className="h-6 w-20 rounded-full bg-white/85" />
+                    </div>
+                    <div className="absolute inset-x-14 bottom-0 h-[62%] rounded-t-[64px] bg-white/25" />
+                  </div>
+                </div>
+                <div className="flex flex-col justify-between py-1 lg:col-span-7">
+                  <div>
+                    <div className="flex flex-wrap gap-2">
+                      <div className="mc-skeleton h-6 w-28 rounded-full" />
+                      <div className="mc-skeleton h-6 w-32 rounded-full" />
+                      <div className="mc-skeleton h-6 w-32 rounded-full" />
+                    </div>
+                    <div className="mc-skeleton mt-5 h-9 w-3/5 rounded-lg" />
+                    <div className="mc-skeleton mt-2.5 h-4 w-4/5 rounded" />
+                    <div className="mc-skeleton mt-5 h-3.5 w-full rounded" />
+                    <div className="mc-skeleton mt-2 h-3.5 w-11/12 rounded" />
+                    <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                      {Array.from({ length: 4 }).map((_, i) => (
+                        <div
+                          key={i}
+                          className="rounded-2xl border border-[#EFEFEB] bg-[#FAF9F7] p-4 dark:border-slate-800 dark:bg-slate-900/60"
+                        >
+                          <div className="mc-skeleton h-3 w-28 rounded" />
+                          <div className="mc-skeleton mt-2.5 h-4 w-3/4 rounded" />
+                          <div className="mc-skeleton mt-1.5 h-3 w-2/3 rounded" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="mt-6 flex gap-3 border-t border-[#EFEFEB] pt-5 dark:border-slate-800">
+                    <div className="mc-skeleton h-10 w-48 rounded-full" />
+                    <div className="mc-skeleton h-10 w-40 rounded-full" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Cal.com Scheduler Skeleton */}
+          <div className="mc-bento-shell">
+            <div className="overflow-hidden rounded-[22px] border border-[#E6E6E3] bg-white dark:border-slate-800 dark:bg-[#11141B]">
+              <div className="border-b border-[#EFEFEB] bg-[#FAF9F7] px-6 py-4 dark:border-slate-800 dark:bg-slate-900/70">
+                <div className="mc-skeleton h-3 w-40 rounded" />
+                <div className="mc-skeleton mt-2 h-6 w-72 rounded" />
+              </div>
+              <div className="grid divide-y divide-[#EFEFEB] lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-slate-800">
+                <div className="space-y-4 p-6 lg:col-span-4">
+                  <div className="flex items-center gap-3">
+                    <div className="mc-skeleton h-11 w-11 rounded-full" />
+                    <div className="space-y-2">
+                      <div className="mc-skeleton h-4 w-32 rounded" />
+                      <div className="mc-skeleton h-3 w-40 rounded" />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2.5 pt-2">
+                    <div className="mc-skeleton h-20 rounded-2xl" />
+                    <div className="mc-skeleton h-20 rounded-2xl" />
+                  </div>
+                  <div className="space-y-2.5 pt-2">
+                    <div className="mc-skeleton h-3.5 w-3/4 rounded" />
+                    <div className="mc-skeleton h-3.5 w-2/3 rounded" />
+                    <div className="mc-skeleton h-3.5 w-1/2 rounded" />
+                  </div>
+                </div>
+                <div className="p-6 lg:col-span-5">
+                  <div className="flex justify-between">
+                    <div className="mc-skeleton h-5 w-32 rounded" />
+                    <div className="flex gap-1.5">
+                      <div className="mc-skeleton h-8 w-8 rounded-lg" />
+                      <div className="mc-skeleton h-8 w-8 rounded-lg" />
+                    </div>
+                  </div>
+                  <div className="mt-6 grid grid-cols-7 gap-2">
+                    {Array.from({ length: 28 }).map((_, i) => (
+                      <div key={i} className="mc-skeleton aspect-square rounded-xl" />
+                    ))}
+                  </div>
+                </div>
+                <div className="space-y-2.5 bg-[#FCFBF9] p-6 lg:col-span-3 dark:bg-slate-900/40">
+                  <div className="mc-skeleton h-5 w-24 rounded" />
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <div key={i} className="mc-skeleton h-11 w-full rounded-xl" />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     );
   }

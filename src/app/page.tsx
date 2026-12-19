@@ -19,7 +19,12 @@ import type { AuthUser, Department } from "@/types/auth";
 
 const HeroAndProductPreview = dynamic(
   () => import("@/sections/hero-and-product-preview/App.jsx"),
-  { ssr: false }
+  {
+    ssr: false,
+    loading: () => (
+      <section className="hero-ssr-placeholder" aria-hidden="true" />
+    ),
+  }
 );
 
 const TRUST_METRICS = [
@@ -125,8 +130,18 @@ export default function HomePage() {
               Array.from({ length: 6 }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="mc-bento-card h-40 animate-pulse p-6"
-                />
+                  className="mc-bento-card flex flex-col justify-between p-6"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <div className="mc-skeleton h-10 w-10 rounded-xl" />
+                      <div className="mc-skeleton h-6 w-20 rounded-full" />
+                    </div>
+                    <div className="mc-skeleton mt-5 h-5 w-2/5 rounded-md" />
+                    <div className="mc-skeleton mt-2.5 h-3.5 w-full rounded" />
+                    <div className="mc-skeleton mt-1.5 h-3.5 w-4/5 rounded" />
+                  </div>
+                </div>
               ))
             ) : departments.length > 0 ? (
               departments.map((dept) => (
