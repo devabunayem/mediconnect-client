@@ -64,6 +64,7 @@ export default function PatientDashboardPage() {
 
   const loadData = useCallback(async () => {
     try {
+      await apiFetch("/payments/sync-pending", { method: "POST" }).catch(() => {});
       const [aptRes, docRes] = await Promise.all([
         apiFetch<{ success: boolean; appointments: Appointment[] }>("/appointments"),
         apiFetch<{ success: boolean; doctors: AuthUser[] }>("/doctors?limit=50"),

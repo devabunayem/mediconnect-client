@@ -1,11 +1,24 @@
 "use client";
 
-import { ArrowRight, CheckCircle2, Loader2, XCircle } from "lucide-react";
+import {
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  Download,
+  Loader2,
+  ShieldCheck,
+  Sparkles,
+  XCircle,
+} from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { PageBanner } from "@/components/PageBanner";
+import { useAuth } from "@/context/AuthContext";
 import { apiFetch } from "@/lib/api";
+import { downloadConsultationInvoice } from "@/lib/invoice";
+import type { Appointment } from "@/types/auth";
 
 interface VerifiedPaymentResult {
   paid: boolean;
@@ -16,18 +29,11 @@ interface VerifiedPaymentResult {
     status: string;
     paidAt?: string;
   };
-  appointment?: {
-    _id: string;
-    date: string;
-    startTime: string;
-    endTime: string;
-    mode: string;
-    status: string;
-    doctorId?: { name?: string; department?: string; clinicAffiliation?: string };
-  };
+  appointment?: Appointment;
 }
 
 function PaymentSuccessContent() {
+  const { user } = useAuth();
   const searchParams = useSearchParams();
   const sessionId = searchParams.get("session_id") || "";
   const [status, setStatus] = useState<"loading" | "paid" | "error">("loading");
@@ -47,7 +53,7 @@ function PaymentSuccessContent() {
           success: boolean;
           paid: boolean;
           payment: VerifiedPaymentResult["payment"];
-          appointment: VerifiedPaymentResult["appointment"];
+          appointment: Appointment;
         }>(`/payments/verify-session/${encodeURIComponent(sessionId)}`);
         if (!active) return;
         setResult(res);
@@ -67,29 +73,35 @@ function PaymentSuccessContent() {
     };
   }, [sessionId]);
 
+  const doctorObj =
+    result?.appointment?.doctorId &&
+    typeof result.appointment.doctorId === "object"
+      ? result.appointment.doctorId
+      : { name: "Verified Specialist", department: "Specialist Care" };
+
   return (
     <main className="flex flex-1 flex-col bg-[#FFFFFF] dark:bg-[#0B0D12]">
       <PageBanner
-        eyebrow="STRIPE CHECKOUT"
+        eyebrow="PAYMENT CONFIRMED"
         title={
           status === "loading"
             ? "Verifying your payment..."
             : status === "paid"
-              ? "Payment confirmed"
+              ? "Welcome to your care session"
               : "Verification needed"
         }
         subtitle={
           status === "paid"
-            ? "Your specialist consultation slot is now confirmed and locked in."
+            ? "Your payment succeeded and your specialist appointment is officially confirmed."
             : "Checking your transaction status securely with Stripe."
         }
       />
 
-      <section className="mx-auto w-full max-w-[680px] flex-1 px-4 py-12 sm:px-6">
+      <section className="mx-auto w-full max-w-[700px] flex-1 px-4 py-12 sm:px-6">
         <div className="mc-bento-shell">
-          <div className="rounded-[22px] border border-[#E6E6E3] bg-white p-7 text-center sm:p-9 dark:border-slate-800 dark:bg-[#11141B]">
+          <div className="mc-dash-panel rounded-[24px] border border-[#E6E6E3] bg-white p-7 text-center sm:p-10 dark:border-slate-800 dark:bg-[#11141B]">
             {status === "loading" && (
-              <div className="py-6">
+              <div className="py-10">
                 <Loader2 className="mx-auto h-10 w-10 animate-spin text-[#1256D8]" />
                 <p className="mt-4 text-sm text-[#61625E]">
                   Confirming payment with Stripe...
@@ -97,47 +109,72 @@ function PaymentSuccessContent() {
               </div>
             )}
 
-            {status === "paid" && result && (
+            {status === "paid" && result && result.appointment && (
               <>
-                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-                  <CheckCircle2 className="h-8 w-8" />
+                <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-50 ring-8 ring-emerald-50/70">
+                  <CheckCircle2 className="h-10 w-10 text-emerald-600" />
+                </div>
+
+                <span className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#1256D8]/10 px-3.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#1256D8]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Booking Confirmed
                 </span>
-                <h2 className="mt-4 text-2xl font-medium tracking-[-0.03em] text-[#0D0D0D] dark:text-white">
-                  Booking Confirmed &amp; Paid
+
+                <h2 className="mt-3 text-2xl font-medium tracking-[-0.03em] text-[#0D0D0D] sm:text-3xl dark:text-white">
+                  Thank you{user?.name ? `, ${user.name.split(" ")[0]}` : ""}!
                 </h2>
-                <p className="mt-1.5 text-sm text-[#61625E]">
-                  Your receipt has been saved to your MediConnect account.
+                <p className="mx-auto mt-2 max-w-md text-sm text-[#61625E] dark:text-slate-400">
+                  Your consultation with{" "}
+                  <strong className="font-semibold text-[#0D0D0D] dark:text-white">
+                    {doctorObj.name}
+                  </strong>{" "}
+                  is locked in and receipt has been saved to your account.
                 </p>
 
-                <div className="mt-6 space-y-2.5 rounded-2xl border border-[#EFEFEB] bg-[#FAF9F7] p-5 text-left text-xs sm:text-sm dark:border-slate-800 dark:bg-slate-900/60">
+                <div className="mt-7 space-y-3 rounded-2xl border border-[#EFEFEB] bg-[#FAF9F7] p-5 text-left text-xs sm:text-sm dark:border-slate-800 dark:bg-slate-900/60">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[#61625E]">Specialist</span>
                     <span className="font-semibold text-[#0D0D0D] dark:text-white">
-                      {result.appointment?.doctorId?.name || "Verified Specialist"}
+                      {doctorObj.name} ({doctorObj.department || "Specialist"})
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[#61625E]">Schedule</span>
+                    <span className="inline-flex items-center gap-1 text-[#61625E]">
+                      <Calendar className="h-3.5 w-3.5 text-[#1256D8]" />
+                      Date
+                    </span>
                     <span className="font-medium text-[#0D0D0D] dark:text-white">
-                      {result.appointment?.date} · {result.appointment?.startTime}–
-                      {result.appointment?.endTime} ({result.appointment?.mode})
+                      {result.appointment.date}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 text-[#61625E]">
+                      <Clock className="h-3.5 w-3.5 text-[#1256D8]" />
+                      Time &amp; Format
+                    </span>
+                    <span className="font-medium text-[#0D0D0D] dark:text-white">
+                      {result.appointment.startTime}–{result.appointment.endTime} ·{" "}
+                      {result.appointment.mode}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[#61625E]">Amount Paid</span>
                     <span className="font-semibold text-emerald-700">
-                      ${result.payment?.amount ?? 0} USD
+                      ${result.payment?.amount ?? result.appointment.consultationFee} USD
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[#61625E]">Status</span>
+                    <span className="inline-flex items-center gap-1 text-[#61625E]">
+                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                      Status
+                    </span>
                     <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
-                      {result.appointment?.status || "Confirmed"} · Paid
+                      Confirmed · Paid
                     </span>
                   </div>
                   <div className="border-t border-[#E6E6E3] pt-2.5 dark:border-slate-700">
                     <span className="block font-mono text-[10px] uppercase tracking-wider text-[#939390]">
-                      Transaction ID
+                      Stripe Transaction ID
                     </span>
                     <span className="mt-0.5 block break-all font-mono text-[11px] text-[#4A4B47] dark:text-slate-300">
                       {result.payment?.transactionId}
@@ -145,18 +182,26 @@ function PaymentSuccessContent() {
                   </div>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadConsultationInvoice(
+                        result.appointment!,
+                        user?.name || "Patient",
+                        user?.email || ""
+                      )
+                    }
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#E6E6E3] bg-white px-6 py-3 text-xs font-medium text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] sm:w-auto"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Download PDF Invoice
+                  </button>
                   <Link
                     href="/dashboard/patient"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#1256D8] px-6 py-3 text-xs font-medium text-white transition hover:bg-[#0D46B8]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1256D8] px-6 py-3 text-xs font-medium text-white transition hover:bg-[#0D46B8] sm:w-auto"
                   >
                     Go to Patient Dashboard <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                  <Link
-                    href="/doctors"
-                    className="mc-mini-pill px-5 py-2.5 text-xs font-medium"
-                  >
-                    Browse Specialists
                   </Link>
                 </div>
               </>
@@ -193,7 +238,7 @@ export default function PaymentSuccessPage() {
     <Suspense
       fallback={
         <main className="flex flex-1 flex-col bg-[#FFFFFF]">
-          <PageBanner eyebrow="STRIPE CHECKOUT" title="Verifying payment..." />
+          <PageBanner eyebrow="PAYMENT CONFIRMED" title="Verifying payment..." />
         </main>
       }
     >

@@ -291,7 +291,10 @@ function DoctorDetailContent() {
 
     setBooking(true);
     try {
-      await apiFetch("/appointments", {
+      const bookingRes = await apiFetch<{
+        success: boolean;
+        appointment: { _id: string };
+      }>("/appointments", {
         method: "POST",
         body: JSON.stringify({
           slotId: selectedSlot._id,
@@ -302,9 +305,22 @@ function DoctorDetailContent() {
           symptoms: symptoms.trim(),
         }),
       });
-      toast.success(
-        `Appointment booked for ${formatShortDate(selectedSlot.date)} (${preferredMode})! Proceed to payment in your dashboard.`
-      );
+
+      const checkoutRes = await apiFetch<{
+        success: boolean;
+        url: string;
+      }>("/payments/create-checkout-session", {
+        method: "POST",
+        body: JSON.stringify({ appointmentId: bookingRes.appointment._id }),
+      });
+
+      if (checkoutRes.url) {
+        toast.success("Redirecting to secure Stripe Checkout...");
+        window.location.href = checkoutRes.url;
+        return;
+      }
+
+      toast.info("Slot reserved! Complete payment from your Patient Dashboard.");
       router.push("/dashboard/patient");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Booking failed");
@@ -1259,8 +1275,8 @@ function DoctorDetailContent() {
                           className="inline-flex items-center gap-2 rounded-full bg-[#1256D8] px-7 py-3 text-sm font-medium text-white shadow-[0_8px_22px_rgba(18,86,216,0.28)] transition hover:bg-[#0D46B8] disabled:opacity-50"
                         >
                           {booking
-                            ? "Confirming Slot..."
-                            : `Confirm & Book Slot · $${selectedSlot?.consultationFee ?? doctor.consultationFee ?? 0} →`}
+                            ? "Opening Stripe Checkout..."
+                            : `Confirm & Pay · $${selectedSlot?.consultationFee ?? doctor.consultationFee ?? 0} →`}
                         </button>
                       </>
                     )}
