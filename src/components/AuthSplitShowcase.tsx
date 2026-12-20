@@ -131,7 +131,7 @@ export function AuthSplitShowcase({
     }
   };
 
-  const formContent = (
+  const renderFormContent = (scope: "desktop" | "mobile") => (
     <AnimatePresence mode="wait" initial={false}>
       {mode === "login" ? (
         <motion.div
@@ -260,7 +260,7 @@ export function AuthSplitShowcase({
                   >
                     {active && (
                       <motion.span
-                        layoutId="auth-role-pill"
+                        layoutId={`auth-role-pill-${scope}`}
                         transition={{
                           type: "spring",
                           stiffness: 440,
@@ -470,7 +470,9 @@ export function AuthSplitShowcase({
 
             {/* Signature Double-Border Bento Form Card */}
             <div className="mc-bento-shell">
-              <div className="mc-bento-card p-7 xl:p-8">{formContent}</div>
+              <div className="mc-bento-card p-7 xl:p-8">
+                {renderFormContent("desktop")}
+              </div>
             </div>
           </div>
         </motion.div>
@@ -560,7 +562,9 @@ export function AuthSplitShowcase({
           </div>
 
           <div className="mc-bento-shell">
-            <div className="mc-bento-card p-6 text-[#0D0D0D]">{formContent}</div>
+            <div className="mc-bento-card p-6 text-[#0D0D0D]">
+              {renderFormContent("mobile")}
+            </div>
           </div>
         </div>
       </div>
