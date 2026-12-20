@@ -50,7 +50,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Suspense fallback={null}>
               <FloatingAiChat />
             </Suspense>
-            <Toaster position="top-right" richColors />
+            <Toaster
+              position="top-right"
+              toastOptions={{
+                unstyled: true,
+                classNames: {
+                  toast: "mc-glass-toast",
+                  title: "mc-glass-toast-title",
+                  description: "mc-glass-toast-desc",
+                  icon: "mc-glass-toast-icon",
+                  success: "mc-glass-toast-success",
+                  error: "mc-glass-toast-error",
+                  info: "mc-glass-toast-info",
+                  warning: "mc-glass-toast-warning",
+                },
+              }}
+            />
           </AuthProvider>
         </ThemeProvider>
       </body>

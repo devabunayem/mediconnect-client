@@ -22,6 +22,7 @@ import {
 } from "recharts";
 import { toast } from "sonner";
 import { PageBanner } from "@/components/PageBanner";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { useAuth } from "@/context/AuthContext";
 import { apiFetch } from "@/lib/api";
 import type { Appointment, Slot } from "@/types/auth";
@@ -363,14 +364,17 @@ export default function OperatorDashboardPage() {
                   className="rounded-xl border border-[#E6E6E3] bg-[#FAF9F7] px-3 py-2 text-xs outline-none focus:border-[#1256D8]"
                   required
                 />
-                <select
+                <CustomSelect
                   value={mode}
-                  onChange={(e) => setMode(e.target.value as "In-Person" | "Online")}
-                  className="rounded-xl border border-[#E6E6E3] bg-[#FAF9F7] px-3 py-2 text-xs outline-none focus:border-[#1256D8]"
-                >
-                  <option value="Online">Online</option>
-                  <option value="In-Person">In-Person</option>
-                </select>
+                  onChange={(v) => setMode(v as "In-Person" | "Online")}
+                  ariaLabel="Consultation mode"
+                  size="sm"
+                  options={[
+                    { value: "Online", label: "Online" },
+                    { value: "In-Person", label: "In-Person" },
+                  ]}
+                  triggerClassName="bg-[#FAF9F7] py-2"
+                />
                 <button
                   type="submit"
                   disabled={creating}
@@ -580,14 +584,17 @@ export default function OperatorDashboardPage() {
                 required
                 className="rounded-xl border border-[#E6E6E3] bg-[#FAF9F7] px-3 py-2.5 text-xs outline-none focus:border-[#1256D8]"
               />
-              <select
+              <CustomSelect
                 value={editMode}
-                onChange={(e) => setEditMode(e.target.value as "In-Person" | "Online")}
-                className="rounded-xl border border-[#E6E6E3] bg-[#FAF9F7] px-3 py-2.5 text-xs outline-none focus:border-[#1256D8]"
-              >
-                <option value="Online">Online</option>
-                <option value="In-Person">In-Person</option>
-              </select>
+                onChange={(v) => setEditMode(v as "In-Person" | "Online")}
+                ariaLabel="Edit consultation mode"
+                size="sm"
+                options={[
+                  { value: "Online", label: "Online" },
+                  { value: "In-Person", label: "In-Person" },
+                ]}
+                triggerClassName="bg-[#FAF9F7] py-2.5"
+              />
             </div>
 
             <button

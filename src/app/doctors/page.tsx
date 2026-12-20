@@ -18,6 +18,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { PageBanner } from "@/components/PageBanner";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { apiFetch } from "@/lib/api";
 import type { AuthUser, Department } from "@/types/auth";
 
@@ -236,44 +237,51 @@ function DoctorsCatalogContent() {
             <span className="hidden h-6 w-px bg-[#E2E2DD] lg:block dark:bg-slate-700" />
 
             {/* Consultation Mode */}
-            <div className="flex items-center gap-2 px-3 py-2 lg:w-[165px]">
+            <div className="flex items-center gap-2 px-3 py-1.5 lg:w-[178px]">
               <Video className="h-3.5 w-3.5 shrink-0 text-[#7A7B76]" />
-              <select
+              <CustomSelect
                 value={mode}
-                onChange={(e) => {
+                onChange={(val) => {
                   setPage(1);
-                  setMode(e.target.value);
+                  setMode(val);
                 }}
-                aria-label="Consultation mode"
-                className="w-full cursor-pointer bg-transparent text-[13px] font-medium text-[#0D0D0D] outline-none dark:text-white dark:bg-slate-900"
-              >
-                <option value="">All Consult Modes</option>
-                <option value="Online">Online Video</option>
-                <option value="In-Person">In-Person Visit</option>
-              </select>
+                ariaLabel="Consultation mode"
+                size="sm"
+                options={[
+                  { value: "", label: "All Modes" },
+                  { value: "Online", label: "Online Video" },
+                  { value: "In-Person", label: "In-Person Visit" },
+                ]}
+                triggerClassName="border-0 bg-transparent px-0 py-1 text-[13px] font-medium shadow-none focus-visible:ring-0"
+                menuClassName="w-44"
+              />
             </div>
 
             <span className="hidden h-6 w-px bg-[#E2E2DD] lg:block dark:bg-slate-700" />
 
             {/* Sort */}
-            <div className="flex items-center gap-2 px-3 py-2 lg:w-[170px]">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#939390]">
+            <div className="flex items-center gap-2 px-3 py-1.5 lg:w-[186px]">
+              <span className="shrink-0 font-sans text-[11px] font-medium text-[#8A8B85]">
                 Sort
               </span>
-              <select
+              <CustomSelect
                 value={sort}
-                onChange={(e) => {
+                onChange={(val) => {
                   setPage(1);
-                  setSort(e.target.value);
+                  setSort(val);
                 }}
-                aria-label="Sort specialists"
-                className="w-full cursor-pointer bg-transparent text-[13px] font-medium text-[#0D0D0D] outline-none dark:text-white dark:bg-slate-900"
-              >
-                <option value="rating">Top Rated</option>
-                <option value="experience">Most Experienced</option>
-                <option value="fee_asc">Fee: Low → High</option>
-                <option value="fee_desc">Fee: High → Low</option>
-              </select>
+                ariaLabel="Sort specialists"
+                size="sm"
+                align="right"
+                options={[
+                  { value: "rating", label: "Top Rated" },
+                  { value: "experience", label: "Most Experienced" },
+                  { value: "fee_asc", label: "Fee: Low to High" },
+                  { value: "fee_desc", label: "Fee: High to Low" },
+                ]}
+                triggerClassName="border-0 bg-transparent px-0 py-1 text-[13px] font-medium shadow-none focus-visible:ring-0"
+                menuClassName="w-48"
+              />
             </div>
 
             {/* More Filters Trigger */}

@@ -16,6 +16,7 @@ import {
 } from "recharts";
 import { toast } from "sonner";
 import { PageBanner } from "@/components/PageBanner";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { useAuth } from "@/context/AuthContext";
 import { apiFetch } from "@/lib/api";
 import type { AuthUser } from "@/types/auth";
@@ -340,20 +341,25 @@ export default function AdminDashboardPage() {
                     </td>
                     <td className="px-4 py-3 text-[#61625E]">{u.email}</td>
                     <td className="px-4 py-3">
-                      <select
+                      <CustomSelect
                         value={u.role}
-                        onChange={(e) =>
+                        onChange={(v) =>
                           handleRoleChange(
                             u._id,
-                            e.target.value as "patient" | "operator" | "admin"
+                            v as "patient" | "operator" | "admin"
                           )
                         }
-                        className="rounded-full border border-[#E6E6E3] bg-[#FAF9F7] px-3 py-1 text-xs font-medium outline-none focus:border-[#1256D8]"
-                      >
-                        <option value="patient">patient</option>
-                        <option value="operator">operator</option>
-                        <option value="admin">admin</option>
-                      </select>
+                        ariaLabel={`Change role for ${u.name}`}
+                        size="sm"
+                        align="right"
+                        className="w-32"
+                        options={[
+                          { value: "patient", label: "Patient" },
+                          { value: "operator", label: "Operator" },
+                          { value: "admin", label: "Admin" },
+                        ]}
+                        triggerClassName="rounded-full bg-[#FAF9F7] px-3 py-1 font-medium"
+                      />
                     </td>
                   </tr>
                 ))}

@@ -20,6 +20,7 @@ import { toast } from "sonner";
 import { CobaltField } from "@/components/CobaltField";
 import { GoogleSignInButton } from "@/components/GoogleSignInButton";
 import { MediConnectWhiteLogo } from "@/components/SiteHeader";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { useAuth } from "@/context/AuthContext";
 
 const BRAND_POINTS = [
@@ -332,33 +333,41 @@ export function AuthSplitShowcase({
                   <label className="text-[11px] font-medium text-[#5F605B]">
                     Type
                   </label>
-                  <select
-                    value={operatorType}
-                    onChange={(e) =>
-                      setOperatorType(e.target.value as "doctor" | "clinic")
-                    }
-                    className="mt-1 w-full rounded-lg border border-[#E6E6E3] bg-[#FAF9F7] px-2.5 py-2 text-xs outline-none focus:border-[#1256D8]"
-                  >
-                    <option value="doctor">Doctor</option>
-                    <option value="clinic">Clinic</option>
-                  </select>
+                  <div className="mt-1">
+                    <CustomSelect
+                      value={operatorType}
+                      onChange={(v) => setOperatorType(v as "doctor" | "clinic")}
+                      ariaLabel="Account type"
+                      size="sm"
+                      options={[
+                        { value: "doctor", label: "Doctor" },
+                        { value: "clinic", label: "Clinic" },
+                      ]}
+                      triggerClassName="bg-[#FAF9F7] py-2"
+                    />
+                  </div>
                 </div>
                 <div>
                   <label className="text-[11px] font-medium text-[#5F605B]">
                     Department
                   </label>
-                  <select
-                    value={department}
-                    onChange={(e) => setDepartment(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#E6E6E3] bg-[#FAF9F7] px-2.5 py-2 text-xs outline-none focus:border-[#1256D8]"
-                  >
-                    <option value="Cardiology">Cardiology</option>
-                    <option value="Neurology">Neurology</option>
-                    <option value="Pediatrics">Pediatrics</option>
-                    <option value="Dermatology">Dermatology</option>
-                    <option value="Orthopedics">Orthopedics</option>
-                    <option value="General Medicine">General Medicine</option>
-                  </select>
+                  <div className="mt-1">
+                    <CustomSelect
+                      value={department}
+                      onChange={setDepartment}
+                      ariaLabel="Medical department"
+                      size="sm"
+                      options={[
+                        { value: "Cardiology", label: "Cardiology" },
+                        { value: "Neurology", label: "Neurology" },
+                        { value: "Pediatrics", label: "Pediatrics" },
+                        { value: "Dermatology", label: "Dermatology" },
+                        { value: "Orthopedics", label: "Orthopedics" },
+                        { value: "General Medicine", label: "General Medicine" },
+                      ]}
+                      triggerClassName="bg-[#FAF9F7] py-2"
+                    />
+                  </div>
                 </div>
                 <div>
                   <label className="text-[11px] font-medium text-[#5F605B]">
