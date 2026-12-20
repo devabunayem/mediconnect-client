@@ -180,13 +180,13 @@ npm run build
 
 ## Demo Test Accounts
 
-> Update these credentials after seeding / deploying your production environment.
+> You can also click the **Patient**, **Doctor / Clinic**, or **Admin** quick-fill boxes directly on [`/login`](https://mediconnect-client-five.vercel.app/login).
 
-| Role | Email | Notes |
-| :--- | :--- | :--- |
-| **Admin** | `admin@mediconnect.com` | Full governance, verification, users & transactions |
-| **Operator (Doctor)** | Register via `/register` (`Doctor / Clinic`) | Approve from Admin panel to appear in directory |
-| **Patient** | Register via `/register` or **Sign in with Google** | Book slots, pay with Stripe test card `4242...4242` |
+| Role | Email | Password | Access |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin@mediconnect.com` | `Admin@1234` | Full governance, verification, users & transactions |
+| **Doctor / Operator** | `doctor@mediconnect.com` | `Doctor@1234` | Schedule slots, patient queue, prescriptions & analytics |
+| **Patient** | `patient@mediconnect.com` | `Patient@1234` | Book slots, Stripe test card `4242...4242`, AI triage & invoices |
 
 ---
 

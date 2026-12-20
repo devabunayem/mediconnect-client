@@ -1,8 +1,8 @@
 "use client";
 
-import { Save } from "lucide-react";
+import { Save, Upload, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { PageBanner } from "@/components/PageBanner";
 import { useAuth } from "@/context/AuthContext";
@@ -24,7 +24,44 @@ export default function ProfilePage() {
   const [qualifications, setQualifications] = useState("");
   const [licenseNumber, setLicenseNumber] = useState("");
   const [licenseDocumentUrl, setLicenseDocumentUrl] = useState("");
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [saving, setSaving] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please select a valid image file");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Image must be smaller than 5 MB");
+      return;
+    }
+
+    setUploadingAvatar(true);
+    try {
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("Could not read image file"));
+        reader.readAsDataURL(file);
+      });
+
+      const res = await apiFetch<{ url: string }>("/auth/upload-avatar", {
+        method: "POST",
+        body: JSON.stringify({ image: dataUrl }),
+      });
+      setProfileImage(res.url);
+      toast.success("Avatar uploaded via ImgBB — click Save Changes to apply");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to upload avatar");
+    } finally {
+      setUploadingAvatar(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  };
 
   useEffect(() => {
     if (!loading && !user) {
@@ -134,17 +171,57 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            <div>
+            <div className="space-y-3">
               <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#61625E]">
-                Avatar Image URL
+                Profile Photo (ImgBB Upload or URL)
               </label>
-              <input
-                type="url"
-                value={profileImage}
-                onChange={(e) => setProfileImage(e.target.value)}
-                placeholder="https://i.ibb.co/..."
-                className="mt-1.5 w-full rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
-              />
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="flex items-center gap-3">
+                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-[#E6E6E3] bg-[#F7F7F5]">
+                    {profileImage ? (
+                      <img
+                        src={profileImage}
+                        alt={name || "Avatar"}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-sm font-semibold text-[#61625E]">
+                        {(name || user.name || "U").charAt(0).toUpperCase()}
+                      </div>
+                    )}
+                  </div>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={handleAvatarUpload}
+                  />
+                  <button
+                    type="button"
+                    disabled={uploadingAvatar}
+                    onClick={() => fileInputRef.current?.click()}
+                    className="inline-flex items-center gap-2 rounded-full border border-[#E6E6E3] bg-white px-4 py-2 text-xs font-medium text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] disabled:opacity-60"
+                  >
+                    {uploadingAvatar ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <Upload className="h-3.5 w-3.5" />
+                    )}
+                    {uploadingAvatar ? "Uploading..." : "Upload photo"}
+                  </button>
+                </div>
+                <input
+                  type="url"
+                  value={profileImage}
+                  onChange={(e) => setProfileImage(e.target.value)}
+                  placeholder="https://i.ibb.co/..."
+                  className="w-full flex-1 rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] px-4 py-2.5 text-sm outline-none focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
+                />
+              </div>
+              <p className="text-[11px] text-[#8A8B85]">
+                PNG, JPG, or WebP up to 5 MB. Uploaded directly to ImgBB CDN.
+              </p>
             </div>
 
             <div>

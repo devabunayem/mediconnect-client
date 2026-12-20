@@ -41,6 +41,27 @@ const BRAND_POINTS = [
   },
 ];
 
+const DEMO_ACCOUNTS = [
+  {
+    id: "patient",
+    label: "Patient",
+    email: "patient@mediconnect.com",
+    password: "Patient@1234",
+  },
+  {
+    id: "operator",
+    label: "Doctor / Clinic",
+    email: "doctor@mediconnect.com",
+    password: "Doctor@1234",
+  },
+  {
+    id: "admin",
+    label: "Admin",
+    email: "admin@mediconnect.com",
+    password: "Admin@1234",
+  },
+] as const;
+
 export function AuthSplitShowcase({
   initialMode = "login",
 }: {
@@ -149,7 +170,36 @@ export function AuthSplitShowcase({
             Sign in to your Patient, Doctor/Clinic, or Admin workspace.
           </p>
 
-          <form onSubmit={handleLogin} className="mt-6 space-y-4">
+          <div className="mt-4">
+            <span className="text-[11px] font-medium text-[#7A7B75]">
+              Quick demo access
+            </span>
+            <div className="mt-1.5 grid grid-cols-3 gap-2">
+              {DEMO_ACCOUNTS.map((acc) => {
+                const selected = loginEmail === acc.email;
+                return (
+                  <button
+                    key={acc.id}
+                    type="button"
+                    onClick={() => {
+                      setLoginEmail(acc.email);
+                      setLoginPassword(acc.password);
+                      toast.success(`${acc.label} demo credentials filled`);
+                    }}
+                    className={`rounded-xl border px-2 py-2 text-center text-[11.5px] font-medium transition ${
+                      selected
+                        ? "border-[#1256D8] bg-[#1256D8]/[0.06] text-[#1256D8]"
+                        : "border-[#E6E6E3] bg-white text-[#2B2C28] hover:border-[#1256D8]/50 hover:text-[#1256D8]"
+                    }`}
+                  >
+                    {acc.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <form onSubmit={handleLogin} className="mt-5 space-y-4">
             <div>
               <label className="text-xs font-medium text-[#2B2C28]">
                 Email address
