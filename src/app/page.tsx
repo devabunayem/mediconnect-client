@@ -11,8 +11,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CobaltField } from "@/components/CobaltField";
 import { DepartmentAnimatedIcon } from "@/components/DepartmentAnimatedIcon";
-import { VerifiedDoctorsCarousel } from "@/components/VerifiedDoctorsCarousel";
-import { WorkflowShowcase } from "@/components/WorkflowShowcase";
 import { apiFetch } from "@/lib/api";
 import "@/sections/hero-and-product-preview/style.css";
 import type { AuthUser, Department } from "@/types/auth";
@@ -23,6 +21,43 @@ const HeroAndProductPreview = dynamic(
     ssr: false,
     loading: () => (
       <section className="hero-ssr-placeholder" aria-hidden="true" />
+    ),
+  }
+);
+
+const VerifiedDoctorsCarousel = dynamic(
+  () =>
+    import("@/components/VerifiedDoctorsCarousel").then((m) => ({
+      default: m.VerifiedDoctorsCarousel,
+    })),
+  {
+    loading: () => (
+      <section className="mx-auto w-full max-w-[1160px] px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mc-skeleton h-8 w-64 rounded-lg" />
+        <div className="mt-8 flex gap-4 overflow-hidden pb-2">
+          {Array.from({ length: 4 }).map((_, idx) => (
+            <div
+              key={idx}
+              className="mc-skeleton-cobalt aspect-[4/4.85] w-[256px] shrink-0 rounded-[20px] sm:w-[272px]"
+            />
+          ))}
+        </div>
+      </section>
+    ),
+  }
+);
+
+const WorkflowShowcase = dynamic(
+  () =>
+    import("@/components/WorkflowShowcase").then((m) => ({
+      default: m.WorkflowShowcase,
+    })),
+  {
+    loading: () => (
+      <section className="mx-auto w-full max-w-[1160px] px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mc-skeleton h-8 w-72 rounded-lg" />
+        <div className="mc-skeleton-cobalt mt-8 h-[490px] w-full rounded-[24px]" />
+      </section>
     ),
   }
 );
@@ -59,6 +94,7 @@ export default function HomePage() {
   const [departments, setDepartments] = useState<Department[]>([]);
   const [featuredDoctors, setFeaturedDoctors] = useState<AuthUser[]>([]);
   const [loading, setLoading] = useState(true);
+  const [hoveredDeptId, setHoveredDeptId] = useState<string | null>(null);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [isTestimonialPaused, setIsTestimonialPaused] = useState(false);
 
@@ -148,10 +184,14 @@ export default function HomePage() {
                 <Link
                   key={dept._id}
                   href={`/doctors?department=${encodeURIComponent(dept.name)}`}
+                  onMouseEnter={() => setHoveredDeptId(dept._id)}
+                  onMouseLeave={() => setHoveredDeptId((id) => (id === dept._id ? null : id))}
                   className="mc-bento-card group relative isolate flex flex-col justify-between overflow-hidden p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-transparent hover:shadow-[0_20px_44px_-18px_rgba(18,86,216,0.55)]"
                 >
                   <div className="mc-dept-reveal" aria-hidden="true">
-                    <CobaltField className="mc-hero-field" />
+                    {hoveredDeptId === dept._id && (
+                      <CobaltField className="mc-hero-field" />
+                    )}
                   </div>
                   <div className="relative z-10">
                     <div className="flex items-center justify-between">
@@ -192,7 +232,7 @@ export default function HomePage() {
       {/* Cobalt Light-Field Trust Metrics, Testimonials & AI Triage Banner */}
       <section
         id="testimonials"
-        className="mx-auto my-12 w-full max-w-[1160px] px-4 sm:px-6 lg:px-8"
+        className="mc-lazy-section mx-auto my-12 w-full max-w-[1160px] px-4 sm:px-6 lg:px-8"
       >
         <div className="relative isolate overflow-hidden rounded-[26px] bg-[#1256D8] p-5 text-white shadow-[0_30px_70px_-30px_rgba(8,44,111,0.45)] sm:rounded-[36px] sm:p-8 lg:p-12">
           <CobaltField className="mc-hero-field" />

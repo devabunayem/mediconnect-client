@@ -118,6 +118,7 @@ export function VerifiedDoctorsCarousel({
                   alt={doc.name}
                   fill
                   unoptimized
+                  loading="lazy"
                   sizes="(max-width: 640px) 256px, 272px"
                   className="object-cover object-bottom origin-bottom transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />

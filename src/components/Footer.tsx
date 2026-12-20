@@ -36,7 +36,7 @@ const LEGAL_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-[#E6E6E3] bg-[#FFFFFF] text-[#61625E] dark:border-slate-800 dark:bg-[#0B0D12] dark:text-slate-400">
+    <footer className="mc-lazy-section relative overflow-hidden border-t border-[#E6E6E3] bg-[#FFFFFF] text-[#61625E] dark:border-slate-800 dark:bg-[#0B0D12] dark:text-slate-400">
       <div className="mx-auto max-w-[1160px] px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         {/* Pre-Footer Living Cobalt CTA Card */}
         <div className="relative isolate overflow-hidden rounded-[22px] bg-[#1256D8] px-5 py-7 text-white sm:rounded-[28px] sm:px-10 sm:py-11">

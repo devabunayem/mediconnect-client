@@ -584,3 +584,9 @@ body {
     animation: none;
   }
 }
+
+/* Skip layout/paint work for offscreen below-the-fold sections */
+.mc-lazy-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
