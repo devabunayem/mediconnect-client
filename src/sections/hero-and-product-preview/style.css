@@ -82,7 +82,7 @@
 .burger-lines span:last-child{top:7px}
 .burger-lines.open span:first-child{top:4px;transform:rotate(45deg)}
 .burger-lines.open span:last-child{top:4px;transform:rotate(-45deg)}
-.hero-mobile-overlay{position:fixed;inset:0;z-index:100;display:flex;justify-content:flex-end}
+.hero-mobile-overlay{position:fixed;inset:0;z-index:9999;display:flex;justify-content:flex-end}
 .hero-mobile-backdrop{position:fixed;inset:0;background:rgba(8,15,32,.42);backdrop-filter:blur(6px)}
 .hero-mobile-shell{position:relative;z-index:1;width:min(320px,88vw);height:100%;padding:10px;background:#f3f3f0;border-left:1px solid #e6e6e3;animation:mobSlideIn .28s cubic-bezier(.22,1,.36,1) both}
 .hero-mobile-card{height:100%;display:flex;flex-direction:column;background:#ffffff;border:1px solid #e6e6e3;border-radius:20px;overflow:hidden;color:#0d0d0d}

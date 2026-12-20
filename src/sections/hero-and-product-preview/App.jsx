@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useAuth } from "@/context/AuthContext";
 import Background from "./Background";
 import { Agent, Desk, HelpCenter, Icon } from "./Scenes";
@@ -335,14 +336,17 @@ function Header() {
         </button>
       </div>
 
-      {/* Premium Mobile Slide-Over Drawer */}
-      {mobileOpen && (
-        <div
-          className="hero-mobile-overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-        >
+      {/* Premium Mobile Slide-Over Drawer (portaled to body to escape header transform) */}
+      {mobileOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div className="hero-and-product-preview-root">
+            <div
+              className="hero-mobile-overlay"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation"
+            >
           <div
             className="hero-mobile-backdrop"
             onClick={() => setMobileOpen(false)}
@@ -450,8 +454,10 @@ function Header() {
               </div>
             </div>
           </div>
-        </div>
-      )}
+            </div>
+          </div>,
+          document.body
+        )}
     </header>
   );
 }
