@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Toaster } from "sonner";
 import { ConditionalFooter } from "@/components/ConditionalFooter";
 import { FloatingAiChat } from "@/components/FloatingAiChat";
+import { MotionProvider } from "@/components/MotionProvider";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/context/ThemeContext";
@@ -42,30 +43,32 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-[#FFFFFF] text-[#0D0D0D] dark:bg-[#0B0D12] dark:text-[#F5F6FA]">
         <ThemeProvider>
           <AuthProvider>
-            <SmoothScrollProvider />
-            <div className="flex flex-1 flex-col">{children}</div>
-            <Suspense fallback={null}>
-              <ConditionalFooter />
-            </Suspense>
-            <Suspense fallback={null}>
-              <FloatingAiChat />
-            </Suspense>
-            <Toaster
-              position="top-right"
-              toastOptions={{
-                unstyled: true,
-                classNames: {
-                  toast: "mc-glass-toast",
-                  title: "mc-glass-toast-title",
-                  description: "mc-glass-toast-desc",
-                  icon: "mc-glass-toast-icon",
-                  success: "mc-glass-toast-success",
-                  error: "mc-glass-toast-error",
-                  info: "mc-glass-toast-info",
-                  warning: "mc-glass-toast-warning",
-                },
-              }}
-            />
+            <MotionProvider>
+              <SmoothScrollProvider />
+              <div className="flex flex-1 flex-col">{children}</div>
+              <Suspense fallback={null}>
+                <ConditionalFooter />
+              </Suspense>
+              <Suspense fallback={null}>
+                <FloatingAiChat />
+              </Suspense>
+              <Toaster
+                position="top-right"
+                toastOptions={{
+                  unstyled: true,
+                  classNames: {
+                    toast: "mc-glass-toast",
+                    title: "mc-glass-toast-title",
+                    description: "mc-glass-toast-desc",
+                    icon: "mc-glass-toast-icon",
+                    success: "mc-glass-toast-success",
+                    error: "mc-glass-toast-error",
+                    info: "mc-glass-toast-info",
+                    warning: "mc-glass-toast-warning",
+                  },
+                }}
+              />
+            </MotionProvider>
           </AuthProvider>
         </ThemeProvider>
       </body>

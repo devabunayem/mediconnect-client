@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   Building2,
@@ -307,8 +308,17 @@ function DoctorsCatalogContent() {
           </div>
 
           {/* Expandable Fee, Rating & Experience Multi-Filter Row */}
-          {showMoreFilters && (
-            <div className="mt-3 grid gap-4 rounded-[18px] border border-[#EAEAE5] bg-[#FAF9F7] p-4 sm:grid-cols-2 lg:grid-cols-3 dark:border-slate-800 dark:bg-slate-900/50">
+          <AnimatePresence initial={false}>
+            {showMoreFilters && (
+              <motion.div
+                key="more-filters"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden"
+              >
+                <div className="mt-3 grid gap-4 rounded-[18px] border border-[#EAEAE5] bg-[#FAF9F7] p-4 sm:grid-cols-2 lg:grid-cols-3 dark:border-slate-800 dark:bg-slate-900/50">
               {/* Fee Range + Presets */}
               <div>
                 <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#939390]">
@@ -425,7 +435,9 @@ function DoctorsCatalogContent() {
                 </div>
               </div>
             </div>
-          )}
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* Multi-Select Specialty Chips + Live Count & Clear Bar */}
           <div className="mt-4 flex flex-col gap-3 border-t border-[#EFEFEB] pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">

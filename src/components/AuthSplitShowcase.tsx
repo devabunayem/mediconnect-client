@@ -238,30 +238,41 @@ export function AuthSplitShowcase({
           </p>
 
           <form onSubmit={handleRegister} className="mt-5 space-y-3.5">
-            {/* Role Toggle */}
-            <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-[#ECECE7] p-1">
-              <button
-                type="button"
-                onClick={() => setRole("patient")}
-                className={`rounded-lg py-2 text-xs font-semibold transition ${
-                  role === "patient"
-                    ? "bg-white text-[#0D0D0D] shadow-xs"
-                    : "text-[#5F605B] hover:text-[#0D0D0D]"
-                }`}
-              >
-                Patient
-              </button>
-              <button
-                type="button"
-                onClick={() => setRole("operator")}
-                className={`rounded-lg py-2 text-xs font-semibold transition ${
-                  role === "operator"
-                    ? "bg-white text-[#0D0D0D] shadow-xs"
-                    : "text-[#5F605B] hover:text-[#0D0D0D]"
-                }`}
-              >
-                Doctor / Clinic
-              </button>
+            {/* Sliding Role Toggle (layoutId spring pill) */}
+            <div className="relative grid grid-cols-2 gap-1 rounded-xl bg-[#ECECE7] p-1">
+              {(
+                [
+                  { id: "patient", label: "Patient" },
+                  { id: "operator", label: "Doctor / Clinic" },
+                ] as const
+              ).map((item) => {
+                const active = role === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setRole(item.id)}
+                    className={`relative z-10 rounded-lg py-2 text-xs font-semibold transition-colors ${
+                      active
+                        ? "text-[#0D0D0D]"
+                        : "text-[#5F605B] hover:text-[#0D0D0D]"
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="auth-role-pill"
+                        transition={{
+                          type: "spring",
+                          stiffness: 440,
+                          damping: 32,
+                        }}
+                        className="absolute inset-0 -z-10 rounded-lg bg-white shadow-xs"
+                      />
+                    )}
+                    {item.label}
+                  </button>
+                );
+              })}
             </div>
 
             <div>
@@ -327,75 +338,87 @@ export function AuthSplitShowcase({
               </div>
             </div>
 
-            {role === "operator" && (
-              <div className="grid grid-cols-2 gap-2.5 rounded-xl border border-[#E6E6E3] bg-white p-3">
-                <div>
-                  <label className="text-[11px] font-medium text-[#5F605B]">
-                    Type
-                  </label>
-                  <div className="mt-1">
-                    <CustomSelect
-                      value={operatorType}
-                      onChange={(v) => setOperatorType(v as "doctor" | "clinic")}
-                      ariaLabel="Account type"
-                      size="sm"
-                      options={[
-                        { value: "doctor", label: "Doctor" },
-                        { value: "clinic", label: "Clinic" },
-                      ]}
-                      triggerClassName="bg-[#FAF9F7] py-2"
-                    />
+            {/* Smooth height expand/collapse for Doctor / Clinic fields */}
+            <AnimatePresence initial={false}>
+              {role === "operator" && (
+                <motion.div
+                  key="operator-fields"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="grid grid-cols-2 gap-2.5 rounded-xl border border-[#E6E6E3] bg-white p-3">
+                    <div>
+                      <label className="text-[11px] font-medium text-[#5F605B]">
+                        Type
+                      </label>
+                      <div className="mt-1">
+                        <CustomSelect
+                          value={operatorType}
+                          onChange={(v) => setOperatorType(v as "doctor" | "clinic")}
+                          ariaLabel="Account type"
+                          size="sm"
+                          options={[
+                            { value: "doctor", label: "Doctor" },
+                            { value: "clinic", label: "Clinic" },
+                          ]}
+                          triggerClassName="bg-[#FAF9F7] py-2"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-medium text-[#5F605B]">
+                        Department
+                      </label>
+                      <div className="mt-1">
+                        <CustomSelect
+                          value={department}
+                          onChange={setDepartment}
+                          ariaLabel="Medical department"
+                          size="sm"
+                          options={[
+                            { value: "Cardiology", label: "Cardiology" },
+                            { value: "Neurology", label: "Neurology" },
+                            { value: "Pediatrics", label: "Pediatrics" },
+                            { value: "Dermatology", label: "Dermatology" },
+                            { value: "Orthopedics", label: "Orthopedics" },
+                            { value: "General Medicine", label: "General Medicine" },
+                          ]}
+                          triggerClassName="bg-[#FAF9F7] py-2"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-medium text-[#5F605B]">
+                        City
+                      </label>
+                      <input
+                        type="text"
+                        value={location}
+                        onChange={(e) => setLocation(e.target.value)}
+                        placeholder="Dhaka"
+                        className="mt-1 w-full rounded-lg border border-[#E6E6E3] bg-[#FAF9F7] px-2.5 py-2 text-xs outline-none focus:border-[#1256D8]"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-medium text-[#5F605B]">
+                        Fee ($)
+                      </label>
+                      <input
+                        type="number"
+                        min="0"
+                        value={consultationFee}
+                        onChange={(e) => setConsultationFee(e.target.value)}
+                        placeholder="50"
+                        className="mt-1 w-full rounded-lg border border-[#E6E6E3] bg-[#FAF9F7] px-2.5 py-2 text-xs outline-none focus:border-[#1256D8]"
+                      />
+                    </div>
                   </div>
-                </div>
-                <div>
-                  <label className="text-[11px] font-medium text-[#5F605B]">
-                    Department
-                  </label>
-                  <div className="mt-1">
-                    <CustomSelect
-                      value={department}
-                      onChange={setDepartment}
-                      ariaLabel="Medical department"
-                      size="sm"
-                      options={[
-                        { value: "Cardiology", label: "Cardiology" },
-                        { value: "Neurology", label: "Neurology" },
-                        { value: "Pediatrics", label: "Pediatrics" },
-                        { value: "Dermatology", label: "Dermatology" },
-                        { value: "Orthopedics", label: "Orthopedics" },
-                        { value: "General Medicine", label: "General Medicine" },
-                      ]}
-                      triggerClassName="bg-[#FAF9F7] py-2"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="text-[11px] font-medium text-[#5F605B]">
-                    City
-                  </label>
-                  <input
-                    type="text"
-                    value={location}
-                    onChange={(e) => setLocation(e.target.value)}
-                    placeholder="Dhaka"
-                    className="mt-1 w-full rounded-lg border border-[#E6E6E3] bg-[#FAF9F7] px-2.5 py-2 text-xs outline-none focus:border-[#1256D8]"
-                  />
-                </div>
-                <div>
-                  <label className="text-[11px] font-medium text-[#5F605B]">
-                    Fee ($)
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    value={consultationFee}
-                    onChange={(e) => setConsultationFee(e.target.value)}
-                    placeholder="50"
-                    className="mt-1 w-full rounded-lg border border-[#E6E6E3] bg-[#FAF9F7] px-2.5 py-2 text-xs outline-none focus:border-[#1256D8]"
-                  />
-                </div>
-              </div>
-            )}
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             <button
               type="submit"

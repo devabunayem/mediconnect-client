@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -669,9 +670,17 @@ function DoctorDetailContent() {
               </div>
             </div>
 
-            {bookingStep === "select" ? (
-              /* Cal.com 3-Pane Scheduling Grid */
-              <div className="grid divide-y divide-[#EFEFEB] lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-slate-800">
+            <AnimatePresence mode="wait" initial={false}>
+              {bookingStep === "select" ? (
+                /* Cal.com 3-Pane Scheduling Grid */
+                <motion.div
+                  key="booking-step-1"
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -16 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className="grid divide-y divide-[#EFEFEB] lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-slate-800"
+                >
                 {/* Pane 1: Doctor Summary, Patient Meet Mode Choice & Metadata */}
                 <div className="p-6 lg:col-span-4">
                   <div className="flex items-center gap-3">
@@ -905,30 +914,39 @@ function DoctorDetailContent() {
                         {selectedDate ? formatShortDate(selectedDate) : "Time Slots"}
                       </span>
 
-                      {/* Signature Cal.com 12h / 24h Toggle */}
-                      <div className="inline-flex rounded-lg border border-[#E6E6E3] bg-white p-0.5 text-[11px] font-medium dark:border-slate-700 dark:bg-slate-800">
-                        <button
-                          type="button"
-                          onClick={() => setUse24h(false)}
-                          className={`rounded-md px-2 py-0.5 transition ${
-                            !use24h
-                              ? "bg-[#0D0D0D] text-white dark:bg-white dark:text-[#0D0D0D]"
-                              : "text-[#61625E]"
-                          }`}
-                        >
-                          12h
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setUse24h(true)}
-                          className={`rounded-md px-2 py-0.5 transition ${
-                            use24h
-                              ? "bg-[#0D0D0D] text-white dark:bg-white dark:text-[#0D0D0D]"
-                              : "text-[#61625E]"
-                          }`}
-                        >
-                          24h
-                        </button>
+                      {/* Signature Cal.com 12h / 24h Sliding Toggle */}
+                      <div className="relative inline-flex rounded-lg border border-[#E6E6E3] bg-white p-0.5 text-[11px] font-medium dark:border-slate-700 dark:bg-slate-800">
+                        {[
+                          { label: "12h", val: false },
+                          { label: "24h", val: true },
+                        ].map((fmt) => {
+                          const active = use24h === fmt.val;
+                          return (
+                            <button
+                              key={fmt.label}
+                              type="button"
+                              onClick={() => setUse24h(fmt.val)}
+                              className={`relative z-10 rounded-md px-2.5 py-0.5 transition-colors ${
+                                active
+                                  ? "text-white dark:text-[#0D0D0D]"
+                                  : "text-[#61625E] hover:text-[#0D0D0D]"
+                              }`}
+                            >
+                              {active && (
+                                <motion.span
+                                  layoutId="booking-time-format-pill"
+                                  transition={{
+                                    type: "spring",
+                                    stiffness: 460,
+                                    damping: 34,
+                                  }}
+                                  className="absolute inset-0 -z-10 rounded-md bg-[#0D0D0D] dark:bg-white"
+                                />
+                              )}
+                              {fmt.label}
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
 
@@ -1010,13 +1028,18 @@ function DoctorDetailContent() {
                     </button>
                   </div>
                 </div>
-              </div>
-            ) : (
-              /* Step 2: Cal.com 2-Column Mandatory Intake & Booking Confirmation */
-              <form
-                onSubmit={handleBookSlot}
-                className="grid divide-y divide-[#EFEFEB] lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-slate-800"
-              >
+                </motion.div>
+              ) : (
+                /* Step 2: Cal.com 2-Column Mandatory Intake & Booking Confirmation */
+                <motion.form
+                  key="booking-step-2"
+                  initial={{ opacity: 0, x: 18 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 18 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  onSubmit={handleBookSlot}
+                  className="grid divide-y divide-[#EFEFEB] lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-slate-800"
+                >
                 {/* Left Column: Booking Summary, Meet Mode Switcher & Price Breakdown */}
                 <div className="bg-[#FAF9F7] p-6 sm:p-8 lg:col-span-5 dark:bg-slate-900/50">
                   <button
@@ -1272,18 +1295,24 @@ function DoctorDetailContent() {
                         <button
                           type="submit"
                           disabled={booking}
-                          className="inline-flex items-center gap-2 rounded-full bg-[#1256D8] px-7 py-3 text-sm font-medium text-white shadow-[0_8px_22px_rgba(18,86,216,0.28)] transition hover:bg-[#0D46B8] disabled:opacity-50"
+                          className="group inline-flex items-center gap-2 rounded-full bg-[#1256D8] px-7 py-3 text-sm font-medium text-white shadow-[0_8px_22px_rgba(18,86,216,0.28)] transition hover:bg-[#0D46B8] disabled:opacity-50"
                         >
-                          {booking
-                            ? "Opening Stripe Checkout..."
-                            : `Confirm & Pay · $${selectedSlot?.consultationFee ?? doctor.consultationFee ?? 0} →`}
+                          <span>
+                            {booking
+                              ? "Opening Stripe Checkout..."
+                              : `Confirm & Pay · $${selectedSlot?.consultationFee ?? doctor.consultationFee ?? 0}`}
+                          </span>
+                          {!booking && (
+                            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                          )}
                         </button>
                       </>
                     )}
                   </div>
                 </div>
-              </form>
-            )}
+                </motion.form>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       </section>
