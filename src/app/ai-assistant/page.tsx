@@ -17,6 +17,7 @@ import {
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { PageBanner } from "@/components/PageBanner";
 import { MediConnectWhiteLogo } from "@/components/SiteHeader";
 import {
   ChatComposer,
@@ -729,12 +730,21 @@ export default function AiAssistantPage() {
   );
 
   return (
-    <main className="relative flex min-h-screen flex-1 flex-col overflow-hidden bg-[#FFFFFF] pt-[80px] dark:bg-[#0B0D12]">
-      <ParticleField count={40} colorRgb="18, 86, 216" linkDistance={120} />
+    <main className="flex flex-1 flex-col bg-[#FFFFFF] dark:bg-[#0B0D12]">
+      {/* Signature Cobalt Header Banner + SiteHeader Navbar */}
+      <PageBanner
+        eyebrow="AI HEALTH ASSISTANT"
+        title="Talk naturally &"
+        mutedTitle="find the right doctor"
+        subtitle="Grounded in live verified doctors, fees, and upcoming slots — chat in Bengali, Banglish, or English with synced account history."
+      />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1260px] flex-1 flex-col px-3 pb-6 pt-3 sm:px-6 sm:pb-8 sm:pt-5 lg:px-8">
-        {/* Unified Double-Border Bento Workspace (Everything inside!) */}
-        <div className="mc-bento-shell flex flex-1 gap-2 min-h-[calc(100vh-128px)] max-h-[calc(100vh-120px)]">
+      <section className="relative flex flex-1 flex-col overflow-hidden bg-[#FAF9F7] px-3 py-6 sm:px-6 sm:py-10 lg:px-8 dark:bg-[#0B0D12]">
+        <ParticleField count={40} colorRgb="18, 86, 216" linkDistance={120} />
+
+        <div className="relative z-10 mx-auto flex w-full max-w-[1220px] flex-1 flex-col">
+          {/* Unified Double-Border Bento Workspace (Everything inside!) */}
+          <div className="mc-bento-shell flex h-[min(740px,calc(100vh-140px))] min-h-[560px] flex-1 gap-2">
           {/* Desktop Left History Card */}
           <aside className="mc-bento-card hidden w-[264px] shrink-0 overflow-hidden lg:flex lg:flex-col">
             {sidebarContent}
@@ -784,7 +794,8 @@ export default function AiAssistantPage() {
             )}
           </div>
         </div>
-      </div>
+        </div>
+      </section>
 
       {/* Mobile / Tablet Slide-over History Drawer */}
       {sidebarOpen && (
