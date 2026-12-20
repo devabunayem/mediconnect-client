@@ -243,8 +243,16 @@ export function DashboardShell({
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Quiet Slim Top Bar (56px mobile, 60px desktop — single clean hamburger on mobile!) */}
         <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-black/[0.07] bg-white/95 px-4 backdrop-blur-sm sm:px-6 lg:h-[60px] lg:px-8 dark:border-white/[0.08] dark:bg-[#11151E]/95">
-          {/* Left: Brand mark on mobile + Current section title */}
+          {/* Left: Hamburger (mobile/tablet) + Brand mark + Current section title */}
           <div className="flex min-w-0 items-center gap-2.5">
+            <button
+              type="button"
+              aria-label="Open menu"
+              onClick={() => setDrawerOpen(true)}
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-black/[0.09] bg-white text-[#0D0D0D] transition-colors hover:bg-[#F7F7F5] lg:hidden dark:border-white/[0.1] dark:bg-slate-900 dark:text-white"
+            >
+              <Menu className="h-4 w-4" strokeWidth={1.5} />
+            </button>
             <Link
               href="/"
               aria-label="MediConnect home"
@@ -259,7 +267,7 @@ export function DashboardShell({
             </div>
           </div>
 
-          {/* Center/Right: Search (desktop) + Action + Single Mobile Hamburger */}
+          {/* Center/Right: Search (desktop) + Action */}
           <div className="flex items-center gap-2">
             {onSearchChange && (
               <div className="hidden h-9 w-[240px] items-center gap-2 rounded-lg border border-black/[0.09] bg-[#F7F7F5] px-3 transition-colors focus-within:border-[#1256D8] focus-within:bg-white md:flex lg:w-[280px] dark:border-white/[0.1] dark:bg-slate-900">
@@ -289,15 +297,6 @@ export function DashboardShell({
                 {headerActions}
               </div>
             )}
-
-            <button
-              type="button"
-              aria-label="Open menu"
-              onClick={() => setDrawerOpen(true)}
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-black/[0.09] bg-white text-[#0D0D0D] transition-colors hover:bg-[#F7F7F5] lg:hidden dark:border-white/[0.1] dark:bg-slate-900 dark:text-white"
-            >
-              <Menu className="h-4 w-4" strokeWidth={1.5} />
-            </button>
           </div>
         </header>
 
@@ -348,7 +347,7 @@ export function DashboardShell({
             {drawerOpen && (
               <div
                 key="dash-mobile-drawer"
-                className="fixed inset-0 z-[9999] flex justify-end lg:hidden"
+                className="fixed inset-0 z-[9999] flex justify-start lg:hidden"
                 role="dialog"
                 aria-modal="true"
                 aria-label="Menu"
@@ -362,11 +361,11 @@ export function DashboardShell({
                   onClick={() => setDrawerOpen(false)}
                 />
                 <motion.aside
-                  initial={{ x: "100%" }}
+                  initial={{ x: "-100%" }}
                   animate={{ x: 0 }}
-                  exit={{ x: "100%" }}
+                  exit={{ x: "-100%" }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative z-10 h-full w-[min(288px,84vw)] border-l border-black/[0.08] bg-white shadow-xl dark:border-white/[0.1] dark:bg-[#11151E]"
+                  className="relative z-10 h-full w-[min(288px,84vw)] border-r border-black/[0.08] bg-white shadow-xl dark:border-white/[0.1] dark:bg-[#11151E]"
                 >
                   {renderSidebarContent("mobile")}
                 </motion.aside>
