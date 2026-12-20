@@ -62,8 +62,14 @@ export function FloatingAiChat() {
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
-  // Hide floating widget on the dedicated full AI workspace
-  if (pathname === "/ai-assistant") return null;
+  // Hide floating widget on the dedicated full AI workspace and auth pages
+  if (
+    pathname === "/ai-assistant" ||
+    pathname === "/login" ||
+    pathname === "/register"
+  ) {
+    return null;
+  }
 
   const makeId = (prefix: string) => {
     counterRef.current += 1;

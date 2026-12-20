@@ -17,7 +17,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { CobaltField } from "@/components/CobaltField";
 import { GoogleSignInButton } from "@/components/GoogleSignInButton";
-import { MediConnectWhiteLogo, SiteHeader } from "@/components/SiteHeader";
+import { MediConnectWhiteLogo } from "@/components/SiteHeader";
 import { useAuth } from "@/context/AuthContext";
 
 const BRAND_POINTS = [
@@ -434,9 +434,9 @@ export function AuthSplitShowcase({
         <motion.div
           animate={{ x: isRegister ? "0%" : "100%" }}
           transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-y-0 left-0 flex w-1/2 flex-col justify-between overflow-hidden bg-[#1256D8] p-12 text-white xl:p-16"
+          className="absolute inset-y-0 left-0 isolate flex w-1/2 flex-col justify-between overflow-hidden bg-[#1256D8] p-12 text-white xl:p-16"
         >
-          <CobaltField className="mc-hero-field" />
+          <CobaltField className="pointer-events-none absolute inset-0 z-0 h-full w-full" />
 
           {/* Top Logo */}
           <Link
@@ -495,12 +495,16 @@ export function AuthSplitShowcase({
       </div>
 
       {/* Mobile & Compact Tablet Layout (unchanged classic Cobalt card) */}
-      <div className="relative isolate flex flex-1 flex-col pb-14 pt-24 lg:hidden">
-        <CobaltField className="mc-hero-field" />
-        <SiteHeader />
-
+      <div className="relative isolate flex flex-1 flex-col pb-12 pt-16 lg:hidden">
+        <CobaltField className="pointer-events-none absolute inset-0 z-0 h-full w-full" />
         <div className="relative z-10 mx-auto flex w-full max-w-[460px] flex-1 flex-col justify-center px-4">
-          <div className="mb-6 text-center text-white">
+          <Link
+            href="/"
+            className="mb-5 inline-flex w-fit items-center gap-2 self-center text-xs font-medium text-white/85 transition hover:text-white"
+          >
+            ← Back to MediConnect
+          </Link>
+          <div className="mb-5 text-center text-white">
             <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/15 backdrop-blur-md">
               <MediConnectWhiteLogo />
             </div>
