@@ -1,45 +1,166 @@
-# MediConnect Client
+<div align="center">
 
-Frontend web application for **MediConnect** — a next-gen telehealth and specialist care booking platform.
+<img src="./public/images/mediconnect-mark.svg" alt="MediConnect Logo" width="72" height="72" />
+
+# MediConnect
+
+**Next-generation telehealth & specialist care booking platform**
+
+*Connect with verified doctors and accredited clinics, prevent double-bookings in real time, chat with a live MongoDB-grounded AI assistant in Bengali, Banglish, or English, and pay securely via Stripe.*
+
+<p>
+  <img src="https://img.shields.io/badge/Next.js-16-0D0D0D?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/React-19-1256D8?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
+  <img src="https://img.shields.io/badge/Framer_Motion-Animated-0D0D0D?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion" />
+  <img src="https://img.shields.io/badge/Stripe-Checkout-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Stripe" />
+</p>
+
+**[Live Client](https://mediconnect-client.vercel.app)** · **[Server Repository](https://github.com/devabunayem/mediconnect-server)** · **[Report Issue](https://github.com/devabunayem/mediconnect-client/issues)**
+
+</div>
+
+---
+
+## Why MediConnect Exists
+
+Finding a trustworthy specialist shouldn't mean calling five clinics, guessing availability, or sitting in an overbooked waiting room. **MediConnect** brings discovery, real-time slot scheduling, AI symptom triage, encrypted checkout, and post-visit PDF invoices into one calm, responsive web app built for **Patients**, **Doctors / Clinics (Operators)**, and **Admins**.
+
+---
+
+## Core Features
+
+- **Role-Based Dashboards (`DashboardShell`)**
+  - **Patient Workspace (`/dashboard/patient`):** Overview KPIs, monthly spend chart, booking status breakdown, upcoming consultation card, appointment filtering, Stripe payment trigger, inline cancel confirmation, downloadable jsPDF A4 invoices, star rating/reviews, saved doctors, and recently viewed tracking.
+  - **Operator / Doctor & Clinic Portal (`/dashboard/operator`):** Revenue analytics, schedule capacity, slot publisher & edit modal, patient queue with status progression and inline prescriptions, and patient review feed.
+  - **Admin Control Center (`/dashboard/admin`):** Platform revenue & specialty distribution charts, operator verification queue (approve/suspend), dedicated Doctors, Clinics, and Patients directories, role management with custom dropdowns, and Stripe transaction audit ledger.
+- **Cal.com-Inspired Scheduling (`/doctors/[id]`):** Split editorial specialist profile, 3-pane date/mode/time scheduler with `12h/24h` sliding toggle, automatic past-slot locking (`Asia/Dhaka` UTC+6), and mandatory intake form leading directly to Stripe Checkout.
+- **Live RAG AI Health Chat (`/ai-assistant` + Floating Widget):** Grounded in live MongoDB departments, verified doctors, fees, ratings, and upcoming open slots. Naturally converses in **Bengali**, **Banglish**, or **English**, supports `@mention` for verified doctors, file attachment chips, mode switching (`Swift / Balanced / Deep`), Stop/Abort control, and renders real doctor portrait cards beneath relevant replies.
+- **Modern Auth Experience (`/login` & `/register`):** 50/50 split animated swipe layout with living Cobalt WebGL backdrop, password validation, Google OAuth 2.0 Sign-In (`google-auth-library` + Google Identity Services), and role-aware redirects.
+- **Multi-Filter Specialist Directory (`/doctors`):** Minimal single-row search bar on mobile/tablet with expandable filter drawer (city, consultation mode, sort, fee budget, rating, experience) and single-line scrollable specialty chips.
+
+---
+
+## Color Palette & Psychology
+
+| Color | Hex | Role & Psychology |
+| :--- | :--- | :--- |
+| **Cobalt Blue** | `#1256D8` | Primary brand accent — conveys clinical trust, calm authority, and reliability without feeling cold or sterile. |
+| **Warm Ivory** | `#FAF9F7` / `#F7F7F5` | Canvas & secondary surfaces — softens prolonged reading compared to harsh pure-white glare, evoking medical paper. |
+| **Pure White** | `#FFFFFF` | Elevated cards & form surfaces — reinforces hygiene, clarity, and breathing room around dense scheduling data. |
+| **Graphite Ink** | `#0D0D0D` | Primary text & high-contrast actions — sharp editorial hierarchy with strong legibility on light surfaces. |
+| **Muted Slate** | `#5F605B` / `#7A7B75` | Secondary metadata, labels, and tabular figures — keeps chrome quiet so real patient data leads. |
+| **Semantic Signals** | `#10B981` · `#F59E0B` · `#E11D48` | Strictly reserved for status meaning: paid/completed, pending/soon, and cancelled/emergency. |
+
+---
+
+## Design Inspiration & Craft
+
+- **Hero & Product Preview:** Editorial SaaS storytelling with a living WebGL Cobalt field and scaled interactive previews.
+- **Scheduling UX:** Inspired by **Cal.com** — clean 3-pane picker, `12h/24h` toggle, clear available vs unavailable slots.
+- **Dashboards:** Quiet clinical chrome inspired by modern Linear / Stripe dashboards — single neutral ramp, hairline borders, one accent color, `tabular-nums` figures, and clear chart hierarchy.
+- **Motion System:** Unified easing curve `[0.22, 1, 0.36, 1]` and spring pills (`framer-motion` `layoutId`) with global `<MotionConfig reducedMotion="user">` and Lenis smooth scrolling.
+- **Custom Controls:** Every native `<select>` replaced with a custom animated `<CustomSelect />`, and `sonner` toasts styled as translucent Apple Liquid Glass pills.
+
+---
+
+## Key Technical Challenges & Solutions
+
+1. **Double-Booking & Elapsed Past-Slot Prevention:**
+   - Enforced collision checks against confirmed appointments before locking slots, and introduced timezone-safe **Asia/Dhaka (UTC+6)** checks so morning slots automatically become unavailable once their start time has passed — across `/doctors`, `/doctors/[id]`, `/appointments`, and the AI assistant.
+2. **Real MongoDB-Grounded Conversational AI:**
+   - Injected live departments, verified doctors, fees, ratings, and upcoming open slot counts into the Groq system prompt with strict JSON output validation, preventing hallucinated doctor names or expired slot times.
+3. **Stripe Checkout & Redirect Reliability:**
+   - Booking immediately creates a real Stripe Checkout session, redirects straight to Stripe, and pairs `/payment/success` verification with an automatic `POST /payments/sync-pending` safety net on the Patient Dashboard.
+4. **Framer Motion + Portal Stacking Bugs:**
+   - Fixed fixed-position mobile drawers getting trapped inside transformed headers by portaling to `document.body` and placing `<AnimatePresence>` *inside* the portal with `useSyncExternalStore` hydration guards. Scoped `layoutId` per viewport so sliding pills never teleport to hidden mobile duplicates.
+5. **Performance & Responsiveness:**
+   - Added `IntersectionObserver` + `visibilitychange` pausing to WebGL fields, `next/dynamic` lazy loading for heavy homepage sections, `content-visibility: auto`, and responsive card views for data tables on mobile.
+
+---
 
 ## Tech Stack
 
-- **Framework:** Next.js 16 (App Router)
-- **UI Library:** React 19
-- **Language:** TypeScript 5
-- **Styling:** Tailwind CSS 4
+- **Frontend:** Next.js 16 (App Router, Turbopack), React 19, TypeScript 5, Tailwind CSS 4
+- **Animation & UX:** Framer Motion, Lenis Smooth Scroll, Lucide React, Sonner (Liquid Glass toasts)
+- **Data Viz & PDF:** Recharts, jsPDF
+- **Backend API:** Node.js, Express 5, TypeScript, MongoDB Atlas (Mongoose)
+- **Auth & AI & Payments:** JWT + bcrypt, Google OAuth 2.0, Groq LLM API, Stripe Checkout
 
-## User Roles
-
-- **Patient:** Discover specialists, book consultations, and complete payments via Stripe.
-- **Operator:** Doctors and clinics managing schedules, availability, and consultations.
-- **Admin:** Full platform governance, verification, and oversight.
+---
 
 ## Project Structure
 
 ```text
 client/
+├── public/
+│   └── images/
+│       ├── mediconnect-mark.svg
+│       └── doctors/                 # 8 studio Cobalt specialist portraits
 ├── src/
-│   ├── app/            # Next.js App Router pages & layouts
-│   ├── lib/            # API client & utility helpers
-│   └── types/          # Shared TypeScript interfaces
-├── .env.example
-├── package.json
-└── tsconfig.json
+│   ├── app/
+│   │   ├── page.tsx                 # Landing page (Hero, Specialties, Carousel, Workflow, Reviews)
+│   │   ├── doctors/                 # Multi-filter directory + /doctors/[id] Cal.com scheduler
+│   │   ├── ai-assistant/            # Full-page conversational RAG AI chat
+│   │   ├── dashboard/               # patient/, operator/, and admin/ workspaces
+│   │   ├── login/ & register/       # 50/50 animated sliding split auth + Google OAuth
+│   │   ├── payment/                 # success/, fail/, cancel/
+│   │   └── about/, contact/, emergency/, privacy/, terms/, profile/
+│   ├── components/
+│   │   ├── DashboardShell.tsx       # Unified unslopped sidebar + mobile drawer shell
+│   │   ├── AuthSplitShowcase.tsx    # Sliding Cobalt/Ivory auth experience
+│   │   ├── FloatingAiChat.tsx       # Global bottom-right AI widget
+│   │   ├── GoogleSignInButton.tsx   # Google Identity Services button
+│   │   └── ui/                      # CustomSelect, ChatComposer, ParticleField, CloudShader
+│   ├── context/                     # AuthContext, ThemeContext
+│   └── lib/                         # API client, jsPDF invoice generator, utils
+└── package.json
 ```
 
-## Getting Started
+---
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Copy `.env.example` to `.env.local` and configure your API URL and Stripe publishable key.
-3. Start development server:
-   ```bash
-   npm run dev
-   ```
-4. Build for production:
-   ```bash
-   npm run build
-   ```
+## Getting Started Locally
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Configure environment variables
+cp .env.example .env.local
+```
+
+Required variables in `.env.local`:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000/api/v1
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
+NEXT_PUBLIC_GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+```
+
+```bash
+# 3. Start development server
+npm run dev
+
+# 4. Typecheck & build for production
+npx tsc --noEmit
+npm run build
+```
+
+---
+
+## Demo Test Accounts
+
+> Update these credentials after seeding / deploying your production environment.
+
+| Role | Email | Notes |
+| :--- | :--- | :--- |
+| **Admin** | `admin@mediconnect.com` | Full governance, verification, users & transactions |
+| **Operator (Doctor)** | Register via `/register` (`Doctor / Clinic`) | Approve from Admin panel to appear in directory |
+| **Patient** | Register via `/register` or **Sign in with Google** | Book slots, pay with Stripe test card `4242...4242` |
+
+---
+
+<div align="center">
+  <sub>Built with care by <a href="https://github.com/devabunayem">Abu Nayem</a> · MediConnect</sub>
+</div>
