@@ -138,6 +138,7 @@ function Header() {
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(null);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const close = useRef();
 
@@ -146,6 +147,7 @@ function Header() {
       if (e.key === "Escape") {
         setOpen(null);
         setUserMenuOpen(false);
+        setMobileOpen(false);
       }
     }
     function scroll() {
@@ -160,6 +162,15 @@ function Header() {
       removeEventListener("scroll", scroll);
     };
   }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileOpen]);
 
   const dropdownClass =
     open === "For Care" ? "nav-solutions" : open ? "nav-" + open.toLowerCase() : "";
@@ -308,7 +319,139 @@ function Header() {
             </>
           )}
         </div>
+
+        {/* Premium Mobile Hamburger Button */}
+        <button
+          type="button"
+          className="hero-burger"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          onClick={() => setMobileOpen((prev) => !prev)}
+        >
+          <span className={"burger-lines " + (mobileOpen ? "open" : "")}>
+            <span />
+            <span />
+          </span>
+        </button>
       </div>
+
+      {/* Premium Mobile Slide-Over Drawer */}
+      {mobileOpen && (
+        <div
+          className="hero-mobile-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+        >
+          <div
+            className="hero-mobile-backdrop"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div className="hero-mobile-shell">
+            <div className="hero-mobile-card">
+              <div className="hero-mobile-head">
+                <Link
+                  href="/"
+                  className="hero-mobile-brand"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <span className="hero-mobile-logo">
+                    <MediConnectWhiteLogo />
+                  </span>
+                  <span>MediConnect</span>
+                </Link>
+                <button
+                  type="button"
+                  className="hero-mobile-close"
+                  aria-label="Close menu"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="hero-mobile-links">
+                <Link href="/doctors" onClick={() => setMobileOpen(false)}>
+                  <span>Find Specialists</span>
+                  <span className="arr">→</span>
+                </Link>
+                <Link href="/ai-assistant" onClick={() => setMobileOpen(false)}>
+                  <span>AI Health Assistant</span>
+                  <span className="arr">→</span>
+                </Link>
+                <Link href="/#departments" onClick={() => setMobileOpen(false)}>
+                  <span>Medical Specialties</span>
+                  <span className="arr">→</span>
+                </Link>
+                <Link href="/about" onClick={() => setMobileOpen(false)}>
+                  <span>About MediConnect</span>
+                  <span className="arr">→</span>
+                </Link>
+                <Link href="/contact" onClick={() => setMobileOpen(false)}>
+                  <span>Contact &amp; Support</span>
+                  <span className="arr">→</span>
+                </Link>
+                <Link href="/emergency" onClick={() => setMobileOpen(false)}>
+                  <span>Emergency Care</span>
+                  <span className="arr">999</span>
+                </Link>
+              </div>
+
+              <div className="hero-mobile-foot">
+                {user ? (
+                  <>
+                    <div className="hero-mobile-user">
+                      <span className="hero-mobile-avatar">
+                        {user.name.charAt(0).toUpperCase()}
+                      </span>
+                      <div>
+                        <b>{user.name}</b>
+                        <small>{user.role} account</small>
+                      </div>
+                    </div>
+                    <div className="hero-mobile-ctas">
+                      <Link
+                        href={`/dashboard/${user.role}`}
+                        className="mob-btn dark"
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        Dashboard
+                      </Link>
+                      <button
+                        type="button"
+                        className="mob-btn light"
+                        onClick={() => {
+                          setMobileOpen(false);
+                          logout();
+                        }}
+                      >
+                        Log out
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <div className="hero-mobile-ctas">
+                    <Link
+                      href="/login"
+                      className="mob-btn light"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      Log in
+                    </Link>
+                    <Link
+                      href="/register"
+                      className="mob-btn cobalt"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      Get Started
+                    </Link>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
