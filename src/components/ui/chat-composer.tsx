@@ -164,7 +164,7 @@ export function ChatComposer({
   maxLength = 2000,
   placeholder = "Describe symptoms or @mention a doctor…",
   title = "MediConnect AI",
-  subtitle = "Live DB Grounded",
+  subtitle,
   footerNote,
   emptyState,
   renderAssistantExtra,
@@ -351,15 +351,6 @@ export function ChatComposer({
               <span className="hidden sm:inline">New chat</span>
             </button>
           )}
-          <span className="hidden items-center gap-1.5 rounded-full border border-[#EFEFEB] bg-[#FAF9F7] px-2.5 py-1 text-[11px] font-medium text-[#4A4B47] sm:flex dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-            <span
-              className={cn(
-                "h-1.5 w-1.5 rounded-full",
-                sending ? "animate-pulse bg-amber-400" : "bg-emerald-500"
-              )}
-            />
-            {sending ? "Thinking" : "Online"}
-          </span>
           {headerActions}
         </div>
       </div>

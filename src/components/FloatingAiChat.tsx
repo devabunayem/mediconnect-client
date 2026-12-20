@@ -240,7 +240,6 @@ export function FloatingAiChat() {
               isSending={isSending}
               mentions={mentions}
               title="MediConnect AI"
-              subtitle="Ask symptoms or find doctors"
               placeholder="Ask in Bengali, Banglish, or English…"
               emptyState={
                 <div className="flex h-full min-h-[200px] flex-col items-center justify-center px-3 py-6 text-center">

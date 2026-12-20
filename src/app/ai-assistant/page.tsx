@@ -5,17 +5,11 @@ import {
   ArrowRight,
   BadgeCheck,
   Calendar,
-  LogIn,
   MapPin,
-  MessageSquare,
-  PanelLeft,
-  Plus,
   Star,
-  Trash2,
-  X,
 } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { PageBanner } from "@/components/PageBanner";
 import { MediConnectWhiteLogo } from "@/components/SiteHeader";
@@ -27,9 +21,7 @@ import {
   type ChatModel,
 } from "@/components/ui/chat-composer";
 import { ParticleField } from "@/components/ui/particle-field";
-import { useAuth } from "@/context/AuthContext";
 import { apiFetch } from "@/lib/api";
-import { cn } from "@/lib/utils";
 import type { AuthUser } from "@/types/auth";
 
 interface SuggestedDoctor extends AuthUser {
@@ -49,19 +41,6 @@ interface AssistantMeta {
   doctors?: SuggestedDoctor[];
   model?: string;
 }
-
-interface ChatSessionSummary {
-  _id: string;
-  title: string;
-  messageCount: number;
-  updatedAt: string;
-}
-
-interface GuestStoredSession extends ChatSessionSummary {
-  messages: ChatMessage[];
-}
-
-const GUEST_STORAGE_KEY = "mediconnect_ai_guest_sessions_v1";
 
 const STARTER_PROMPTS = [
   "Amar 3 din dhore matha betha",
@@ -161,14 +140,8 @@ function DoctorSuggestionCard({ doctor }: { doctor: SuggestedDoctor }) {
 }
 
 export default function AiAssistantPage() {
-  const { user, token, loading: authLoading } = useAuth();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [sessions, setSessions] = useState<ChatSessionSummary[]>([]);
-  const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
-  const [loadingSessions, setLoadingSessions] = useState(false);
-  const [loadingThread, setLoadingThread] = useState(false);
   const [isSending, setIsSending] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [doctorMentions, setDoctorMentions] = useState<ChatMention[]>([]);
 
   const counterRef = useRef(0);
@@ -200,169 +173,10 @@ export default function AiAssistantPage() {
     };
   }, []);
 
-  const readGuestSessions = useCallback((): GuestStoredSession[] => {
-    if (typeof window === "undefined") return [];
-    try {
-      const raw = localStorage.getItem(GUEST_STORAGE_KEY);
-      if (!raw) return [];
-      const parsed = JSON.parse(raw) as GuestStoredSession[];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  }, []);
-
-  const writeGuestSessions = useCallback((next: GuestStoredSession[]) => {
-    if (typeof window === "undefined") return;
-    try {
-      localStorage.setItem(GUEST_STORAGE_KEY, JSON.stringify(next.slice(0, 20)));
-    } catch {}
-  }, []);
-
-  useEffect(() => {
-    if (authLoading) return;
-    let active = true;
-
-    const load = async () => {
-      setLoadingSessions(true);
-      setActiveSessionId(null);
-      setMessages([]);
-      try {
-        if (token && user) {
-          const res = await apiFetch<{
-            success: boolean;
-            sessions: ChatSessionSummary[];
-          }>("/ai/sessions", { token });
-          if (active) setSessions(res.sessions || []);
-        } else {
-          const guest = readGuestSessions();
-          if (active) {
-            setSessions(
-              guest.map(({ _id, title, messageCount, updatedAt }) => ({
-                _id,
-                title,
-                messageCount,
-                updatedAt,
-              }))
-            );
-          }
-        }
-      } catch {
-        if (active) setSessions([]);
-      } finally {
-        if (active) setLoadingSessions(false);
-      }
-    };
-
-    load();
-    return () => {
-      active = false;
-    };
-  }, [authLoading, token, user, readGuestSessions]);
-
   const handleNewChat = () => {
     abortRef.current?.abort();
     setIsSending(false);
-    setActiveSessionId(null);
     setMessages([]);
-    setSidebarOpen(false);
-  };
-
-  const handleSelectSession = async (sessionId: string) => {
-    if (sessionId === activeSessionId && messages.length > 0) {
-      setSidebarOpen(false);
-      return;
-    }
-
-    abortRef.current?.abort();
-    setIsSending(false);
-    setSidebarOpen(false);
-
-    if (token && user) {
-      setLoadingThread(true);
-      try {
-        const res = await apiFetch<{
-          success: boolean;
-          session: {
-            _id: string;
-            title: string;
-            messages: Array<{
-              id: string;
-              role: "user" | "assistant";
-              text: string;
-              attachments?: ChatAttachment[];
-              stopped?: boolean;
-              department?: string | null;
-              urgency?: "None" | "Routine" | "Soon" | "Emergency";
-              doctors?: SuggestedDoctor[];
-            }>;
-          };
-        }>(`/ai/sessions/${sessionId}`, { token });
-
-        setActiveSessionId(res.session._id);
-        setMessages(
-          res.session.messages.map((m) => ({
-            id: m.id,
-            role: m.role,
-            text: m.text,
-            attachments: m.attachments || [],
-            stopped: m.stopped,
-            meta:
-              m.role === "assistant"
-                ? {
-                    department: m.department || null,
-                    urgency: m.urgency || "None",
-                    doctors: m.doctors || [],
-                  }
-                : undefined,
-          }))
-        );
-      } catch (err) {
-        toast.error(
-          err instanceof Error ? err.message : "Failed to load conversation"
-        );
-      } finally {
-        setLoadingThread(false);
-      }
-    } else {
-      const guest = readGuestSessions();
-      const found = guest.find((s) => s._id === sessionId);
-      if (found) {
-        setActiveSessionId(found._id);
-        setMessages(found.messages || []);
-      }
-    }
-  };
-
-  const handleDeleteSession = async (
-    e: React.MouseEvent,
-    sessionId: string
-  ) => {
-    e.stopPropagation();
-
-    if (token && user) {
-      try {
-        await apiFetch(`/ai/sessions/${sessionId}`, {
-          method: "DELETE",
-          token,
-        });
-      } catch (err) {
-        toast.error(
-          err instanceof Error ? err.message : "Failed to delete chat"
-        );
-        return;
-      }
-    } else {
-      const guest = readGuestSessions().filter((s) => s._id !== sessionId);
-      writeGuestSessions(guest);
-    }
-
-    setSessions((prev) => prev.filter((s) => s._id !== sessionId));
-    if (activeSessionId === sessionId) {
-      setActiveSessionId(null);
-      setMessages([]);
-    }
-    toast.success("Chat deleted");
   };
 
   const handleStop = () => {
@@ -427,8 +241,6 @@ export default function AiAssistantPage() {
     try {
       const res = await apiFetch<{
         success: boolean;
-        sessionId?: string | null;
-        sessionTitle?: string | null;
         reply: string;
         department?: string | null;
         urgency?: "None" | "Routine" | "Soon" | "Emergency";
@@ -436,78 +248,28 @@ export default function AiAssistantPage() {
         model?: string;
       }>("/ai/chat", {
         method: "POST",
-        token: token || undefined,
         signal: controller.signal,
         body: JSON.stringify({
           message: apiContent,
-          sessionId: token ? activeSessionId || undefined : undefined,
           attachments,
           history: priorHistory,
         }),
       });
 
-      const assistantMsg: ChatMessage = {
-        id: makeId("a"),
-        role: "assistant",
-        text: res.reply,
-        meta: {
-          department: res.department || null,
-          urgency: res.urgency || "None",
-          doctors: res.doctors || [],
-          model: res.model,
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: makeId("a"),
+          role: "assistant",
+          text: res.reply,
+          meta: {
+            department: res.department || null,
+            urgency: res.urgency || "None",
+            doctors: res.doctors || [],
+            model: res.model,
+          },
         },
-      };
-
-      const nextMessages = [...messages, userMsg, assistantMsg];
-      setMessages(nextMessages);
-
-      if (token && user && res.sessionId) {
-        const sid = res.sessionId;
-        const stitle = res.sessionTitle || displayMessage.slice(0, 50);
-        setActiveSessionId(sid);
-        setSessions((prev) => {
-          const rest = prev.filter((s) => s._id !== sid);
-          return [
-            {
-              _id: sid,
-              title: stitle,
-              messageCount: nextMessages.length,
-              updatedAt: new Date().toISOString(),
-            },
-            ...rest,
-          ];
-        });
-      } else {
-        const sid = activeSessionId || `guest-${counterRef.current}`;
-        const existingList = readGuestSessions();
-        const existing = existingList.find((s) => s._id === sid);
-        const title =
-          existing?.title ||
-          (displayMessage.length > 50
-            ? `${displayMessage.slice(0, 47)}...`
-            : displayMessage);
-        const updatedSession: GuestStoredSession = {
-          _id: sid,
-          title,
-          messageCount: nextMessages.length,
-          updatedAt: new Date().toISOString(),
-          messages: nextMessages,
-        };
-        const merged = [
-          updatedSession,
-          ...existingList.filter((s) => s._id !== sid),
-        ];
-        writeGuestSessions(merged);
-        setActiveSessionId(sid);
-        setSessions(
-          merged.map(({ _id, title: t, messageCount, updatedAt }) => ({
-            _id,
-            title: t,
-            messageCount,
-            updatedAt,
-          }))
-        );
-      }
+      ]);
     } catch (err) {
       if ((err as Error)?.name === "AbortError") return;
       toast.error(err instanceof Error ? err.message : "AI chat failed");
@@ -581,10 +343,9 @@ export default function AiAssistantPage() {
         How can I help <span className="text-[#8A8B85]">you today?</span>
       </h2>
       <p className="mt-2 max-w-md text-[13px] leading-relaxed text-[#5F605B] dark:text-slate-400">
-        Chat in Bengali, Banglish, or English. Grounded in live verified doctors,
-        fees, and open slots — type{" "}
+        Chat in Bengali, Banglish, or English — type{" "}
         <span className="font-semibold text-[#1256D8]">@</span> to tag a
-        specialist.
+        verified specialist.
       </p>
 
       <div className="mt-6 flex flex-wrap justify-center gap-2">
@@ -604,211 +365,36 @@ export default function AiAssistantPage() {
     </div>
   );
 
-  const sidebarContent = (
-    <div className="flex h-full flex-col">
-      {/* Sidebar Header */}
-      <div className="flex items-center justify-between border-b border-[#EFEFEB] px-3.5 py-3 dark:border-zinc-800">
-        <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#61625E] dark:text-zinc-400">
-          Conversations
-        </span>
-        <button
-          type="button"
-          aria-label="Close sidebar"
-          onClick={() => setSidebarOpen(false)}
-          className="grid h-7 w-7 place-items-center rounded-lg text-[#5F605B] hover:bg-[#FAF9F7] lg:hidden dark:text-zinc-400 dark:hover:bg-zinc-800"
-        >
-          <X className="h-4 w-4" />
-        </button>
-      </div>
-
-      {/* New Chat Button */}
-      <div className="p-2.5">
-        <button
-          type="button"
-          onClick={handleNewChat}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0D0D0D] px-3 py-2.5 text-xs font-medium text-white transition hover:bg-[#1256D8] dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-[#1256D8] dark:hover:text-white"
-        >
-          <Plus className="h-3.5 w-3.5" />
-          New chat
-        </button>
-      </div>
-
-      {/* History List */}
-      <div className="flex-1 overflow-y-auto px-2 pb-2 [scrollbar-width:thin]">
-        {loadingSessions ? (
-          <div className="space-y-1.5 px-1">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="mc-skeleton h-9 w-full rounded-xl" />
-            ))}
-          </div>
-        ) : sessions.length === 0 ? (
-          <p className="px-3 py-6 text-center text-[11.5px] leading-relaxed text-[#8A8B85] dark:text-zinc-500">
-            Your chats will appear here automatically.
-          </p>
-        ) : (
-          <ul className="space-y-0.5">
-            {sessions.map((s) => {
-              const isActive = s._id === activeSessionId;
-              return (
-                <li key={s._id}>
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => handleSelectSession(s._id)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        handleSelectSession(s._id);
-                      }
-                    }}
-                    className={cn(
-                      "group flex cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-xs transition",
-                      isActive
-                        ? "bg-[#EDF2FC] font-medium text-[#1256D8] dark:bg-zinc-800 dark:text-white"
-                        : "text-[#4A4B47] hover:bg-[#FAF9F7] dark:text-zinc-300 dark:hover:bg-zinc-800/60"
-                    )}
-                  >
-                    <MessageSquare
-                      className={cn(
-                        "h-3.5 w-3.5 shrink-0",
-                        isActive ? "text-[#1256D8]" : "text-[#9A9B95]"
-                      )}
-                    />
-                    <span className="min-w-0 flex-1 truncate">{s.title}</span>
-                    <button
-                      type="button"
-                      aria-label={`Delete ${s.title}`}
-                      onClick={(e) => handleDeleteSession(e, s._id)}
-                      className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-[#8A8B85] opacity-0 transition hover:bg-rose-50 hover:text-rose-600 focus-visible:opacity-100 group-hover:opacity-100 dark:hover:bg-rose-950/50"
-                    >
-                      <Trash2 className="h-3 w-3" />
-                    </button>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
-
-      {/* Bottom Account Strip */}
-      <div className="border-t border-[#EFEFEB] p-2.5 dark:border-zinc-800">
-        {user ? (
-          <div className="flex items-center gap-2.5 rounded-xl bg-[#FAF9F7] px-2.5 py-2 dark:bg-zinc-800/70">
-            {user.profileImage ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={user.profileImage}
-                alt={user.name}
-                className="h-7 w-7 shrink-0 rounded-full object-cover object-top"
-              />
-            ) : (
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#1256D8] text-[10px] font-semibold text-white">
-                {user.name.slice(0, 2).toUpperCase()}
-              </span>
-            )}
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-[11.5px] font-semibold text-[#0D0D0D] dark:text-white">
-                {user.name}
-              </p>
-              <p className="truncate text-[10px] capitalize text-[#61625E] dark:text-zinc-400">
-                {user.role} · Synced
-              </p>
-            </div>
-          </div>
-        ) : (
-          <Link
-            href="/login"
-            className="flex items-center justify-center gap-1.5 rounded-xl border border-[#E6E6E3] bg-[#FAF9F7] px-3 py-2 text-[11.5px] font-medium text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-          >
-            <LogIn className="h-3.5 w-3.5" />
-            Sign in to sync
-          </Link>
-        )}
-      </div>
-    </div>
-  );
-
   return (
     <main className="flex flex-1 flex-col bg-[#FFFFFF] dark:bg-[#0B0D12]">
-      {/* Signature Cobalt Header Banner + SiteHeader Navbar */}
       <PageBanner
         eyebrow="AI HEALTH ASSISTANT"
         title="Talk naturally &"
         mutedTitle="find the right doctor"
-        subtitle="Grounded in live verified doctors, fees, and upcoming slots — chat in Bengali, Banglish, or English with synced account history."
+        subtitle="Chat in Bengali, Banglish, or English to get matched with verified specialists and upcoming available slots."
       />
 
       <section className="relative flex flex-1 flex-col overflow-hidden bg-[#FAF9F7] px-3 py-6 sm:px-6 sm:py-10 lg:px-8 dark:bg-[#0B0D12]">
         <ParticleField count={40} colorRgb="18, 86, 216" linkDistance={120} />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[1220px] flex-1 flex-col">
-          {/* Unified Double-Border Bento Workspace (Everything inside!) */}
-          <div className="mc-bento-shell flex h-[min(740px,calc(100vh-140px))] min-h-[560px] flex-1 gap-2">
-          {/* Desktop Left History Card */}
-          <aside className="mc-bento-card hidden w-[264px] shrink-0 overflow-hidden lg:flex lg:flex-col">
-            {sidebarContent}
-          </aside>
-
-          {/* Main Chat Card */}
-          <div className="min-w-0 flex-1">
-            {loadingThread ? (
-              <div className="mc-bento-card flex h-full flex-col justify-center gap-3 p-6">
-                <div className="mc-skeleton h-10 w-2/5 self-end rounded-2xl" />
-                <div className="mc-skeleton h-20 w-4/5 rounded-2xl" />
-                <div className="mc-skeleton h-10 w-1/3 self-end rounded-2xl" />
-              </div>
-            ) : (
-              <ChatComposer
-                bare
-                controlledMessages={messages}
-                isSending={isSending}
-                mentions={doctorMentions}
-                title="MediConnect AI"
-                subtitle={
-                  user
-                    ? `Signed in as ${user.name} · History synced`
-                    : "Live DB Grounded · Sign in to sync history"
-                }
-                placeholder="Describe symptoms in Bengali, Banglish, or English — or @mention a doctor…"
-                emptyState={emptyState}
-                renderAssistantHeader={renderAssistantHeader}
-                renderAssistantExtra={renderAssistantExtra}
-                headerActions={
-                  <button
-                    type="button"
-                    onClick={() => setSidebarOpen(true)}
-                    aria-label="Open chat history"
-                    className="inline-flex h-7 items-center gap-1 rounded-full border border-[#E6E6E3] bg-[#FAF9F7] px-2.5 text-[11px] font-medium text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] lg:hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-                  >
-                    <PanelLeft className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">History</span>
-                  </button>
-                }
-                onSend={sendMessage}
-                onStop={handleStop}
-                onReset={handleNewChat}
-                className="h-full"
-                threadClassName="min-h-0 flex-1"
-              />
-            )}
-          </div>
-        </div>
+        <div className="relative z-10 mx-auto flex w-full max-w-[980px] flex-1 flex-col">
+          <ChatComposer
+            controlledMessages={messages}
+            isSending={isSending}
+            mentions={doctorMentions}
+            title="MediConnect AI"
+            placeholder="Describe symptoms in Bengali, Banglish, or English — or @mention a doctor…"
+            emptyState={emptyState}
+            renderAssistantHeader={renderAssistantHeader}
+            renderAssistantExtra={renderAssistantExtra}
+            onSend={sendMessage}
+            onStop={handleStop}
+            onReset={handleNewChat}
+            className="min-h-[540px] flex-1"
+            threadClassName="min-h-[320px] max-h-[60vh] flex-1"
+          />
         </div>
       </section>
-
-      {/* Mobile / Tablet Slide-over History Drawer */}
-      {sidebarOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div
-            className="fixed inset-0 bg-black/40"
-            onClick={() => setSidebarOpen(false)}
-          />
-          <aside className="relative z-10 h-full w-[min(290px,84vw)] border-r border-[#E6E6E3] bg-white shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
-            {sidebarContent}
-          </aside>
-        </div>
-      )}
     </main>
   );
 }
