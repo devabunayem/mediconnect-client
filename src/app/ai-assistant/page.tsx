@@ -390,8 +390,8 @@ export default function AiAssistantPage() {
             onSend={sendMessage}
             onStop={handleStop}
             onReset={handleNewChat}
-            className="min-h-[540px] flex-1"
-            threadClassName="min-h-[320px] max-h-[60vh] flex-1"
+            className="h-[min(680px,calc(100vh-140px))] min-h-[500px]"
+            threadClassName="min-h-0 flex-1"
           />
         </div>
       </section>

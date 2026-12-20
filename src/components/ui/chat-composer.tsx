@@ -209,9 +209,25 @@ export function ChatComposer({
 
   useEffect(() => {
     const el = threadRef.current;
-    if (el && (messages.length > 0 || sending)) {
-      el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+    if (!el || (messages.length === 0 && !sending)) return;
+
+    const last = messages[messages.length - 1];
+    // When a new assistant reply arrives (without typing indicator), align the START
+    // of that reply to the top of the viewport so long answers are always read from line 1.
+    if (!sending && last?.role === "assistant") {
+      const frame = requestAnimationFrame(() => {
+        const node = el.querySelector<HTMLElement>(
+          `[data-msg-id="${CSS.escape(last.id)}"]`
+        );
+        if (node) {
+          const targetTop = Math.max(0, node.offsetTop - el.offsetTop - 12);
+          el.scrollTo({ top: targetTop, behavior: "smooth" });
+        }
+      });
+      return () => cancelAnimationFrame(frame);
     }
+
+    el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }, [messages, sending]);
 
   const before = text.slice(0, caret);
@@ -317,7 +333,7 @@ export function ChatComposer({
   const innerCard = (
     <div
       className={cn(
-        "relative flex h-full w-full flex-col bg-white p-3.5 sm:p-5 dark:bg-zinc-900",
+        "relative flex h-full min-h-0 w-full flex-col overflow-hidden bg-white p-3.5 sm:p-5 dark:bg-zinc-900",
         bare ? "rounded-[20px]" : "mc-bento-card",
         bare && className
       )}
@@ -363,7 +379,7 @@ export function ChatComposer({
         aria-live="polite"
         aria-label="Conversation"
         className={cn(
-          "mt-3 min-h-0 flex-1 space-y-4 overflow-y-auto px-1 py-1 [scrollbar-width:thin]",
+          "mt-3 min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain touch-pan-y px-1 py-1 [scrollbar-width:thin]",
           threadClassName
         )}
       >
@@ -373,6 +389,7 @@ export function ChatComposer({
           {messages.map((m) => (
             <motion.div
               key={m.id}
+              data-msg-id={m.id}
               initial={{ opacity: 0, y: 10, scale: 0.985 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ type: "spring", stiffness: 400, damping: 32 }}
@@ -847,7 +864,16 @@ export function ChatComposer({
 
   if (bare) return innerCard;
 
-  return <div className={cn("mc-bento-shell w-full", className)}>{innerCard}</div>;
+  return (
+    <div
+      className={cn(
+        "mc-bento-shell flex min-h-0 w-full flex-col overflow-hidden",
+        className
+      )}
+    >
+      {innerCard}
+    </div>
+  );
 }
 
 export default ChatComposer;
