@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar, Clock, FileText, Star, XCircle } from "lucide-react";
+import { Calendar, Clock, CreditCard, FileText, Star, XCircle } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -16,6 +16,7 @@ export default function PatientDashboardPage() {
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [fetching, setFetching] = useState(true);
   const [confirmCancelId, setConfirmCancelId] = useState<string | null>(null);
+  const [payingId, setPayingId] = useState<string | null>(null);
 
   const loadAppointments = useCallback(async () => {
     try {
@@ -41,6 +42,28 @@ export default function PatientDashboardPage() {
       }
     }
   }, [user, loading, router, loadAppointments]);
+
+  const handlePayNow = async (appointmentId: string) => {
+    setPayingId(appointmentId);
+    try {
+      const res = await apiFetch<{ success: boolean; url: string }>(
+        "/payments/create-checkout-session",
+        {
+          method: "POST",
+          body: JSON.stringify({ appointmentId }),
+        }
+      );
+      if (res.url) {
+        window.location.href = res.url;
+      } else {
+        toast.error("Could not start Stripe checkout session");
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Payment initiation failed");
+    } finally {
+      setPayingId(null);
+    }
+  };
 
   const handleCancel = async (id: string) => {
     try {
@@ -149,7 +172,21 @@ export default function PatientDashboardPage() {
                         )}
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {apt.status === "Pending" && apt.paymentStatus === "Unpaid" && (
+                          <button
+                            type="button"
+                            disabled={payingId === apt._id}
+                            onClick={() => handlePayNow(apt._id)}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-[#1256D8] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#0D46B8] disabled:opacity-60"
+                          >
+                            <CreditCard className="h-3.5 w-3.5" />
+                            {payingId === apt._id
+                              ? "Redirecting..."
+                              : `Pay Now ($${apt.consultationFee})`}
+                          </button>
+                        )}
+
                         {apt.status === "Pending" &&
                           (confirmCancelId === apt._id ? (
                             <div className="flex items-center gap-2">
