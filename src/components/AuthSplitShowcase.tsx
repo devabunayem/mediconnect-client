@@ -2,6 +2,8 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowLeft,
+  ArrowRight,
   CalendarCheck,
   Eye,
   EyeOff,
@@ -139,11 +141,11 @@ export function AuthSplitShowcase({
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           className="w-full"
         >
-          <h1 className="font-sans text-[30px] font-semibold tracking-[-0.03em] text-[#0D0D0D] sm:text-[34px]">
+          <h1 className="mc-auth-sheen font-sans text-[30px] font-semibold leading-tight tracking-[-0.035em] sm:text-[34px]">
             Welcome back
           </h1>
-          <p className="mt-1.5 text-sm text-[#5F605B]">
-            Sign in to access your Patient, Doctor/Clinic, or Admin workspace.
+          <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#5F605B]">
+            Sign in to your Patient, Doctor/Clinic, or Admin workspace.
           </p>
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
@@ -196,9 +198,12 @@ export function AuthSplitShowcase({
             <button
               type="submit"
               disabled={submitting}
-              className="mt-2 w-full rounded-full bg-[#1256D8] py-3 text-sm font-medium text-white transition hover:bg-[#0D46B8] disabled:opacity-60"
+              className="group mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1256D8] py-3 text-sm font-medium text-white transition hover:bg-[#0D46B8] disabled:opacity-60"
             >
-              {submitting ? "Signing in..." : "Sign in →"}
+              <span>{submitting ? "Signing in..." : "Sign in"}</span>
+              {!submitting && (
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              )}
             </button>
           </form>
 
@@ -224,11 +229,11 @@ export function AuthSplitShowcase({
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           className="w-full"
         >
-          <h1 className="font-sans text-[30px] font-semibold tracking-[-0.03em] text-[#0D0D0D] sm:text-[34px]">
+          <h1 className="mc-auth-sheen font-sans text-[30px] font-semibold leading-tight tracking-[-0.035em] sm:text-[34px]">
             Create your account
           </h1>
-          <p className="mt-1.5 text-sm text-[#5F605B]">
-            Book verified specialists, pay securely, and manage care in under a minute.
+          <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#5F605B]">
+            Book verified specialists, pay securely, and manage care in minutes.
           </p>
 
           <form onSubmit={handleRegister} className="mt-5 space-y-3.5">
@@ -386,9 +391,12 @@ export function AuthSplitShowcase({
             <button
               type="submit"
               disabled={submitting}
-              className="mt-1 w-full rounded-full bg-[#1256D8] py-3 text-sm font-medium text-white transition hover:bg-[#0D46B8] disabled:opacity-60"
+              className="group mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1256D8] py-3 text-sm font-medium text-white transition hover:bg-[#0D46B8] disabled:opacity-60"
             >
-              {submitting ? "Creating account..." : "Create account →"}
+              <span>{submitting ? "Creating account..." : "Create account"}</span>
+              {!submitting && (
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              )}
             </button>
           </form>
 
@@ -417,16 +425,21 @@ export function AuthSplitShowcase({
         <motion.div
           animate={{ x: isRegister ? "100%" : "0%" }}
           transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-y-0 left-0 flex w-1/2 items-center justify-center overflow-y-auto bg-[#FAF9F7] px-10 py-12 xl:px-16"
+          className="absolute inset-y-0 left-0 flex w-1/2 items-center justify-center overflow-y-auto bg-[#FAF9F7] px-8 py-10 xl:px-14"
         >
-          <div className="w-full max-w-[440px]">
+          <div className="w-full max-w-[468px]">
             <Link
               href="/"
-              className="mb-8 inline-flex items-center gap-2 text-xs font-medium text-[#5F605B] transition hover:text-[#1256D8]"
+              className="group mb-5 inline-flex items-center gap-1.5 rounded-full border border-[#E6E6E3] bg-white px-3.5 py-1.5 text-xs font-medium text-[#5F605B] transition hover:border-[#1256D8] hover:text-[#1256D8]"
             >
-              ← Back to MediConnect
+              <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
+              Back to MediConnect
             </Link>
-            {formContent}
+
+            {/* Signature Double-Border Bento Form Card */}
+            <div className="mc-bento-shell">
+              <div className="mc-bento-card p-7 xl:p-8">{formContent}</div>
+            </div>
           </div>
         </motion.div>
 
@@ -500,9 +513,10 @@ export function AuthSplitShowcase({
         <div className="relative z-10 mx-auto flex w-full max-w-[460px] flex-1 flex-col justify-center px-4">
           <Link
             href="/"
-            className="mb-5 inline-flex w-fit items-center gap-2 self-center text-xs font-medium text-white/85 transition hover:text-white"
+            className="group mb-5 inline-flex w-fit items-center gap-1.5 self-center rounded-full border border-white/25 bg-white/12 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition hover:bg-white/20"
           >
-            ← Back to MediConnect
+            <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
+            Back to MediConnect
           </Link>
           <div className="mb-5 text-center text-white">
             <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/15 backdrop-blur-md">
@@ -513,11 +527,47 @@ export function AuthSplitShowcase({
             </h2>
           </div>
 
-          <div className="rounded-[24px] bg-[#FAF9F7] p-6 text-[#0D0D0D] shadow-[0_30px_70px_-20px_rgba(8,44,111,0.55)] ring-1 ring-white/30">
-            {formContent}
+          <div className="mc-bento-shell">
+            <div className="mc-bento-card p-6 text-[#0D0D0D]">{formContent}</div>
           </div>
         </div>
       </div>
+
+      <style jsx global>{`
+        .mc-auth-sheen {
+          background-image: linear-gradient(
+            100deg,
+            #0b2f7a 0%,
+            #0b2f7a 18%,
+            #1256d8 36%,
+            #60a5fa 46%,
+            #1256d8 56%,
+            #0b2f7a 74%,
+            #0b2f7a 100%
+          );
+          background-repeat: repeat-x;
+          background-size: 200% 100%;
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          color: transparent;
+          animation: mc-auth-sweep 7.5s linear infinite;
+        }
+        @keyframes mc-auth-sweep {
+          0% {
+            background-position: 0% 50%;
+          }
+          100% {
+            background-position: -200% 50%;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .mc-auth-sheen {
+            background-position: 45% 50%;
+            animation: none;
+          }
+        }
+      `}</style>
     </main>
   );
 }
