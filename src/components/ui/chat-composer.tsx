@@ -10,7 +10,7 @@ import {
   FileText,
   Image as ImageIcon,
   Paperclip,
-  RotateCcw,
+  Plus,
   Smile,
   Square,
   X,
@@ -347,7 +347,7 @@ export function ChatComposer({
               title="New chat"
               className="inline-flex items-center gap-1 rounded-full border border-[#E6E6E3] bg-[#FAF9F7] px-2.5 py-1 text-[11px] font-medium text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
             >
-              <RotateCcw className="h-3 w-3" />
+              <Plus className="h-3 w-3" />
               <span className="hidden sm:inline">New chat</span>
             </button>
           )}
@@ -358,12 +358,13 @@ export function ChatComposer({
       {/* Conversation Thread */}
       <div
         ref={threadRef}
+        data-lenis-prevent
         role="log"
         aria-live="polite"
         aria-label="Conversation"
         className={cn(
-          "mt-3 flex-1 space-y-4 overflow-y-auto px-1 py-1 [scrollbar-width:thin]",
-          threadClassName || "min-h-[260px] max-h-[58vh]"
+          "mt-3 min-h-0 flex-1 space-y-4 overflow-y-auto px-1 py-1 [scrollbar-width:thin]",
+          threadClassName
         )}
       >
         {messages.length === 0 && !sending && emptyState}
@@ -425,6 +426,11 @@ export function ChatComposer({
                       >
                         {renderAssistantHeader?.(m)}
                         <p className="whitespace-pre-line break-words">{m.text}</p>
+                        {!m.stopped && (
+                          <p className="mt-2 border-t border-[#E6E6E3]/80 pt-1.5 text-[10.5px] leading-snug text-[#7A7B75] dark:border-zinc-700 dark:text-zinc-400">
+                            Note: Guidance only — consult a doctor before taking any medication.
+                          </p>
+                        )}
                       </div>
                     )}
                     {renderAssistantExtra?.(m)}

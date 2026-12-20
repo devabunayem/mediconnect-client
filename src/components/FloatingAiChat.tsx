@@ -233,7 +233,7 @@ export function FloatingAiChat() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
-            className="w-[min(395px,calc(100vw-24px))] shadow-[0_24px_60px_-20px_rgba(13,13,13,0.28)]"
+            className="h-[min(560px,calc(100vh-116px))] w-[min(395px,calc(100vw-24px))] shadow-[0_24px_60px_-20px_rgba(13,13,13,0.28)]"
           >
             <ChatComposer
               controlledMessages={messages}
@@ -241,6 +241,8 @@ export function FloatingAiChat() {
               mentions={mentions}
               title="MediConnect AI"
               placeholder="Ask in Bengali, Banglish, or English…"
+              className="h-full"
+              threadClassName="min-h-0 flex-1"
               emptyState={
                 <div className="flex h-full min-h-[200px] flex-col items-center justify-center px-3 py-6 text-center">
                   <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#1256D8] [&>svg]:h-6 [&>svg]:w-6">
@@ -297,7 +299,6 @@ export function FloatingAiChat() {
               onSend={sendMessage}
               onStop={handleStop}
               onReset={handleReset}
-              threadClassName="h-[min(320px,46vh)]"
               footerNote="Enter to send · Emergency: call 999"
             />
           </motion.div>
