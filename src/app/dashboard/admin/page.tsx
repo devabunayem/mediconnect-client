@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { CheckCircle2, ShieldAlert } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -146,7 +147,7 @@ export default function AdminDashboardPage() {
         title="Platform Overview"
         subtitle="Verification, users, revenue charts, and transactions."
       >
-        <div className="flex flex-wrap items-center justify-center gap-2">
+        <div className="flex max-w-full flex-nowrap items-center justify-center gap-1.5 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {(
             [
               { id: "overview", label: "Overview" },
@@ -154,20 +155,30 @@ export default function AdminDashboardPage() {
               { id: "users", label: `Users (${users.length})` },
               { id: "transactions", label: `Transactions (${transactions.length})` },
             ] as const
-          ).map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setTab(item.id)}
-              className={`rounded-full px-5 py-2 text-xs font-medium transition-all duration-200 ${
-                tab === item.id
-                  ? "bg-white text-[#0D0D0D] shadow-[0_6px_18px_rgba(13,13,13,0.14)]"
-                  : "border border-white/25 bg-white/15 text-white hover:bg-white/25"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
+          ).map((item) => {
+            const active = tab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setTab(item.id)}
+                className={`relative z-10 shrink-0 rounded-full px-4 py-2 text-xs font-medium transition-colors sm:px-5 ${
+                  active
+                    ? "text-[#0D0D0D]"
+                    : "border border-white/25 bg-white/15 text-white hover:bg-white/25"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="admin-tab-pill"
+                    transition={{ type: "spring", stiffness: 440, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-full bg-white shadow-[0_6px_18px_rgba(13,13,13,0.14)]"
+                  />
+                )}
+                {item.label}
+              </button>
+            );
+          })}
         </div>
       </PageBanner>
 
@@ -324,83 +335,118 @@ export default function AdminDashboardPage() {
             ))}
           </div>
         ) : tab === "users" ? (
-          <div key="users" className="mc-dash-panel mc-bento-card overflow-x-auto p-2">
-            <table className="w-full min-w-[600px] text-left text-xs">
-              <thead>
-                <tr className="border-b border-[#EFEFEB] font-mono text-[10px] uppercase tracking-wider text-[#939390]">
-                  <th className="px-4 py-3">Name</th>
-                  <th className="px-4 py-3">Email</th>
-                  <th className="px-4 py-3">Role</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#F4F4F1]">
-                {users.map((u) => (
-                  <tr key={u._id}>
-                    <td className="px-4 py-3 font-medium text-[#0D0D0D] dark:text-white">
+          <div key="users" className="mc-dash-panel space-y-2.5">
+            {/* Mobile / Tablet Card View (no horizontal scroll, no clipped role dropdown) */}
+            <div className="grid gap-2.5 md:hidden">
+              {users.map((u) => (
+                <div
+                  key={u._id}
+                  className="mc-bento-card flex items-center justify-between gap-3 p-4"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-[#0D0D0D] dark:text-white">
                       {u.name}
-                    </td>
-                    <td className="px-4 py-3 text-[#61625E]">{u.email}</td>
-                    <td className="px-4 py-3">
-                      <CustomSelect
-                        value={u.role}
-                        onChange={(v) =>
-                          handleRoleChange(
-                            u._id,
-                            v as "patient" | "operator" | "admin"
-                          )
-                        }
-                        ariaLabel={`Change role for ${u.name}`}
-                        size="sm"
-                        align="right"
-                        className="w-32"
-                        options={[
-                          { value: "patient", label: "Patient" },
-                          { value: "operator", label: "Operator" },
-                          { value: "admin", label: "Admin" },
-                        ]}
-                        triggerClassName="rounded-full bg-[#FAF9F7] px-3 py-1 font-medium"
-                      />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          <div key="transactions" className="mc-dash-panel mc-bento-card overflow-x-auto p-2">
-            {transactions.length === 0 ? (
-              <p className="p-10 text-center text-xs text-[#8D8E88]">
-                No Stripe transactions recorded yet.
-              </p>
-            ) : (
-              <table className="w-full min-w-[680px] text-left text-xs">
+                    </p>
+                    <p className="truncate text-xs text-[#61625E]">{u.email}</p>
+                  </div>
+                  <CustomSelect
+                    value={u.role}
+                    onChange={(v) =>
+                      handleRoleChange(
+                        u._id,
+                        v as "patient" | "operator" | "admin"
+                      )
+                    }
+                    ariaLabel={`Change role for ${u.name}`}
+                    size="sm"
+                    align="right"
+                    className="w-28 shrink-0"
+                    options={[
+                      { value: "patient", label: "Patient" },
+                      { value: "operator", label: "Operator" },
+                      { value: "admin", label: "Admin" },
+                    ]}
+                    triggerClassName="rounded-full bg-[#FAF9F7] px-3 py-1.5 font-medium"
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table View */}
+            <div className="mc-bento-card hidden p-2 md:block">
+              <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#EFEFEB] font-mono text-[10px] uppercase tracking-wider text-[#939390]">
-                    <th className="px-4 py-3">Transaction ID</th>
-                    <th className="px-4 py-3">Patient</th>
-                    <th className="px-4 py-3">Specialist</th>
-                    <th className="px-4 py-3">Amount</th>
-                    <th className="px-4 py-3">Status</th>
+                  <tr className="border-b border-[#EFEFEB] font-sans text-[11px] font-semibold text-[#8A8B85]">
+                    <th className="px-4 py-3">Name</th>
+                    <th className="px-4 py-3">Email</th>
+                    <th className="px-4 py-3">Role</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#F4F4F1]">
-                  {transactions.map((tx) => (
-                    <tr key={tx._id}>
-                      <td className="max-w-[200px] truncate px-4 py-3 font-mono text-[11px] text-[#61625E]">
-                        {tx.transactionId}
-                      </td>
+                  {users.map((u) => (
+                    <tr key={u._id}>
                       <td className="px-4 py-3 font-medium text-[#0D0D0D] dark:text-white">
-                        {tx.patientId?.name || "Patient"}
+                        {u.name}
                       </td>
-                      <td className="px-4 py-3 text-[#61625E]">
-                        {tx.doctorId?.name || "Specialist"}
-                      </td>
-                      <td className="px-4 py-3 font-semibold text-[#0D0D0D] dark:text-white">
-                        ${tx.amount}
-                      </td>
+                      <td className="px-4 py-3 text-[#61625E]">{u.email}</td>
                       <td className="px-4 py-3">
+                        <CustomSelect
+                          value={u.role}
+                          onChange={(v) =>
+                            handleRoleChange(
+                              u._id,
+                              v as "patient" | "operator" | "admin"
+                            )
+                          }
+                          ariaLabel={`Change role for ${u.name}`}
+                          size="sm"
+                          align="right"
+                          className="w-32"
+                          options={[
+                            { value: "patient", label: "Patient" },
+                            { value: "operator", label: "Operator" },
+                            { value: "admin", label: "Admin" },
+                          ]}
+                          triggerClassName="rounded-full bg-[#FAF9F7] px-3 py-1 font-medium"
+                        />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ) : (
+          <div key="transactions" className="mc-dash-panel">
+            {transactions.length === 0 ? (
+              <div className="mc-bento-card p-10 text-center text-xs text-[#8D8E88]">
+                No Stripe transactions recorded yet.
+              </div>
+            ) : (
+              <>
+                {/* Mobile / Tablet Card View */}
+                <div className="grid gap-2.5 md:hidden">
+                  {transactions.map((tx) => (
+                    <div key={tx._id} className="mc-bento-card space-y-2 p-4">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold text-[#0D0D0D] dark:text-white">
+                            {tx.patientId?.name || "Patient"}
+                          </p>
+                          <p className="truncate text-xs text-[#61625E]">
+                            {tx.doctorId?.name || "Specialist"}
+                          </p>
+                        </div>
+                        <span className="shrink-0 text-sm font-semibold text-[#0D0D0D] dark:text-white">
+                          ${tx.amount}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2 border-t border-[#EFEFEB] pt-2">
+                        <span className="truncate font-mono text-[10.5px] text-[#8A8B85]">
+                          {tx.transactionId}
+                        </span>
                         <span
-                          className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold ${
+                          className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold ${
                             tx.status === "Paid"
                               ? "bg-emerald-100 text-emerald-800"
                               : tx.status === "Failed"
@@ -410,11 +456,57 @@ export default function AdminDashboardPage() {
                         >
                           {tx.status}
                         </span>
-                      </td>
-                    </tr>
+                      </div>
+                    </div>
                   ))}
-                </tbody>
-              </table>
+                </div>
+
+                {/* Desktop Table View */}
+                <div className="mc-bento-card hidden overflow-x-auto p-2 md:block">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-[#EFEFEB] font-sans text-[11px] font-semibold text-[#8A8B85]">
+                        <th className="px-4 py-3">Transaction ID</th>
+                        <th className="px-4 py-3">Patient</th>
+                        <th className="px-4 py-3">Specialist</th>
+                        <th className="px-4 py-3">Amount</th>
+                        <th className="px-4 py-3">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#F4F4F1]">
+                      {transactions.map((tx) => (
+                        <tr key={tx._id}>
+                          <td className="max-w-[200px] truncate px-4 py-3 font-mono text-[11px] text-[#61625E]">
+                            {tx.transactionId}
+                          </td>
+                          <td className="px-4 py-3 font-medium text-[#0D0D0D] dark:text-white">
+                            {tx.patientId?.name || "Patient"}
+                          </td>
+                          <td className="px-4 py-3 text-[#61625E]">
+                            {tx.doctorId?.name || "Specialist"}
+                          </td>
+                          <td className="px-4 py-3 font-semibold text-[#0D0D0D] dark:text-white">
+                            ${tx.amount}
+                          </td>
+                          <td className="px-4 py-3">
+                            <span
+                              className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold ${
+                                tx.status === "Paid"
+                                  ? "bg-emerald-100 text-emerald-800"
+                                  : tx.status === "Failed"
+                                    ? "bg-rose-100 text-rose-700"
+                                    : "bg-amber-100 text-amber-800"
+                              }`}
+                            >
+                              {tx.status}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </div>
         )}

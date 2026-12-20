@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import {
   CalendarPlus,
   CheckCircle2,
@@ -216,27 +217,37 @@ export default function OperatorDashboardPage() {
         title={user.name}
         subtitle="Schedule, patient queue, and live revenue analytics."
       >
-        <div className="flex flex-wrap items-center justify-center gap-2">
+        <div className="flex max-w-full flex-nowrap items-center justify-center gap-1.5 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {(
             [
               { id: "analytics", label: "Analytics" },
               { id: "slots", label: `Schedule (${slots.length})` },
               { id: "queue", label: `Queue (${appointments.length})` },
             ] as const
-          ).map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setTab(item.id)}
-              className={`rounded-full px-5 py-2 text-xs font-medium transition-all duration-200 ${
-                tab === item.id
-                  ? "bg-white text-[#0D0D0D] shadow-[0_6px_18px_rgba(13,13,13,0.14)]"
-                  : "border border-white/25 bg-white/15 text-white hover:bg-white/25"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
+          ).map((item) => {
+            const active = tab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setTab(item.id)}
+                className={`relative z-10 shrink-0 rounded-full px-4 py-2 text-xs font-medium transition-colors sm:px-5 ${
+                  active
+                    ? "text-[#0D0D0D]"
+                    : "border border-white/25 bg-white/15 text-white hover:bg-white/25"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="operator-tab-pill"
+                    transition={{ type: "spring", stiffness: 440, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-full bg-white shadow-[0_6px_18px_rgba(13,13,13,0.14)]"
+                  />
+                )}
+                {item.label}
+              </button>
+            );
+          })}
         </div>
       </PageBanner>
 

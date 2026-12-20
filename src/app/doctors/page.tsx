@@ -182,7 +182,8 @@ function DoctorsCatalogContent() {
         {/* Unified Multi-Filter Command Bar (White Surface Only) */}
         <div className="mb-10 rounded-[26px] border border-[#E6E6E3] bg-white p-4 shadow-[0_12px_36px_rgba(13,13,13,0.05)] sm:p-5 dark:border-slate-800 dark:bg-[#11141B]">
           {/* Primary Segmented Search & Inline Multi-Select Controls */}
-          <div className="flex flex-col gap-2 rounded-[20px] border border-[#EAEAE5] bg-[#FAF9F7] p-2 lg:flex-row lg:items-center lg:gap-0 dark:border-slate-800 dark:bg-slate-900/70">
+          {/* Unified Minimal Search Bar: 1-row on mobile/tablet, full inline on lg+ */}
+          <div className="flex items-center gap-2 rounded-[20px] border border-[#EAEAE5] bg-[#FAF9F7] p-1.5 sm:p-2 lg:gap-0 dark:border-slate-800 dark:bg-slate-900/70">
             {/* Keyword Search */}
             <div className="flex min-w-0 flex-1 items-center gap-2.5 px-3 py-2">
               <Search className="h-4 w-4 shrink-0 text-[#1256D8]" />
@@ -193,7 +194,7 @@ function DoctorsCatalogContent() {
                   setPage(1);
                   setSearch(e.target.value);
                 }}
-                placeholder="Search doctor, specialty, clinic, or degree..."
+                placeholder="Search doctor, specialty, clinic..."
                 className="w-full min-w-0 bg-transparent text-[13.5px] font-medium text-[#0D0D0D] placeholder:font-normal placeholder:text-[#8D8E88] outline-none dark:text-white"
               />
               {search && (
@@ -211,10 +212,9 @@ function DoctorsCatalogContent() {
               )}
             </div>
 
+            {/* Desktop Inline City */}
             <span className="hidden h-6 w-px bg-[#E2E2DD] lg:block dark:bg-slate-700" />
-
-            {/* City / Location Input with Datalist */}
-            <div className="flex items-center gap-2 px-3 py-2 lg:w-[165px]">
+            <div className="hidden items-center gap-2 px-3 py-2 lg:flex lg:w-[155px]">
               <MapPin className="h-3.5 w-3.5 shrink-0 text-[#7A7B76]" />
               <input
                 type="text"
@@ -235,10 +235,9 @@ function DoctorsCatalogContent() {
               </datalist>
             </div>
 
+            {/* Desktop Inline Mode */}
             <span className="hidden h-6 w-px bg-[#E2E2DD] lg:block dark:bg-slate-700" />
-
-            {/* Consultation Mode */}
-            <div className="flex items-center gap-2 px-3 py-1.5 lg:w-[178px]">
+            <div className="hidden items-center gap-2 px-3 py-1.5 lg:flex lg:w-[168px]">
               <Video className="h-3.5 w-3.5 shrink-0 text-[#7A7B76]" />
               <CustomSelect
                 value={mode}
@@ -258,10 +257,9 @@ function DoctorsCatalogContent() {
               />
             </div>
 
+            {/* Desktop Inline Sort */}
             <span className="hidden h-6 w-px bg-[#E2E2DD] lg:block dark:bg-slate-700" />
-
-            {/* Sort */}
-            <div className="flex items-center gap-2 px-3 py-1.5 lg:w-[186px]">
+            <div className="hidden items-center gap-2 px-3 py-1.5 lg:flex lg:w-[178px]">
               <span className="shrink-0 font-sans text-[11px] font-medium text-[#8A8B85]">
                 Sort
               </span>
@@ -285,19 +283,19 @@ function DoctorsCatalogContent() {
               />
             </div>
 
-            {/* More Filters Trigger */}
-            <div className="flex items-center pl-1 lg:pl-2">
+            {/* Compact Filters Button */}
+            <div className="flex shrink-0 items-center lg:pl-2">
               <button
                 type="button"
                 onClick={() => setShowMoreFilters((prev) => !prev)}
-                className={`inline-flex w-full items-center justify-center gap-2 rounded-[14px] px-4 py-2.5 text-xs font-medium transition lg:w-auto ${
+                className={`inline-flex items-center justify-center gap-1.5 rounded-[14px] px-3.5 py-2.5 text-xs font-medium transition sm:px-4 ${
                   showMoreFilters || advancedFilterCount > 0
                     ? "bg-[#1256D8] text-white shadow-[0_4px_14px_rgba(18,86,216,0.24)]"
                     : "bg-[#0D0D0D] text-white hover:bg-[#1256D8] dark:bg-white dark:text-[#0D0D0D]"
                 }`}
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" />
-                <span>More Filters</span>
+                <span className="hidden sm:inline">Filters</span>
                 {advancedFilterCount > 0 && (
                   <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-semibold text-[#1256D8]">
                     {advancedFilterCount}
@@ -307,7 +305,7 @@ function DoctorsCatalogContent() {
             </div>
           </div>
 
-          {/* Expandable Fee, Rating & Experience Multi-Filter Row */}
+          {/* Expandable Multi-Filter Drawer (includes City/Mode/Sort on mobile/tablet!) */}
           <AnimatePresence initial={false}>
             {showMoreFilters && (
               <motion.div
@@ -318,7 +316,70 @@ function DoctorsCatalogContent() {
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 className="overflow-hidden"
               >
-                <div className="mt-3 grid gap-4 rounded-[18px] border border-[#EAEAE5] bg-[#FAF9F7] p-4 sm:grid-cols-2 lg:grid-cols-3 dark:border-slate-800 dark:bg-slate-900/50">
+                <div className="mt-3 space-y-4 rounded-[18px] border border-[#EAEAE5] bg-[#FAF9F7] p-4 dark:border-slate-800 dark:bg-slate-900/50">
+                  {/* Mobile/Tablet Quick Controls (hidden on lg+) */}
+                  <div className="grid gap-3 border-b border-[#EAEAE5] pb-4 sm:grid-cols-3 lg:hidden dark:border-slate-800">
+                    <div>
+                      <span className="mb-1.5 block font-sans text-[11px] font-medium text-[#61625E]">
+                        City
+                      </span>
+                      <div className="flex items-center gap-2 rounded-xl border border-[#E6E6E3] bg-white px-3 py-2">
+                        <MapPin className="h-3.5 w-3.5 shrink-0 text-[#7A7B76]" />
+                        <input
+                          type="text"
+                          list="mc-city-list"
+                          value={location}
+                          onChange={(e) => {
+                            setPage(1);
+                            setLocation(e.target.value);
+                          }}
+                          placeholder="All Cities"
+                          className="w-full min-w-0 bg-transparent text-xs font-medium text-[#0D0D0D] outline-none"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <span className="mb-1.5 block font-sans text-[11px] font-medium text-[#61625E]">
+                        Consultation Mode
+                      </span>
+                      <CustomSelect
+                        value={mode}
+                        onChange={(val) => {
+                          setPage(1);
+                          setMode(val);
+                        }}
+                        ariaLabel="Consultation mode"
+                        size="sm"
+                        options={[
+                          { value: "", label: "All Modes" },
+                          { value: "Online", label: "Online Video" },
+                          { value: "In-Person", label: "In-Person Visit" },
+                        ]}
+                      />
+                    </div>
+                    <div>
+                      <span className="mb-1.5 block font-sans text-[11px] font-medium text-[#61625E]">
+                        Sort By
+                      </span>
+                      <CustomSelect
+                        value={sort}
+                        onChange={(val) => {
+                          setPage(1);
+                          setSort(val);
+                        }}
+                        ariaLabel="Sort specialists"
+                        size="sm"
+                        options={[
+                          { value: "rating", label: "Top Rated" },
+                          { value: "experience", label: "Most Experienced" },
+                          { value: "fee_asc", label: "Fee: Low to High" },
+                          { value: "fee_desc", label: "Fee: High to Low" },
+                        ]}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {/* Fee Range + Presets */}
               <div>
                 <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#939390]">
@@ -434,24 +495,22 @@ function DoctorsCatalogContent() {
                   })}
                 </div>
               </div>
-            </div>
+                  </div>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
 
-          {/* Multi-Select Specialty Chips + Live Count & Clear Bar */}
-          <div className="mt-4 flex flex-col gap-3 border-t border-[#EFEFEB] pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="mr-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#939390]">
-                SPECIALTIES:
-              </span>
+          {/* Single-Line Scrollable Specialty Chips + Live Count */}
+          <div className="mt-3.5 flex items-center justify-between gap-3 border-t border-[#EFEFEB] pt-3.5 dark:border-slate-800">
+            <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <button
                 type="button"
                 onClick={() => {
                   setPage(1);
                   setSelectedDepartments([]);
                 }}
-                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                   selectedDepartments.length === 0
                     ? "border-[#0D0D0D] bg-[#0D0D0D] text-white dark:border-white dark:bg-white dark:text-[#0D0D0D]"
                     : "border-[#E6E6E3] bg-[#F7F7F5] text-[#61625E] hover:border-[#1256D8] hover:text-[#1256D8]"
@@ -467,7 +526,7 @@ function DoctorsCatalogContent() {
                     key={dept._id}
                     type="button"
                     onClick={() => toggleDepartment(dept.name)}
-                    className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                    className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                       isActive
                         ? "border-[#1256D8] bg-[#1256D8] text-white shadow-[0_4px_12px_rgba(18,86,216,0.2)]"
                         : "border-[#E6E6E3] bg-white text-[#4A4B47] hover:border-[#1256D8]/60 hover:text-[#1256D8] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
@@ -479,8 +538,8 @@ function DoctorsCatalogContent() {
               })}
             </div>
 
-            <div className="flex shrink-0 items-center gap-3">
-              <span className="font-mono text-[11px] font-medium text-[#7A7B76]">
+            <div className="hidden shrink-0 items-center gap-3 sm:flex">
+              <span className="font-sans text-xs font-medium text-[#7A7B76]">
                 {loading
                   ? "Searching..."
                   : `${totalCount} verified specialist${totalCount === 1 ? "" : "s"}`}
