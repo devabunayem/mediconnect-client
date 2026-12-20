@@ -1,23 +1,52 @@
 <div align="center">
 
-<img src="./public/images/mediconnect-mark.svg" alt="MediConnect Logo" width="72" height="72" />
+<img src="./public/images/mediconnect-mark.svg" alt="MediConnect Logo" width="68" height="68" />
 
-# MediConnect
+<br />
 
-**Next-generation telehealth & specialist care booking platform**
+<a href="https://github.com/devabunayem/mediconnect-client">
+  <img src="https://readme-typing-svg.demolab.com?font=Geist&weight=800&size=32&pause=1400&color=1256D8&center=true&vCenter=true&width=760&height=52&lines=MEDICONNECT+TELEHEALTH+%26+CARE+SAAS;VERIFIED+SPECIALIST+BOOKING+%2B+AI" alt="MediConnect Telehealth & Care SaaS" />
+</a>
 
-*Connect with verified doctors and accredited clinics, prevent double-bookings in real time, chat with a live MongoDB-grounded AI assistant in Bengali, Banglish, or English, and pay securely via Stripe.*
+**A role-based telehealth and specialist booking platform built with Next.js 16,<br />Express 5, MongoDB Atlas, Google OAuth, Groq RAG AI, and Stripe Checkout.**
+
+<br />
 
 <p>
-  <img src="https://img.shields.io/badge/Next.js-16-0D0D0D?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
-  <img src="https://img.shields.io/badge/React-19-1256D8?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
-  <img src="https://img.shields.io/badge/Framer_Motion-Animated-0D0D0D?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion" />
-  <img src="https://img.shields.io/badge/Stripe-Checkout-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Stripe" />
+  <a href="https://mediconnect-client.vercel.app">
+    <img src="https://img.shields.io/badge/LIVE_SITE-MEDICONNECT--CLIENT-1256D8?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Site" />
+  </a>
+  <a href="https://github.com/devabunayem/mediconnect-server">
+    <img src="https://img.shields.io/badge/LIVE_API-MEDICONNECT--SERVER-0D0D0D?style=for-the-badge&logo=express&logoColor=white" alt="Live API" />
+  </a>
+</p>
+<p>
+  <a href="https://github.com/devabunayem/mediconnect-client">
+    <img src="https://img.shields.io/badge/CLIENT_REPO-GITHUB-1256D8?style=for-the-badge&logo=github&logoColor=white" alt="Client Repo" />
+  </a>
+  <a href="https://github.com/devabunayem/mediconnect-server">
+    <img src="https://img.shields.io/badge/SERVER_REPO-GITHUB-0B2F7A?style=for-the-badge&logo=github&logoColor=white" alt="Server Repo" />
+  </a>
 </p>
 
-**[Live Client](https://mediconnect-client.vercel.app)** · **[Server Repository](https://github.com/devabunayem/mediconnect-server)** · **[Report Issue](https://github.com/devabunayem/mediconnect-client/issues)**
+<br />
+
+<p>
+  <img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,mongodb,express,nodejs,vercel&theme=dark" alt="Tech Stack Icons" />
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/JWT_%26_RBAC-3_Roles-0D0D0D?style=flat-square&logo=jsonwebtokens&logoColor=white" alt="JWT & RBAC" />
+  <img src="https://img.shields.io/badge/Google_OAuth-2.0_Sign--In-4285F4?style=flat-square&logo=google&logoColor=white" alt="Google OAuth" />
+  <img src="https://img.shields.io/badge/Stripe-Checkout_%26_PDF-635BFF?style=flat-square&logo=stripe&logoColor=white" alt="Stripe" />
+  <img src="https://img.shields.io/badge/Groq_LLM-RAG_AI_Chat-F55036?style=flat-square" alt="Groq AI" />
+</p>
+<p>
+  <img src="https://img.shields.io/badge/Motion-Framer_Motion-1256D8?style=flat-square&logo=framer&logoColor=white" alt="Framer Motion" />
+  <img src="https://img.shields.io/badge/Scroll-Lenis_Smooth-0D0D0D?style=flat-square" alt="Lenis" />
+  <img src="https://img.shields.io/badge/Charts-Recharts-10B981?style=flat-square" alt="Recharts" />
+  <img src="https://img.shields.io/badge/Lucide-Icons-0D0D0D?style=flat-square&logo=lucide&logoColor=white" alt="Lucide Icons" />
+</p>
 
 </div>
 
