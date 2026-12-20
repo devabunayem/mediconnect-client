@@ -80,19 +80,10 @@ export function WorkflowShowcase() {
       className="mx-auto w-full max-w-[1160px] px-4 py-14 sm:px-6 lg:px-8"
     >
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#939390]">
-            SEAMLESS WORKFLOW
-          </span>
-          <h2 className="mt-2 text-3xl font-normal tracking-[-0.04em] text-[#0D0D0D] sm:text-[42px] sm:leading-[1.08] dark:text-white">
-            From symptom to care,{" "}
-            <span className="text-[#8D8E88]">in four clear steps</span>
-          </h2>
-        </div>
-
-        <span className="mc-mini-pill self-start font-mono text-[11px] sm:self-auto">
-          {current.step} / 04
-        </span>
+        <h2 className="text-3xl font-normal tracking-[-0.04em] text-[#0D0D0D] sm:text-[42px] sm:leading-[1.08] dark:text-white">
+          From symptom to care,{" "}
+          <span className="text-[#8D8E88]">in four clear steps</span>
+        </h2>
       </div>
 
       <div
