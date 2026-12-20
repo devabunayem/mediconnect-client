@@ -601,14 +601,16 @@ export default function App() {
             </Link>
           </div>
           <form className="hero-search" onSubmit={handleHeroSearch}>
-            <Icon name="search" size={16} />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Specialty, doctor, or symptom..."
-              aria-label="Search specialty or doctor"
-            />
+            <div className="hero-search-main">
+              <Icon name="search" size={16} />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Specialty, doctor, or symptom..."
+                aria-label="Search specialty or doctor"
+              />
+            </div>
             <span className="hero-search-sep" aria-hidden="true" />
             <input
               type="text"
