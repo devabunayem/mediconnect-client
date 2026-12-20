@@ -88,8 +88,8 @@ export function Footer() {
             </Link>
 
             <p className="mt-4 max-w-sm text-[13.5px] leading-relaxed text-[#61625E] dark:text-slate-400">
-              Dhaka-based telehealth and specialist care platform connecting
-              patients with BMDC-verified doctors and partner diagnostic clinics.
+              Trusted telehealth and specialist care platform connecting
+              patients with verified doctors and accredited clinics nationwide.
             </p>
 
             {/* Realistic Contact Details */}
