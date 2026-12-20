@@ -10,6 +10,7 @@ interface AuthContextValue {
   token: string | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<AuthUser>;
+  googleLogin: (credential: string) => Promise<AuthUser>;
   register: (payload: Record<string, unknown>) => Promise<AuthUser>;
   logout: () => void;
   refreshUser: () => Promise<void>;
@@ -65,6 +66,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return res.user;
   };
 
+  const googleLogin = async (credential: string): Promise<AuthUser> => {
+    const res = await apiFetch<{ success: boolean; token: string; user: AuthUser }>(
+      "/auth/google",
+      {
+        method: "POST",
+        body: JSON.stringify({ credential }),
+      }
+    );
+    localStorage.setItem(TOKEN_STORAGE_KEY, res.token);
+    setToken(res.token);
+    setUser(res.user);
+    toast.success(`Welcome, ${res.user.name}`);
+    return res.user;
+  };
+
   const register = async (payload: Record<string, unknown>): Promise<AuthUser> => {
     const res = await apiFetch<{ success: boolean; token: string; user: AuthUser }>(
       "/auth/register",
@@ -89,7 +105,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, token, loading, login, register, logout, refreshUser }}
+      value={{ user, token, loading, login, googleLogin, register, logout, refreshUser }}
     >
       {children}
     </AuthContext.Provider>

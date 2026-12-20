@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { CobaltField } from "@/components/CobaltField";
+import { GoogleSignInButton } from "@/components/GoogleSignInButton";
 import { MediConnectWhiteLogo, SiteHeader } from "@/components/SiteHeader";
 import { useAuth } from "@/context/AuthContext";
 
@@ -111,6 +112,8 @@ export default function LoginPage() {
               {submitting ? "Signing in..." : "Sign In →"}
             </button>
           </form>
+
+          <GoogleSignInButton text="signin_with" />
 
           <p className="mt-6 border-t border-[#EFEFEB] pt-5 text-center text-xs text-[#61625E]">
             Don&apos;t have an account?{" "}
