@@ -169,6 +169,17 @@ function DoctorDetailContent() {
         const initialDate = firstOpenSlot?.date || nowIso;
 
         setDoctor(res.doctor);
+        // Track recently viewed doctors for the Patient Dashboard
+        try {
+          const key = "mediconnect_recently_viewed_v1";
+          const raw = localStorage.getItem(key);
+          const prev = raw ? (JSON.parse(raw) as string[]) : [];
+          const next = [
+            res.doctor._id,
+            ...prev.filter((id) => id !== res.doctor._id),
+          ].slice(0, 8);
+          localStorage.setItem(key, JSON.stringify(next));
+        } catch {}
         setSlots(fetchedSlots);
         setTodayISO(nowIso);
         setSelectedDate(initialDate);
