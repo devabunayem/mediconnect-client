@@ -71,4 +71,9 @@ export interface Appointment {
   attendanceMarked: boolean;
   prescription?: string;
   consultationNotesUrl?: string;
+  patientFeedback?: {
+    rating: number;
+    comment?: string;
+    submittedAt?: string;
+  };
 }
