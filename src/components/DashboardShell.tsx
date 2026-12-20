@@ -1,7 +1,17 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { LogOut, Menu, Search, User as UserIcon, X } from "lucide-react";
+import {
+  ArrowLeft,
+  Home,
+  LogOut,
+  Menu,
+  Search,
+  Sparkles,
+  Stethoscope,
+  User as UserIcon,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -30,10 +40,17 @@ export interface DashboardShellProps {
   searchValue?: string;
   onSearchChange?: (value: string) => void;
   searchPlaceholder?: string;
-  /** Optional right-side header action buttons (e.g. Browse Doctors, Ask AI). */
+  /** Optional right-side header action buttons. */
   headerActions?: ReactNode;
   children: ReactNode;
 }
+
+const SITE_QUICK_LINKS = [
+  { href: "/", label: "Home", icon: Home },
+  { href: "/doctors", label: "Find Doctors", icon: Stethoscope },
+  { href: "/ai-assistant", label: "AI Assistant", icon: Sparkles },
+  { href: "/profile", label: "My Profile", icon: UserIcon },
+];
 
 export function DashboardShell({
   roleLabel,
@@ -68,7 +85,7 @@ export function DashboardShell({
 
   const renderSidebarBody = (scope: "desktop" | "mobile") => (
     <div className="flex h-full flex-col">
-      {/* Brand Header (mobile drawer only) */}
+      {/* Drawer Brand Header */}
       {scope === "mobile" && (
         <div className="flex items-center justify-between border-b border-[#EFEFEB] px-4 py-3.5 dark:border-slate-800">
           <Link
@@ -94,58 +111,86 @@ export function DashboardShell({
         </div>
       )}
 
-      {/* Navigation */}
-      <nav aria-label="Dashboard navigation" className="flex-1 space-y-1 p-3">
-        {navItems.map((item) => {
-          const active = item.id === activeTab;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => {
-                onTabChange(item.id);
-                setDrawerOpen(false);
-              }}
-              className={cn(
-                "relative z-10 flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left text-[13px] font-medium transition-colors",
-                active
-                  ? "text-[#1256D8] dark:text-white"
-                  : "text-[#4A4B47] hover:bg-[#FAF9F7] hover:text-[#0D0D0D] dark:text-slate-300 dark:hover:bg-slate-800/70"
-              )}
-            >
-              {active && (
-                <motion.span
-                  layoutId={`dash-nav-pill-${scope}`}
-                  transition={{ type: "spring", stiffness: 440, damping: 32 }}
-                  className="absolute inset-0 -z-10 rounded-xl bg-[#EDF2FC] dark:bg-blue-950/60"
-                />
-              )}
-              <span className="flex min-w-0 items-center gap-2.5">
-                <span
-                  className={cn(
-                    "shrink-0 [&>svg]:h-4 [&>svg]:w-4",
-                    active ? "text-[#1256D8]" : "text-[#7A7B75]"
-                  )}
-                >
-                  {item.icon}
+      {/* Workspace Tabs */}
+      <nav aria-label="Dashboard sections" className="flex-1 overflow-y-auto p-3">
+        <p className="px-3 pb-1.5 text-[11px] font-medium text-[#8A8B85]">
+          Workspace
+        </p>
+        <div className="space-y-1">
+          {navItems.map((item) => {
+            const active = item.id === activeTab;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  onTabChange(item.id);
+                  setDrawerOpen(false);
+                }}
+                className={cn(
+                  "relative z-10 flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left text-[13px] font-medium transition-colors",
+                  active
+                    ? "text-[#1256D8] dark:text-white"
+                    : "text-[#4A4B47] hover:bg-[#FAF9F7] hover:text-[#0D0D0D] dark:text-slate-300 dark:hover:bg-slate-800/70"
+                )}
+              >
+                {active && (
+                  <motion.span
+                    layoutId={`dash-nav-pill-${scope}`}
+                    transition={{ type: "spring", stiffness: 440, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-xl bg-[#EDF2FC] dark:bg-blue-950/60"
+                  />
+                )}
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <span
+                    className={cn(
+                      "shrink-0 [&>svg]:h-4 [&>svg]:w-4",
+                      active ? "text-[#1256D8]" : "text-[#7A7B75]"
+                    )}
+                  >
+                    {item.icon}
+                  </span>
+                  <span className="truncate">{item.label}</span>
                 </span>
-                <span className="truncate">{item.label}</span>
-              </span>
-              {item.badge !== undefined && item.badge !== 0 && (
-                <span
-                  className={cn(
-                    "shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold tabular-nums",
-                    active
-                      ? "bg-[#1256D8] text-white"
-                      : "bg-[#F3F3F0] text-[#5F605B] dark:bg-slate-800 dark:text-slate-300"
-                  )}
+                {item.badge !== undefined && item.badge !== 0 && (
+                  <span
+                    className={cn(
+                      "shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold tabular-nums",
+                      active
+                        ? "bg-[#1256D8] text-white"
+                        : "bg-[#F3F3F0] text-[#5F605B] dark:bg-slate-800 dark:text-slate-300"
+                    )}
+                  >
+                    {item.badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Direct Site Navigation (Home, Doctors, AI, Profile) */}
+        <div className="mt-5 border-t border-[#EFEFEB] pt-4 dark:border-slate-800">
+          <p className="px-3 pb-1.5 text-[11px] font-medium text-[#8A8B85]">
+            Navigate Site
+          </p>
+          <div className="space-y-0.5">
+            {SITE_QUICK_LINKS.map((link) => {
+              const Icon = link.icon;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setDrawerOpen(false)}
+                  className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-[#4A4B47] transition hover:bg-[#FAF9F7] hover:text-[#1256D8] dark:text-slate-300 dark:hover:bg-slate-800/70"
                 >
-                  {item.badge}
-                </span>
-              )}
-            </button>
-          );
-        })}
+                  <Icon className="h-4 w-4 shrink-0 text-[#7A7B75]" />
+                  <span>{link.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
       </nav>
 
       {/* Bottom User Card */}
@@ -173,43 +218,33 @@ export function DashboardShell({
           </div>
         </div>
 
-        <div className="mt-2 grid grid-cols-2 gap-1.5">
-          <Link
-            href="/profile"
-            onClick={() => setDrawerOpen(false)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E6E6E3] bg-white px-2.5 py-2 text-[11.5px] font-medium text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-          >
-            <UserIcon className="h-3.5 w-3.5" />
-            Profile
-          </Link>
-          <button
-            type="button"
-            onClick={() => {
-              setDrawerOpen(false);
-              onLogout();
-            }}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E6E6E3] bg-white px-2.5 py-2 text-[11.5px] font-medium text-rose-600 transition hover:border-rose-200 hover:bg-rose-50 dark:border-slate-700 dark:bg-slate-900"
-          >
-            <LogOut className="h-3.5 w-3.5" />
-            Log out
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setDrawerOpen(false);
+            onLogout();
+          }}
+          className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#E6E6E3] bg-white px-2.5 py-2 text-[11.5px] font-medium text-rose-600 transition hover:border-rose-200 hover:bg-rose-50 dark:border-slate-700 dark:bg-slate-900"
+        >
+          <LogOut className="h-3.5 w-3.5" />
+          Log out
+        </button>
       </div>
     </div>
   );
 
   return (
     <div className="flex min-h-screen flex-1 flex-col bg-[#FAF9F7] dark:bg-[#0B0D12]">
-      {/* Compact Signature Cobalt Top Strip */}
+      {/* Compact Signature Cobalt Top Navigation Strip */}
       <header className="relative isolate overflow-hidden bg-[#1256D8] text-white">
         <CobaltField className="pointer-events-none absolute inset-0 z-0 h-full w-full" />
-        <div className="relative z-10 mx-auto max-w-[1360px] px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-3">
-            {/* Left: Mobile menu + Brand + Title */}
-            <div className="flex min-w-0 items-center gap-3">
+        <div className="relative z-10 mx-auto max-w-[1360px] px-4 py-3.5 sm:px-6 sm:py-4 lg:px-8">
+          <div className="flex items-center justify-between gap-2.5">
+            {/* Left: Mobile drawer trigger + Logo + Title */}
+            <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
-                aria-label="Open dashboard menu"
+                aria-label="Open menu"
                 onClick={() => setDrawerOpen(true)}
                 className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/25 bg-white/15 text-white backdrop-blur-md transition hover:bg-white/25 lg:hidden"
               >
@@ -218,17 +253,20 @@ export function DashboardShell({
 
               <Link
                 href="/"
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/20 bg-white/15 backdrop-blur-md transition hover:bg-white/25 [&>svg]:h-5 [&>svg]:w-5"
-                aria-label="Back to MediConnect home"
+                className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/20 bg-white/15 px-2.5 py-1.5 backdrop-blur-md transition hover:bg-white/25 [&>svg]:h-5 [&>svg]:w-5"
+                title="Back to Home"
               >
                 <MediConnectWhiteLogo />
+                <span className="hidden text-xs font-semibold text-white sm:inline">
+                  MediConnect
+                </span>
               </Link>
 
               <div className="min-w-0">
-                <p className="truncate text-[11px] font-medium text-white/75">
+                <p className="truncate text-[10.5px] font-medium text-white/75">
                   {roleLabel}
                 </p>
-                <h1 className="truncate font-sans text-base font-semibold tracking-[-0.02em] text-white sm:text-lg">
+                <h1 className="truncate font-sans text-sm font-semibold tracking-[-0.02em] text-white sm:text-base">
                   {title}
                 </h1>
               </div>
@@ -258,17 +296,29 @@ export function DashboardShell({
               </div>
             )}
 
-            {/* Right: Quick Actions */}
-            {headerActions && (
-              <div className="flex shrink-0 items-center gap-2">
-                {headerActions}
-              </div>
-            )}
+            {/* Right: Back Home / Profile + Custom Actions */}
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <Link
+                href="/"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 text-xs font-medium text-white backdrop-blur-md transition hover:bg-white/25"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Home</span>
+              </Link>
+              <Link
+                href="/profile"
+                className="hidden h-9 items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 text-xs font-medium text-white backdrop-blur-md transition hover:bg-white/25 sm:inline-flex"
+              >
+                <UserIcon className="h-3.5 w-3.5" />
+                <span>Profile</span>
+              </Link>
+              {headerActions}
+            </div>
           </div>
 
           {/* Mobile Search Row */}
           {onSearchChange && (
-            <div className="mt-3 flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-2 backdrop-blur-md md:hidden">
+            <div className="mt-2.5 flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-2 backdrop-blur-md md:hidden">
               <Search className="h-3.5 w-3.5 shrink-0 text-white/80" />
               <input
                 type="text"
@@ -298,11 +348,45 @@ export function DashboardShell({
         </div>
       </header>
 
-      {/* Main Double-Border Workspace: Left Sidebar + Right Control Panel */}
+      {/* Mobile & Tablet Inline Quick-Tab Bar (1-tap switching, zero hunting!) */}
+      <div className="sticky top-0 z-30 border-b border-[#E6E6E3] bg-white/95 backdrop-blur-md lg:hidden dark:border-slate-800 dark:bg-slate-900/95">
+        <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {navItems.map((item) => {
+            const active = item.id === activeTab;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onTabChange(item.id)}
+                className={cn(
+                  "relative z-10 inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
+                  active
+                    ? "text-white"
+                    : "border border-[#E6E6E3] bg-[#FAF9F7] text-[#4A4B47] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                )}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="dash-mobile-tab-pill"
+                    transition={{ type: "spring", stiffness: 440, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-full bg-[#1256D8]"
+                  />
+                )}
+                <span className="shrink-0 [&>svg]:h-3.5 [&>svg]:w-3.5">
+                  {item.icon}
+                </span>
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Main Double-Border Workspace: Left Sidebar (lg+) + Right Control Panel */}
       <div className="mx-auto flex w-full max-w-[1360px] flex-1 px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
         <div className="mc-bento-shell flex w-full flex-1 gap-2">
           {/* Desktop Fixed Left Sidebar */}
-          <aside className="mc-bento-card hidden w-[248px] shrink-0 overflow-hidden lg:flex lg:flex-col">
+          <aside className="mc-bento-card hidden w-[252px] shrink-0 overflow-hidden lg:flex lg:flex-col">
             <div className="sticky top-4 flex h-full flex-col">
               {renderSidebarBody("desktop")}
             </div>
@@ -325,28 +409,40 @@ export function DashboardShell({
         </div>
       </div>
 
-      {/* Portaled Mobile Slide-Over Drawer */}
-      {drawerOpen &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-[9999] flex lg:hidden"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Dashboard navigation"
-          >
+      {/* Portaled Mobile Slide-Over Drawer (left side, full site + dashboard nav) */}
+      <AnimatePresence>
+        {drawerOpen &&
+          typeof document !== "undefined" &&
+          createPortal(
             <div
-              className="fixed inset-0 bg-[#080F20]/45 backdrop-blur-xs"
-              onClick={() => setDrawerOpen(false)}
-            />
-            <aside className="relative z-10 h-full w-[min(290px,84vw)] bg-[#F3F3F0] p-2 shadow-2xl dark:bg-slate-950">
-              <div className="mc-bento-card h-full overflow-hidden">
-                {renderSidebarBody("mobile")}
-              </div>
-            </aside>
-          </div>,
-          document.body
-        )}
+              className="fixed inset-0 z-[9999] flex lg:hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Dashboard navigation"
+            >
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="fixed inset-0 bg-[#080F20]/45 backdrop-blur-xs"
+                onClick={() => setDrawerOpen(false)}
+              />
+              <motion.aside
+                initial={{ x: "-100%" }}
+                animate={{ x: 0 }}
+                exit={{ x: "-100%" }}
+                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                className="relative z-10 h-full w-[min(296px,84vw)] bg-[#F3F3F0] p-2 shadow-2xl dark:bg-slate-950"
+              >
+                <div className="mc-bento-card h-full overflow-hidden">
+                  {renderSidebarBody("mobile")}
+                </div>
+              </motion.aside>
+            </div>,
+            document.body
+          )}
+      </AnimatePresence>
     </div>
   );
 }
