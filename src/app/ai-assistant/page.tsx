@@ -6,8 +6,6 @@ import {
   BadgeCheck,
   Calendar,
   MapPin,
-  RotateCcw,
-  Send,
   ShieldAlert,
   Sparkles,
   Star,
@@ -16,6 +14,14 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { PageBanner } from "@/components/PageBanner";
+import {
+  ChatComposer,
+  type ChatAttachment,
+  type ChatMention,
+  type ChatMessage,
+  type ChatModel,
+} from "@/components/ui/chat-composer";
+import { ParticleField } from "@/components/ui/particle-field";
 import { apiFetch } from "@/lib/api";
 import type { AuthUser } from "@/types/auth";
 
@@ -30,10 +36,7 @@ interface SuggestedDoctor extends AuthUser {
   } | null;
 }
 
-interface ChatMessage {
-  id: string;
-  role: "user" | "assistant";
-  content: string;
+interface AssistantMeta {
   department?: string | null;
   urgency?: "None" | "Routine" | "Soon" | "Emergency";
   doctors?: SuggestedDoctor[];
@@ -141,45 +144,104 @@ function DoctorSuggestionCard({ doctor }: { doctor: SuggestedDoctor }) {
 }
 
 export default function AiAssistantPage() {
-  const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const scrollEndRef = useRef<HTMLDivElement | null>(null);
+  const [isSending, setIsSending] = useState(false);
+  const [doctorMentions, setDoctorMentions] = useState<ChatMention[]>([]);
   const counterRef = useRef(0);
+  const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    if (messages.length === 0 && !loading) return;
-    scrollEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [messages.length, loading]);
+    let active = true;
+    apiFetch<{ success: boolean; doctors?: AuthUser[] }>("/doctors?limit=20")
+      .then((res) => {
+        if (!active || !res.doctors) return;
+        setDoctorMentions(
+          res.doctors.map((d) => ({
+            name: d.name,
+            handle: d.name.toLowerCase().replace(/[^a-z0-9]+/g, ""),
+            avatar: d.profileImage || "",
+            subtitle: `${d.department || "Specialist"} · $${d.consultationFee ?? 0}`,
+          }))
+        );
+      })
+      .catch(() => {
+        // Non-blocking: @mention list stays empty if directory fails to load
+      });
+    return () => {
+      active = false;
+      abortRef.current?.abort();
+    };
+  }, []);
 
   const makeId = (prefix: string) => {
     counterRef.current += 1;
     return `${prefix}-${counterRef.current}`;
   };
 
-  const handleNewChat = () => {
+  const handleReset = () => {
+    abortRef.current?.abort();
+    setIsSending(false);
     setMessages([]);
-    setInput("");
   };
 
-  const sendMessage = async (text: string) => {
+  const handleStop = () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setIsSending(false);
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: makeId("a"),
+        role: "assistant",
+        text: "Response stopped.",
+        stopped: true,
+      },
+    ]);
+  };
+
+  const sendMessage = async ({
+    text,
+    attachments,
+    model,
+  }: {
+    text: string;
+    attachments: ChatAttachment[];
+    model: ChatModel;
+  }) => {
     const trimmed = text.trim();
-    if (!trimmed || loading) return;
+    if (!trimmed && attachments.length === 0) return;
+
+    const displayMessage =
+      trimmed ||
+      `I attached: ${attachments.map((a) => a.name).join(", ")}. Please guide me.`;
+
+    const apiContent =
+      attachments.length > 0
+        ? `${displayMessage}\n[Attached files: ${attachments
+            .map((a) => a.name)
+            .join(", ")}] [Response mode: ${model}]`
+        : displayMessage;
 
     const userMsg: ChatMessage = {
       id: makeId("u"),
       role: "user",
-      content: trimmed,
+      text: displayMessage,
+      attachments,
     };
 
-    const priorHistory = messages.slice(-12).map((m) => ({
-      role: m.role,
-      content: m.content,
-    }));
+    const priorHistory = messages
+      .filter((m) => !m.stopped)
+      .slice(-12)
+      .map((m) => ({
+        role: m.role,
+        content: m.text,
+      }));
 
     setMessages((prev) => [...prev, userMsg]);
-    setInput("");
-    setLoading(true);
+    setIsSending(true);
+
+    const controller = new AbortController();
+    abortRef.current = controller;
 
     try {
       const res = await apiFetch<{
@@ -191,8 +253,9 @@ export default function AiAssistantPage() {
         model?: string;
       }>("/ai/chat", {
         method: "POST",
+        signal: controller.signal,
         body: JSON.stringify({
-          message: trimmed,
+          message: apiContent,
           history: priorHistory,
         }),
       });
@@ -200,27 +263,106 @@ export default function AiAssistantPage() {
       const assistantMsg: ChatMessage = {
         id: makeId("a"),
         role: "assistant",
-        content: res.reply,
-        department: res.department || null,
-        urgency: res.urgency || "None",
-        doctors: res.doctors || [],
-        model: res.model,
+        text: res.reply,
+        meta: {
+          department: res.department || null,
+          urgency: res.urgency || "None",
+          doctors: res.doctors || [],
+          model: res.model,
+        },
       };
 
       setMessages((prev) => [...prev, assistantMsg]);
     } catch (err) {
+      if ((err as Error)?.name === "AbortError") return;
       toast.error(err instanceof Error ? err.message : "AI chat failed");
       setMessages((prev) => prev.filter((m) => m.id !== userMsg.id));
-      setInput(trimmed);
     } finally {
-      setLoading(false);
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+        setIsSending(false);
+      }
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    sendMessage(input);
+  const renderAssistantHeader = (m: ChatMessage) => {
+    const meta = (m.meta || {}) as AssistantMeta;
+    if ((!meta.urgency || meta.urgency === "None") && !meta.department) {
+      return null;
+    }
+    return (
+      <div className="mb-2 flex flex-wrap items-center gap-1.5">
+        {meta.urgency && meta.urgency !== "None" && (
+          <span
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
+              meta.urgency === "Emergency"
+                ? "bg-rose-100 text-rose-700"
+                : meta.urgency === "Soon"
+                  ? "bg-amber-100 text-amber-800"
+                  : "bg-emerald-100 text-emerald-800"
+            }`}
+          >
+            {meta.urgency === "Emergency" && (
+              <AlertTriangle className="h-3 w-3" />
+            )}
+            {meta.urgency}
+          </span>
+        )}
+        {meta.department && (
+          <Link
+            href={`/doctors?department=${encodeURIComponent(meta.department)}`}
+            className="rounded-full bg-[#EDF2FC] px-2.5 py-0.5 text-[10px] font-semibold text-[#1256D8] hover:bg-[#DCE7FA]"
+          >
+            {meta.department}
+          </Link>
+        )}
+      </div>
+    );
   };
+
+  const renderAssistantExtra = (m: ChatMessage) => {
+    const meta = (m.meta || {}) as AssistantMeta;
+    const doctors = meta.doctors || [];
+    if (doctors.length === 0) return null;
+
+    return (
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {doctors.map((doc) => (
+          <DoctorSuggestionCard key={doc._id} doctor={doc} />
+        ))}
+      </div>
+    );
+  };
+
+  const emptyState = (
+    <div className="flex min-h-[260px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#E6E6E3] bg-[#FAF9F7]/80 px-5 py-8 text-center sm:min-h-[320px] dark:border-zinc-700 dark:bg-zinc-800/40">
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1256D8] text-white">
+        <Sparkles className="h-5 w-5" />
+      </div>
+      <h2 className="mt-4 text-base font-semibold text-[#0D0D0D] dark:text-white">
+        How can I help you today?
+      </h2>
+      <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[#5F605B] dark:text-slate-400">
+        Chat naturally in Bengali, Banglish, or English. Describe your symptoms,
+        type <span className="font-semibold text-[#1256D8]">@</span> to tag a
+        verified specialist, or pick a quick prompt below.
+      </p>
+      <div className="mt-5 flex flex-wrap justify-center gap-2">
+        {STARTER_PROMPTS.map((prompt) => (
+          <button
+            key={prompt}
+            type="button"
+            onClick={() =>
+              sendMessage({ text: prompt, attachments: [], model: "Balanced" })
+            }
+            className="mc-mini-pill px-3.5 py-1.5 text-xs transition hover:border-[#1256D8] hover:text-[#1256D8]"
+          >
+            {prompt}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 
   return (
     <main className="flex flex-1 flex-col bg-[#FFFFFF] dark:bg-[#0B0D12]">
@@ -231,160 +373,37 @@ export default function AiAssistantPage() {
         subtitle="Grounded in live MediConnect doctors, departments, fees, and open slots — chat in Bengali, Banglish, or English."
       />
 
-      <section className="mx-auto w-full max-w-[960px] flex-1 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-        <div className="mc-bento-shell space-y-2">
-          {/* Safety disclaimer bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#EFEFEB] bg-[#FAF9F7] px-4 py-3 text-xs text-[#4A4B47] dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300">
-            <div className="flex items-start gap-2.5">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#1256D8]" />
-              <p className="leading-relaxed">
-                Informational guidance only — not a medical diagnosis. For
-                emergencies, call <strong>999</strong> immediately.
-              </p>
-            </div>
-            {messages.length > 0 && (
-              <button
-                type="button"
-                onClick={handleNewChat}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E6E6E3] bg-white px-3 py-1.5 text-[11px] font-medium text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-              >
-                <RotateCcw className="h-3 w-3" />
-                New chat
-              </button>
-            )}
+      {/* Interactive Particle Section */}
+      <section className="relative flex flex-1 flex-col overflow-hidden bg-[#FAF9F7] px-3 py-6 sm:px-6 sm:py-10 lg:px-8 dark:bg-[#0B0D12]">
+        <ParticleField count={46} colorRgb="18, 86, 216" linkDistance={120} />
+
+        <div className="relative z-10 mx-auto flex w-full max-w-[980px] flex-1 flex-col gap-3">
+          {/* Compact Safety Bar */}
+          <div className="flex items-start gap-2.5 rounded-2xl border border-[#E6E6E3] bg-white/90 px-4 py-2.5 text-xs text-[#4A4B47] backdrop-blur-xs dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-slate-300">
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#1256D8]" />
+            <p className="leading-relaxed">
+              Informational guidance only — not a medical diagnosis. For
+              emergencies, call <strong>999</strong> immediately.
+            </p>
           </div>
 
-          {/* Chat Container */}
-          <div className="mc-bento-card flex min-h-[520px] flex-col p-4 sm:p-6">
-            {/* Scrollable conversation stream */}
-            <div className="flex-1 space-y-5 overflow-y-auto pr-1">
-              {messages.length === 0 ? (
-                <div className="flex h-full min-h-[340px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#E6E6E3] bg-[#FAF9F7] px-6 py-10 text-center dark:border-slate-700 dark:bg-slate-900/40">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1256D8] text-white">
-                    <Sparkles className="h-5 w-5" />
-                  </div>
-                  <h2 className="mt-4 text-base font-semibold text-[#0D0D0D] dark:text-white">
-                    How can I help you today?
-                  </h2>
-                  <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[#5F605B] dark:text-slate-400">
-                    Ask anything in Bengali, Banglish, or English — share your
-                    symptoms, compare verified specialists, check live fees, or
-                    learn how booking works.
-                  </p>
-                  <div className="mt-5 flex flex-wrap justify-center gap-2">
-                    {STARTER_PROMPTS.map((prompt) => (
-                      <button
-                        key={prompt}
-                        type="button"
-                        onClick={() => sendMessage(prompt)}
-                        className="mc-mini-pill px-3.5 py-1.5 text-xs transition hover:border-[#1256D8] hover:text-[#1256D8]"
-                      >
-                        {prompt}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                messages.map((msg) =>
-                  msg.role === "user" ? (
-                    <div key={msg.id} className="flex justify-end">
-                      <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-[#0D0D0D] px-4 py-2.5 text-sm leading-relaxed text-white sm:max-w-[70%]">
-                        {msg.content}
-                      </div>
-                    </div>
-                  ) : (
-                    <div key={msg.id} className="flex items-start gap-2.5 sm:gap-3">
-                      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1256D8] text-white">
-                        <Sparkles className="h-4 w-4" />
-                      </div>
-                      <div className="min-w-0 flex-1 space-y-3">
-                        <div className="rounded-2xl rounded-tl-sm border border-[#EFEFEB] bg-[#FAF9F7] px-4 py-3 text-sm leading-relaxed text-[#0D0D0D] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
-                          {(msg.urgency && msg.urgency !== "None") || msg.department ? (
-                            <div className="mb-2 flex flex-wrap items-center gap-1.5">
-                              {msg.urgency && msg.urgency !== "None" && (
-                                <span
-                                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
-                                    msg.urgency === "Emergency"
-                                      ? "bg-rose-100 text-rose-700"
-                                      : msg.urgency === "Soon"
-                                        ? "bg-amber-100 text-amber-800"
-                                        : "bg-emerald-100 text-emerald-800"
-                                  }`}
-                                >
-                                  {msg.urgency === "Emergency" && (
-                                    <AlertTriangle className="h-3 w-3" />
-                                  )}
-                                  {msg.urgency}
-                                </span>
-                              )}
-                              {msg.department && (
-                                <Link
-                                  href={`/doctors?department=${encodeURIComponent(msg.department)}`}
-                                  className="rounded-full bg-[#EDF2FC] px-2.5 py-0.5 text-[10px] font-semibold text-[#1256D8] hover:bg-[#DCE7FA]"
-                                >
-                                  {msg.department}
-                                </Link>
-                              )}
-                            </div>
-                          ) : null}
-
-                          <p className="whitespace-pre-line">{msg.content}</p>
-                        </div>
-
-                        {/* Matched Verified Doctor Portrait Cards */}
-                        {msg.doctors && msg.doctors.length > 0 && (
-                          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                            {msg.doctors.map((doc) => (
-                              <DoctorSuggestionCard key={doc._id} doctor={doc} />
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )
-                )
-              )}
-
-              {loading && (
-                <div className="flex items-start gap-2.5 sm:gap-3">
-                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1256D8] text-white">
-                    <Sparkles className="h-4 w-4" />
-                  </div>
-                  <div className="rounded-2xl rounded-tl-sm border border-[#EFEFEB] bg-[#FAF9F7] px-4 py-3 dark:border-slate-700 dark:bg-slate-900">
-                    <div className="flex items-center gap-1.5">
-                      <span className="h-2 w-2 animate-bounce rounded-full bg-[#1256D8] [animation-delay:-0.2s]" />
-                      <span className="h-2 w-2 animate-bounce rounded-full bg-[#1256D8] [animation-delay:-0.1s]" />
-                      <span className="h-2 w-2 animate-bounce rounded-full bg-[#1256D8]" />
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              <div ref={scrollEndRef} />
-            </div>
-
-            {/* Composer */}
-            <form
-              onSubmit={handleSubmit}
-              className="mt-5 flex flex-col gap-2.5 border-t border-[#EFEFEB] pt-4 sm:flex-row sm:gap-2 dark:border-slate-800"
-            >
-              <input
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder="Type your message in Bengali, Banglish, or English..."
-                className="min-w-0 flex-1 rounded-full border border-[#E6E6E3] bg-[#FAF9F7] px-5 py-3 text-sm outline-none transition focus:border-[#1256D8] focus:bg-white dark:border-slate-700 dark:bg-slate-900"
-              />
-              <button
-                type="submit"
-                disabled={loading || !input.trim()}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#0D0D0D] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#1256D8] disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <Send className="h-4 w-4" />
-                {loading ? "Thinking..." : "Send"}
-              </button>
-            </form>
-          </div>
+          {/* Upgraded ChatComposer UI connected to live RAG API */}
+          <ChatComposer
+            controlledMessages={messages}
+            isSending={isSending}
+            mentions={doctorMentions}
+            title="MediConnect AI"
+            subtitle="Live DB Grounded · Groq Assistant"
+            placeholder="Describe symptoms in Bengali, Banglish, or English — or @mention a doctor…"
+            emptyState={emptyState}
+            renderAssistantHeader={renderAssistantHeader}
+            renderAssistantExtra={renderAssistantExtra}
+            onSend={sendMessage}
+            onStop={handleStop}
+            onReset={handleReset}
+            className="mx-auto w-full"
+            threadClassName="min-h-[300px] max-h-[60vh] sm:min-h-[360px]"
+          />
         </div>
       </section>
     </main>
