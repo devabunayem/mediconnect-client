@@ -522,9 +522,9 @@ export function AuthSplitShowcase({
             <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/15 backdrop-blur-md">
               <MediConnectWhiteLogo />
             </div>
-            <h2 className="mt-3 text-2xl font-normal tracking-[-0.03em]">
-              {isRegister ? "Join MediConnect" : "Welcome back"}
-            </h2>
+            <p className="mt-2.5 text-lg font-semibold tracking-[-0.02em] text-white">
+              MediConnect
+            </p>
           </div>
 
           <div className="mc-bento-shell">
