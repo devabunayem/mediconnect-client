@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { MediConnectWhiteLogo } from "@/components/SiteHeader";
 import { cn } from "@/lib/utils";
@@ -63,6 +63,11 @@ export function DashboardShell({
   children,
 }: DashboardShellProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   const activeItem = navItems.find((item) => item.id === activeTab);
 
@@ -336,38 +341,40 @@ export function DashboardShell({
         </main>
       </div>
 
-      {/* Single Mobile & Tablet Slide-Over Drawer (portaled to body) */}
-      <AnimatePresence>
-        {drawerOpen &&
-          typeof document !== "undefined" &&
-          createPortal(
-            <div
-              className="fixed inset-0 z-[9999] flex justify-end lg:hidden"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Menu"
-            >
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.18 }}
-                className="fixed inset-0 bg-black/35 backdrop-blur-xs"
-                onClick={() => setDrawerOpen(false)}
-              />
-              <motion.aside
-                initial={{ x: "100%" }}
-                animate={{ x: 0 }}
-                exit={{ x: "100%" }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="relative z-10 h-full w-[min(288px,84vw)] border-l border-black/[0.08] bg-white shadow-xl dark:border-white/[0.1] dark:bg-[#11151E]"
+      {/* Single Mobile & Tablet Slide-Over Drawer (AnimatePresence inside portal!) */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {drawerOpen && (
+              <div
+                key="dash-mobile-drawer"
+                className="fixed inset-0 z-[9999] flex justify-end lg:hidden"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Menu"
               >
-                {renderSidebarContent("mobile")}
-              </motion.aside>
-            </div>,
-            document.body
-          )}
-      </AnimatePresence>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                  className="fixed inset-0 bg-black/35 backdrop-blur-xs"
+                  onClick={() => setDrawerOpen(false)}
+                />
+                <motion.aside
+                  initial={{ x: "100%" }}
+                  animate={{ x: 0 }}
+                  exit={{ x: "100%" }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative z-10 h-full w-[min(288px,84vw)] border-l border-black/[0.08] bg-white shadow-xl dark:border-white/[0.1] dark:bg-[#11151E]"
+                >
+                  {renderSidebarContent("mobile")}
+                </motion.aside>
+              </div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </div>
   );
 }
