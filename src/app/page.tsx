@@ -143,21 +143,10 @@ export default function HomePage() {
         className="mx-auto w-full max-w-[1160px] px-4 pb-16 pt-28 sm:px-6 lg:px-8"
       >
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#939390]">
-              MEDICAL SPECIALTIES
-            </span>
-            <h2 className="mt-2 text-3xl font-normal tracking-[-0.04em] text-[#0D0D0D] sm:text-[42px] sm:leading-[1.08] dark:text-white">
-              Specialist care,{" "}
-              <span className="text-[#8D8E88]">across every department</span>
-            </h2>
-          </div>
-          <Link
-            href="/doctors"
-            className="mc-mini-pill inline-flex items-center gap-1.5 self-start transition hover:border-[#1256D8] hover:text-[#1256D8] sm:self-auto"
-          >
-            View all specialists <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          <h2 className="font-sans text-3xl font-normal tracking-[-0.04em] text-[#0D0D0D] sm:text-[42px] sm:leading-[1.08] dark:text-white">
+            Specialist care,{" "}
+            <span className="text-[#8D8E88]">across every department</span>
+          </h2>
         </div>
 
         <div className="mc-bento-shell mt-8">
@@ -169,10 +158,7 @@ export default function HomePage() {
                   className="mc-bento-card flex flex-col justify-between p-6"
                 >
                   <div>
-                    <div className="flex items-center justify-between">
-                      <div className="mc-skeleton h-10 w-10 rounded-xl" />
-                      <div className="mc-skeleton h-6 w-20 rounded-full" />
-                    </div>
+                    <div className="mc-skeleton h-10 w-10 rounded-xl" />
                     <div className="mc-skeleton mt-5 h-5 w-2/5 rounded-md" />
                     <div className="mc-skeleton mt-2.5 h-3.5 w-full rounded" />
                     <div className="mc-skeleton mt-1.5 h-3.5 w-4/5 rounded" />
@@ -194,17 +180,12 @@ export default function HomePage() {
                     )}
                   </div>
                   <div className="relative z-10">
-                    <div className="flex items-center justify-between">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-transparent bg-[#1256D8]/10 text-[#1256D8] transition-colors duration-300 group-hover:border-white/25 group-hover:bg-white/15 group-hover:text-white dark:bg-blue-950 dark:text-blue-400">
-                        <DepartmentAnimatedIcon
-                          department={dept.name}
-                          className="h-5 w-5"
-                        />
-                      </span>
-                      <span className="mc-mini-pill opacity-85 transition-colors duration-300 group-hover:!border-white/30 group-hover:!bg-white/20 group-hover:!text-white">
-                        Explore →
-                      </span>
-                    </div>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-transparent bg-[#1256D8]/10 text-[#1256D8] transition-colors duration-300 group-hover:border-white/25 group-hover:bg-white/15 group-hover:text-white dark:bg-blue-950 dark:text-blue-400">
+                      <DepartmentAnimatedIcon
+                        department={dept.name}
+                        className="h-5 w-5"
+                      />
+                    </span>
                     <h3 className="mt-5 text-[18px] font-medium tracking-[-0.02em] text-[#0D0D0D] transition-colors duration-300 group-hover:text-white dark:text-white">
                       {dept.name}
                     </h3>
@@ -220,6 +201,16 @@ export default function HomePage() {
               </div>
             )}
           </div>
+        </div>
+
+        <div className="mt-8 flex justify-center">
+          <Link
+            href="/doctors"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0D0D0D] px-7 py-3 font-sans text-sm font-medium tracking-[-0.01em] text-white transition hover:bg-[#1256D8] dark:bg-white dark:text-[#0D0D0D] dark:hover:bg-[#1256D8] dark:hover:text-white"
+          >
+            View all
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
 
