@@ -12,10 +12,10 @@ import {
   Paperclip,
   RotateCcw,
   Smile,
-  Sparkles,
   Square,
   X,
 } from "lucide-react";
+import { MediConnectWhiteLogo } from "@/components/SiteHeader";
 import { cn } from "@/lib/utils";
 
 export type ChatModel = "Swift" | "Balanced" | "Deep";
@@ -319,8 +319,8 @@ export function ChatComposer({
       {/* Header */}
       <div className="flex items-center justify-between gap-2 border-b border-[#EFEFEB] px-1 pb-3 dark:border-zinc-800">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#1256D8] text-white">
-            <Sparkles className="h-4 w-4" />
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#1256D8] text-white [&>svg]:h-5 [&>svg]:w-5">
+            <MediConnectWhiteLogo />
           </span>
           <div className="min-w-0">
             <span className="block truncate text-sm font-semibold tracking-tight text-[#0D0D0D] dark:text-zinc-50">
@@ -411,8 +411,8 @@ export function ChatComposer({
                 )
               ) : (
                 <div className="flex w-full items-start gap-2.5">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#1256D8] text-white">
-                    <Sparkles className="h-3.5 w-3.5" />
+                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#1256D8] text-white [&>svg]:h-4 [&>svg]:w-4">
+                    <MediConnectWhiteLogo />
                   </span>
                   <div className="min-w-0 flex-1 space-y-3">
                     {m.text && (
@@ -443,8 +443,8 @@ export function ChatComposer({
               exit={{ opacity: 0, transition: { duration: 0.1 } }}
               className="flex items-start gap-2.5"
             >
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#1256D8] text-white">
-                <Sparkles className="h-3.5 w-3.5" />
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#1256D8] text-white [&>svg]:h-4 [&>svg]:w-4">
+                <MediConnectWhiteLogo />
               </span>
               <span
                 className="flex items-center gap-1 rounded-2xl rounded-tl-md border border-[#EFEFEB] bg-[#FAF9F7] px-3.5 py-3 dark:border-zinc-700 dark:bg-zinc-800"
