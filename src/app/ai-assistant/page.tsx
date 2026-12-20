@@ -10,7 +10,6 @@ import {
   MessageSquare,
   PanelLeft,
   Plus,
-  ShieldAlert,
   Star,
   Trash2,
   X,
@@ -179,7 +178,6 @@ export default function AiAssistantPage() {
     return `${prefix}-${counterRef.current}`;
   };
 
-  // Load verified doctors for @mentions
   useEffect(() => {
     let active = true;
     apiFetch<{ success: boolean; doctors?: AuthUser[] }>("/doctors?limit=20")
@@ -194,9 +192,7 @@ export default function AiAssistantPage() {
           }))
         );
       })
-      .catch(() => {
-        // Non-blocking
-      });
+      .catch(() => {});
     return () => {
       active = false;
       abortRef.current?.abort();
@@ -219,12 +215,9 @@ export default function AiAssistantPage() {
     if (typeof window === "undefined") return;
     try {
       localStorage.setItem(GUEST_STORAGE_KEY, JSON.stringify(next.slice(0, 20)));
-    } catch {
-      // Ignore quota issues
-    }
+    } catch {}
   }, []);
 
-  // Load account-specific chat sessions (MongoDB for logged-in user, localStorage for guest)
   useEffect(() => {
     if (authLoading) return;
     let active = true;
@@ -484,7 +477,6 @@ export default function AiAssistantPage() {
           ];
         });
       } else {
-        // Guest local persistence
         const sid = activeSessionId || `guest-${counterRef.current}`;
         const existingList = readGuestSessions();
         const existing = existingList.find((s) => s._id === sid);
@@ -577,19 +569,24 @@ export default function AiAssistantPage() {
   };
 
   const emptyState = (
-    <div className="flex min-h-[280px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#E6E6E3] bg-[#FAF9F7]/80 px-5 py-10 text-center sm:min-h-[360px] dark:border-zinc-700 dark:bg-zinc-800/40">
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1256D8] text-white [&>svg]:h-8 [&>svg]:w-8">
-        <MediConnectWhiteLogo />
+    <div className="flex h-full min-h-[300px] flex-col items-center justify-center px-4 py-10 text-center">
+      <div className="mc-bento-shell p-1.5">
+        <div className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-[#1256D8] text-white [&>svg]:h-7 [&>svg]:w-7">
+          <MediConnectWhiteLogo />
+        </div>
       </div>
-      <h2 className="mt-4 text-lg font-semibold tracking-tight text-[#0D0D0D] dark:text-white">
-        How can MediConnect AI help you?
+
+      <h2 className="mt-5 text-2xl font-normal tracking-[-0.03em] text-[#0D0D0D] sm:text-[28px] dark:text-white">
+        How can I help <span className="text-[#8A8B85]">you today?</span>
       </h2>
-      <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[#5F605B] dark:text-slate-400">
-        Chat naturally in Bengali, Banglish, or English. Describe your symptoms,
-        type <span className="font-semibold text-[#1256D8]">@</span> to tag a
-        verified specialist, or pick a prompt below.
+      <p className="mt-2 max-w-md text-[13px] leading-relaxed text-[#5F605B] dark:text-slate-400">
+        Chat in Bengali, Banglish, or English. Grounded in live verified doctors,
+        fees, and open slots — type{" "}
+        <span className="font-semibold text-[#1256D8]">@</span> to tag a
+        specialist.
       </p>
-      <div className="mt-5 flex flex-wrap justify-center gap-2">
+
+      <div className="mt-6 flex flex-wrap justify-center gap-2">
         {STARTER_PROMPTS.map((prompt) => (
           <button
             key={prompt}
@@ -597,7 +594,7 @@ export default function AiAssistantPage() {
             onClick={() =>
               sendMessage({ text: prompt, attachments: [], model: "Balanced" })
             }
-            className="mc-mini-pill px-3.5 py-1.5 text-xs transition hover:border-[#1256D8] hover:text-[#1256D8]"
+            className="mc-mini-pill bg-[#FAF9F7] px-3.5 py-2 text-xs text-[#2B2C28] transition hover:border-[#1256D8] hover:bg-[#EDF2FC] hover:text-[#1256D8] dark:bg-zinc-800 dark:text-zinc-200"
           >
             {prompt}
           </button>
@@ -607,62 +604,48 @@ export default function AiAssistantPage() {
   );
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-white dark:bg-zinc-900">
-      {/* Sidebar Brand Header */}
-      <div className="flex items-center justify-between border-b border-[#EFEFEB] px-4 py-3.5 dark:border-zinc-800">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#1256D8] [&>svg]:h-5 [&>svg]:w-5">
-            <MediConnectWhiteLogo />
-          </span>
-          <div className="leading-tight">
-            <p className="text-sm font-semibold tracking-tight text-[#0D0D0D] dark:text-white">
-              MediConnect AI
-            </p>
-            <p className="text-[10.5px] text-[#5F605B] dark:text-zinc-400">
-              {user ? "Synced History" : "Guest Session"}
-            </p>
-          </div>
-        </div>
+    <div className="flex h-full flex-col">
+      {/* Sidebar Header */}
+      <div className="flex items-center justify-between border-b border-[#EFEFEB] px-3.5 py-3 dark:border-zinc-800">
+        <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#61625E] dark:text-zinc-400">
+          Conversations
+        </span>
         <button
           type="button"
           aria-label="Close sidebar"
           onClick={() => setSidebarOpen(false)}
-          className="grid h-8 w-8 place-items-center rounded-lg text-[#5F605B] hover:bg-[#FAF9F7] lg:hidden dark:text-zinc-400 dark:hover:bg-zinc-800"
+          className="grid h-7 w-7 place-items-center rounded-lg text-[#5F605B] hover:bg-[#FAF9F7] lg:hidden dark:text-zinc-400 dark:hover:bg-zinc-800"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
       {/* New Chat Button */}
-      <div className="p-3">
+      <div className="p-2.5">
         <button
           type="button"
           onClick={handleNewChat}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0D0D0D] px-3.5 py-2.5 text-xs font-medium text-white transition hover:bg-[#1256D8] dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-[#1256D8] dark:hover:text-white"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0D0D0D] px-3 py-2.5 text-xs font-medium text-white transition hover:bg-[#1256D8] dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-[#1256D8] dark:hover:text-white"
         >
-          <Plus className="h-4 w-4" />
+          <Plus className="h-3.5 w-3.5" />
           New chat
         </button>
       </div>
 
       {/* History List */}
-      <div className="flex-1 overflow-y-auto px-2.5 pb-3 [scrollbar-width:thin]">
-        <p className="px-2 pb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8A8B85]">
-          {user ? "Your Conversations" : "Recent Chats"}
-        </p>
-
+      <div className="flex-1 overflow-y-auto px-2 pb-2 [scrollbar-width:thin]">
         {loadingSessions ? (
-          <div className="space-y-2 px-1">
+          <div className="space-y-1.5 px-1">
             {[1, 2, 3].map((i) => (
               <div key={i} className="mc-skeleton h-9 w-full rounded-xl" />
             ))}
           </div>
         ) : sessions.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#E6E6E3] bg-[#FAF9F7] p-4 text-center text-[11.5px] text-[#5F605B] dark:border-zinc-700 dark:bg-zinc-800/40 dark:text-zinc-400">
-            No conversations yet. Start chatting to save history here.
-          </div>
+          <p className="px-3 py-6 text-center text-[11.5px] leading-relaxed text-[#8A8B85] dark:text-zinc-500">
+            Your chats will appear here automatically.
+          </p>
         ) : (
-          <ul className="space-y-1">
+          <ul className="space-y-0.5">
             {sessions.map((s) => {
               const isActive = s._id === activeSessionId;
               return (
@@ -687,7 +670,7 @@ export default function AiAssistantPage() {
                     <MessageSquare
                       className={cn(
                         "h-3.5 w-3.5 shrink-0",
-                        isActive ? "text-[#1256D8]" : "text-[#8A8B85]"
+                        isActive ? "text-[#1256D8]" : "text-[#9A9B95]"
                       )}
                     />
                     <span className="min-w-0 flex-1 truncate">{s.title}</span>
@@ -708,7 +691,7 @@ export default function AiAssistantPage() {
       </div>
 
       {/* Bottom Account Strip */}
-      <div className="border-t border-[#EFEFEB] p-3 dark:border-zinc-800">
+      <div className="border-t border-[#EFEFEB] p-2.5 dark:border-zinc-800">
         {user ? (
           <div className="flex items-center gap-2.5 rounded-xl bg-[#FAF9F7] px-2.5 py-2 dark:bg-zinc-800/70">
             {user.profileImage ? (
@@ -716,29 +699,29 @@ export default function AiAssistantPage() {
               <img
                 src={user.profileImage}
                 alt={user.name}
-                className="h-8 w-8 shrink-0 rounded-full object-cover object-top"
+                className="h-7 w-7 shrink-0 rounded-full object-cover object-top"
               />
             ) : (
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#1256D8] text-xs font-semibold text-white">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#1256D8] text-[10px] font-semibold text-white">
                 {user.name.slice(0, 2).toUpperCase()}
               </span>
             )}
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-semibold text-[#0D0D0D] dark:text-white">
+              <p className="truncate text-[11.5px] font-semibold text-[#0D0D0D] dark:text-white">
                 {user.name}
               </p>
-              <p className="truncate text-[10.5px] capitalize text-[#5F605B] dark:text-zinc-400">
-                {user.role} account
+              <p className="truncate text-[10px] capitalize text-[#61625E] dark:text-zinc-400">
+                {user.role} · Synced
               </p>
             </div>
           </div>
         ) : (
           <Link
             href="/login"
-            className="flex items-center justify-center gap-2 rounded-xl border border-[#E6E6E3] bg-[#FAF9F7] px-3 py-2 text-xs font-medium text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+            className="flex items-center justify-center gap-1.5 rounded-xl border border-[#E6E6E3] bg-[#FAF9F7] px-3 py-2 text-[11.5px] font-medium text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
           >
             <LogIn className="h-3.5 w-3.5" />
-            Sign in to sync history
+            Sign in to sync
           </Link>
         )}
       </div>
@@ -746,97 +729,75 @@ export default function AiAssistantPage() {
   );
 
   return (
-    <main className="relative flex min-h-[calc(100vh-72px)] flex-1 bg-[#FAF9F7] pt-[72px] dark:bg-[#0B0D12]">
-      {/* Desktop Left Sidebar */}
-      <aside className="hidden w-[272px] shrink-0 border-r border-[#E6E6E3] lg:flex lg:flex-col dark:border-zinc-800">
-        <div className="sticky top-[72px] h-[calc(100vh-72px)]">
-          {sidebarContent}
-        </div>
-      </aside>
+    <main className="relative flex min-h-screen flex-1 flex-col overflow-hidden bg-[#FFFFFF] pt-[80px] dark:bg-[#0B0D12]">
+      <ParticleField count={40} colorRgb="18, 86, 216" linkDistance={120} />
 
-      {/* Mobile / Tablet Drawer Sidebar */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1260px] flex-1 flex-col px-3 pb-6 pt-3 sm:px-6 sm:pb-8 sm:pt-5 lg:px-8">
+        {/* Unified Double-Border Bento Workspace (Everything inside!) */}
+        <div className="mc-bento-shell flex flex-1 gap-2 min-h-[calc(100vh-128px)] max-h-[calc(100vh-120px)]">
+          {/* Desktop Left History Card */}
+          <aside className="mc-bento-card hidden w-[264px] shrink-0 overflow-hidden lg:flex lg:flex-col">
+            {sidebarContent}
+          </aside>
+
+          {/* Main Chat Card */}
+          <div className="min-w-0 flex-1">
+            {loadingThread ? (
+              <div className="mc-bento-card flex h-full flex-col justify-center gap-3 p-6">
+                <div className="mc-skeleton h-10 w-2/5 self-end rounded-2xl" />
+                <div className="mc-skeleton h-20 w-4/5 rounded-2xl" />
+                <div className="mc-skeleton h-10 w-1/3 self-end rounded-2xl" />
+              </div>
+            ) : (
+              <ChatComposer
+                bare
+                controlledMessages={messages}
+                isSending={isSending}
+                mentions={doctorMentions}
+                title="MediConnect AI"
+                subtitle={
+                  user
+                    ? `Signed in as ${user.name} · History synced`
+                    : "Live DB Grounded · Sign in to sync history"
+                }
+                placeholder="Describe symptoms in Bengali, Banglish, or English — or @mention a doctor…"
+                emptyState={emptyState}
+                renderAssistantHeader={renderAssistantHeader}
+                renderAssistantExtra={renderAssistantExtra}
+                headerActions={
+                  <button
+                    type="button"
+                    onClick={() => setSidebarOpen(true)}
+                    aria-label="Open chat history"
+                    className="inline-flex h-7 items-center gap-1 rounded-full border border-[#E6E6E3] bg-[#FAF9F7] px-2.5 text-[11px] font-medium text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] lg:hidden dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+                  >
+                    <PanelLeft className="h-3.5 w-3.5" />
+                    <span className="hidden sm:inline">History</span>
+                  </button>
+                }
+                onSend={sendMessage}
+                onStop={handleStop}
+                onReset={handleNewChat}
+                className="h-full"
+                threadClassName="min-h-0 flex-1"
+              />
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile / Tablet Slide-over History Drawer */}
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
             className="fixed inset-0 bg-black/40"
             onClick={() => setSidebarOpen(false)}
           />
-          <aside className="relative z-10 h-full w-[min(290px,84vw)] border-r border-[#E6E6E3] shadow-xl dark:border-zinc-800">
+          <aside className="relative z-10 h-full w-[min(290px,84vw)] border-r border-[#E6E6E3] bg-white shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
             {sidebarContent}
           </aside>
         </div>
       )}
-
-      {/* Main Chat Canvas */}
-      <section className="relative flex min-w-0 flex-1 flex-col overflow-hidden">
-        <ParticleField count={42} colorRgb="18, 86, 216" linkDistance={120} />
-
-        {/* Mobile / Tablet Compact Top Bar */}
-        <div className="relative z-10 flex items-center justify-between border-b border-[#E6E6E3] bg-white/90 px-3 py-2.5 backdrop-blur-xs lg:hidden dark:border-zinc-800 dark:bg-zinc-900/90">
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E6E6E3] bg-[#FAF9F7] px-2.5 py-1.5 text-xs font-medium text-[#0D0D0D] dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
-          >
-            <PanelLeft className="h-4 w-4" />
-            History
-          </button>
-          <span className="flex items-center gap-2 text-xs font-semibold text-[#0D0D0D] dark:text-white">
-            <span className="grid h-6 w-6 place-items-center rounded-lg bg-[#1256D8] [&>svg]:h-3.5 [&>svg]:w-3.5">
-              <MediConnectWhiteLogo />
-            </span>
-            MediConnect AI
-          </span>
-          <button
-            type="button"
-            onClick={handleNewChat}
-            aria-label="New chat"
-            className="grid h-8 w-8 place-items-center rounded-lg bg-[#0D0D0D] text-white dark:bg-zinc-100 dark:text-zinc-900"
-          >
-            <Plus className="h-4 w-4" />
-          </button>
-        </div>
-
-        {/* Workspace Content */}
-        <div className="relative z-10 mx-auto flex w-full max-w-[920px] flex-1 flex-col gap-3 p-3 sm:p-5 lg:p-6">
-          <div className="flex items-start gap-2 rounded-2xl border border-[#E6E6E3] bg-white/90 px-3.5 py-2 text-[11.5px] text-[#4A4B47] backdrop-blur-xs dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-slate-300">
-            <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1256D8]" />
-            <p className="leading-relaxed">
-              Informational guidance only — not a medical diagnosis. For
-              emergencies, call <strong>999</strong> immediately.
-            </p>
-          </div>
-
-          {loadingThread ? (
-            <div className="flex flex-1 flex-col justify-center gap-3 rounded-3xl border border-[#E6E6E3] bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="mc-skeleton h-10 w-2/5 self-end rounded-2xl" />
-              <div className="mc-skeleton h-20 w-4/5 rounded-2xl" />
-              <div className="mc-skeleton h-10 w-1/3 self-end rounded-2xl" />
-            </div>
-          ) : (
-            <ChatComposer
-              controlledMessages={messages}
-              isSending={isSending}
-              mentions={doctorMentions}
-              title="MediConnect AI"
-              subtitle={
-                user
-                  ? `Signed in as ${user.name} · History synced`
-                  : "Live DB Grounded · Sign in to sync history"
-              }
-              placeholder="Describe symptoms in Bengali, Banglish, or English — or @mention a doctor…"
-              emptyState={emptyState}
-              renderAssistantHeader={renderAssistantHeader}
-              renderAssistantExtra={renderAssistantExtra}
-              onSend={sendMessage}
-              onStop={handleStop}
-              onReset={handleNewChat}
-              className="flex-1"
-              threadClassName="min-h-[320px] max-h-[calc(100vh-330px)] lg:max-h-[calc(100vh-295px)]"
-            />
-          )}
-        </div>
-      </section>
     </main>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Suspense } from "react";
 import { Toaster } from "sonner";
+import { FloatingAiChat } from "@/components/FloatingAiChat";
 import { Footer } from "@/components/Footer";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { AuthProvider } from "@/context/AuthContext";
@@ -43,6 +45,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SmoothScrollProvider />
             <div className="flex flex-1 flex-col">{children}</div>
             <Footer />
+            <Suspense fallback={null}>
+              <FloatingAiChat />
+            </Suspense>
             <Toaster position="top-right" richColors />
           </AuthProvider>
         </ThemeProvider>

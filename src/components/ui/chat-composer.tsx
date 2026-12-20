@@ -75,6 +75,10 @@ export interface ChatComposerProps {
   onStop?: () => void;
   /** Called when Reset / New chat button is clicked. */
   onReset?: () => void;
+  /** Optional extra action buttons rendered in the header (e.g. mobile History toggle, Expand, Close). */
+  headerActions?: ReactNode;
+  /** Render flat inner card without outer bento shell wrapper (when already inside a shell). */
+  bare?: boolean;
   /** CSS class for the outer container. */
   className?: string;
   /** CSS class for the scrollable thread container. */
@@ -168,6 +172,8 @@ export function ChatComposer({
   onSend,
   onStop,
   onReset,
+  headerActions,
+  bare = false,
   className,
   threadClassName,
 }: ChatComposerProps) {
@@ -308,12 +314,12 @@ export function ChatComposer({
   const canSend = (text.trim().length > 0 || attachments.length > 0) && !sending;
   const nearLimit = text.length > maxLength * 0.9;
 
-  return (
+  const innerCard = (
     <div
       className={cn(
-        "relative flex w-full flex-col rounded-3xl border border-[#E6E6E3] bg-white/95 p-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_16px_40px_-16px_rgba(18,86,216,0.12)] backdrop-blur-xs sm:p-5",
-        "dark:border-zinc-800 dark:bg-zinc-900/95 dark:shadow-black/40",
-        className
+        "relative flex h-full w-full flex-col bg-white p-3.5 sm:p-5 dark:bg-zinc-900",
+        bare ? "rounded-[20px]" : "mc-bento-card",
+        bare && className
       )}
     >
       {/* Header */}
@@ -333,18 +339,19 @@ export function ChatComposer({
             )}
           </div>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
           {messages.length > 0 && onReset && (
             <button
               type="button"
               onClick={onReset}
+              title="New chat"
               className="inline-flex items-center gap-1 rounded-full border border-[#E6E6E3] bg-[#FAF9F7] px-2.5 py-1 text-[11px] font-medium text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
             >
               <RotateCcw className="h-3 w-3" />
               <span className="hidden sm:inline">New chat</span>
             </button>
           )}
-          <span className="flex items-center gap-1.5 rounded-full bg-[#FAF9F7] px-2.5 py-1 text-[11px] font-medium text-[#4A4B47] dark:bg-zinc-800 dark:text-zinc-300">
+          <span className="hidden items-center gap-1.5 rounded-full border border-[#EFEFEB] bg-[#FAF9F7] px-2.5 py-1 text-[11px] font-medium text-[#4A4B47] sm:flex dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
             <span
               className={cn(
                 "h-1.5 w-1.5 rounded-full",
@@ -353,6 +360,7 @@ export function ChatComposer({
             />
             {sending ? "Thinking" : "Online"}
           </span>
+          {headerActions}
         </div>
       </div>
 
@@ -821,7 +829,7 @@ export function ChatComposer({
         </div>
       </div>
 
-      <p className="mt-2 text-center text-[11px] text-[#8A8B85] dark:text-zinc-500">
+      <p className="mt-2 text-center text-[10.5px] text-[#8A8B85] dark:text-zinc-500">
         {footerNote ?? (
           <>
             <kbd className="font-sans font-medium text-[#5F605B] dark:text-zinc-400">
@@ -831,14 +839,18 @@ export function ChatComposer({
             <kbd className="font-sans font-medium text-[#5F605B] dark:text-zinc-400">
               Shift + Enter
             </kbd>{" "}
-            for a new line · Type{" "}
-            <kbd className="font-sans font-medium text-[#1256D8]">@</kbd> to
-            mention a doctor
+            newline · Informational only — call{" "}
+            <strong className="text-[#4A4B47] dark:text-zinc-300">999</strong>{" "}
+            for emergencies
           </>
         )}
       </p>
     </div>
   );
+
+  if (bare) return innerCard;
+
+  return <div className={cn("mc-bento-shell w-full", className)}>{innerCard}</div>;
 }
 
 export default ChatComposer;
