@@ -428,6 +428,9 @@ export function AuthSplitShowcase({
                           onChange={setDepartment}
                           ariaLabel="Medical department"
                           size="sm"
+                          allowCustom
+                          customButtonLabel="Add custom specialty"
+                          customPlaceholder="e.g. Psychiatry, ENT..."
                           options={[
                             { value: "Cardiology", label: "Cardiology" },
                             { value: "Neurology", label: "Neurology" },
