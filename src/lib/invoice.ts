@@ -10,7 +10,12 @@ export function downloadConsultationInvoice(
   const doctor =
     apt.doctorId && typeof apt.doctorId === "object"
       ? apt.doctorId
-      : { name: "Verified Specialist", department: "General Medicine", clinicAffiliation: "MediConnect Clinic" };
+      : {
+          name: "Verified Specialist",
+          department: "General Medicine",
+          clinicAffiliation: "MediConnect Clinic",
+          licenseNumber: "",
+        };
 
   const patientName =
     apt.patientName ||
@@ -77,6 +82,11 @@ export function downloadConsultationInvoice(
 
   doc.text(doctor.department || "Specialist Care", 115, 74);
   if (doctor.clinicAffiliation) doc.text(doctor.clinicAffiliation, 115, 80);
+  if (doctor.licenseNumber) {
+    doc.setFontSize(8);
+    doc.setTextColor(18, 86, 216);
+    doc.text(`Reg. / License: ${doctor.licenseNumber}`, 115, 86);
+  }
 
   // Schedule Strip
   doc.setFillColor(243, 246, 253);

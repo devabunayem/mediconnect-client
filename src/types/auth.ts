@@ -57,7 +57,7 @@ export interface Slot {
 export interface Appointment {
   _id: string;
   patientId: string | { _id: string; name: string; email: string; phone?: string; profileImage?: string };
-  doctorId: string | { _id: string; name: string; email: string; department?: string; clinicAffiliation?: string; profileImage?: string };
+  doctorId: string | { _id: string; name: string; email: string; department?: string; clinicAffiliation?: string; profileImage?: string; licenseNumber?: string };
   slotId: string;
   date: string;
   startTime: string;

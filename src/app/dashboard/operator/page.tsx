@@ -84,10 +84,13 @@ export default function OperatorDashboardPage() {
   const [editMode, setEditMode] = useState<"In-Person" | "Online">("Online");
   const [savingEdit, setSavingEdit] = useState(false);
 
-  // Prescription drafts
+  // Prescription & consultation notes URL drafts
   const [prescriptionDrafts, setPrescriptionDrafts] = useState<
     Record<string, string>
   >({});
+  const [notesUrlDrafts, setNotesUrlDrafts] = useState<Record<string, string>>(
+    {}
+  );
 
   const loadOperatorData = useCallback(async (doctorId: string) => {
     try {
@@ -255,12 +258,16 @@ export default function OperatorDashboardPage() {
   ) => {
     try {
       const prescription = prescriptionDrafts[aptId];
+      const consultationNotesUrl = notesUrlDrafts[aptId];
       await apiFetch(`/appointments/${aptId}/status`, {
         method: "PATCH",
         body: JSON.stringify({
           status,
           ...(attendanceMarked !== undefined ? { attendanceMarked } : {}),
           ...(prescription ? { prescription } : {}),
+          ...(consultationNotesUrl !== undefined
+            ? { consultationNotesUrl: consultationNotesUrl.trim() }
+            : {}),
         }),
       });
       toast.success(`Status updated to ${status}`);
@@ -623,24 +630,42 @@ export default function OperatorDashboardPage() {
 
                       {(apt.status === "Confirmed" ||
                         apt.status === "In-Progress") && (
-                        <div className="flex flex-col gap-2 sm:flex-row">
-                          <input
-                            type="text"
-                            value={
-                              prescriptionDrafts[apt._id] ??
-                              apt.prescription ??
-                              ""
-                            }
-                            onChange={(e) =>
-                              setPrescriptionDrafts((prev) => ({
-                                ...prev,
-                                [apt._id]: e.target.value,
-                              }))
-                            }
-                            placeholder="Add prescription or consultation note"
-                            className="min-w-0 flex-1 rounded-lg border border-black/[0.1] bg-[#F7F7F5] px-3 py-2 text-[13px] outline-none focus:border-[#1256D8] focus:bg-white dark:border-white/[0.1] dark:bg-slate-900"
-                          />
-                          <div className="flex shrink-0 gap-2">
+                        <div className="space-y-2">
+                          <div className="grid gap-2 sm:grid-cols-2">
+                            <input
+                              type="text"
+                              value={
+                                prescriptionDrafts[apt._id] ??
+                                apt.prescription ??
+                                ""
+                              }
+                              onChange={(e) =>
+                                setPrescriptionDrafts((prev) => ({
+                                  ...prev,
+                                  [apt._id]: e.target.value,
+                                }))
+                              }
+                              placeholder="Digital prescription or advice..."
+                              className="min-w-0 rounded-lg border border-black/[0.1] bg-[#F7F7F5] px-3 py-2 text-[13px] outline-none focus:border-[#1256D8] focus:bg-white dark:border-white/[0.1] dark:bg-slate-900"
+                            />
+                            <input
+                              type="url"
+                              value={
+                                notesUrlDrafts[apt._id] ??
+                                apt.consultationNotesUrl ??
+                                ""
+                              }
+                              onChange={(e) =>
+                                setNotesUrlDrafts((prev) => ({
+                                  ...prev,
+                                  [apt._id]: e.target.value,
+                                }))
+                              }
+                              placeholder="Consultation notes URL (https://...)"
+                              className="min-w-0 rounded-lg border border-black/[0.1] bg-[#F7F7F5] px-3 py-2 text-[13px] outline-none focus:border-[#1256D8] focus:bg-white dark:border-white/[0.1] dark:bg-slate-900"
+                            />
+                          </div>
+                          <div className="flex flex-wrap justify-end gap-2">
                             {apt.status === "Confirmed" && (
                               <button
                                 type="button"

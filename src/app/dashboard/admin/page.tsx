@@ -236,18 +236,26 @@ export default function AdminDashboardPage() {
 
   const handleVerifyOperator = async (
     id: string,
-    verificationStatus: "approved" | "rejected" | "suspended"
+    verificationStatus: "approved" | "rejected" | "suspended",
+    isVerifiedOverride?: boolean
   ) => {
     try {
       await apiFetch(`/admin/operators/${id}/verify`, {
         method: "PATCH",
         body: JSON.stringify({
           verificationStatus,
-          isVerified: verificationStatus === "approved",
+          isVerified:
+            isVerifiedOverride !== undefined
+              ? isVerifiedOverride
+              : verificationStatus === "approved",
         }),
       });
-      toast.success(`Operator status set to ${verificationStatus}`);
-      loadAdminData();
+      toast.success(
+        isVerifiedOverride !== undefined
+          ? `Verification badge ${isVerifiedOverride ? "enabled" : "removed"}`
+          : `Operator status set to ${verificationStatus}`
+      );
+      loadAdminData(true);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Update failed");
     }
@@ -476,6 +484,32 @@ export default function AdminDashboardPage() {
               </div>
 
               <div className="flex shrink-0 flex-wrap gap-2">
+                {op.licenseDocumentUrl && (
+                  <a
+                    href={op.licenseDocumentUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white px-3 text-[12px] font-medium text-[#0D0D0D] hover:border-[#1256D8] hover:text-[#1256D8]"
+                  >
+                    View License
+                  </a>
+                )}
+                {op.verificationStatus === "approved" && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleVerifyOperator(op._id, "approved", !op.isVerified)
+                    }
+                    className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-[12px] font-medium transition ${
+                      op.isVerified
+                        ? "border-[#1256D8]/30 bg-[#EDF2FC] text-[#1256D8] hover:bg-[#DFE9FB]"
+                        : "border-black/[0.1] bg-white text-[#52534E] hover:border-[#1256D8] hover:text-[#1256D8]"
+                    }`}
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    {op.isVerified ? "Badge On" : "Badge Off"}
+                  </button>
+                )}
                 {op.verificationStatus !== "approved" && (
                   <button
                     type="button"
@@ -484,6 +518,15 @@ export default function AdminDashboardPage() {
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                     Approve
+                  </button>
+                )}
+                {op.verificationStatus === "pending" && (
+                  <button
+                    type="button"
+                    onClick={() => handleVerifyOperator(op._id, "rejected")}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white px-3 text-[12px] font-medium text-[#52534E] hover:bg-[#F7F7F5]"
+                  >
+                    Reject
                   </button>
                 )}
                 {op.verificationStatus !== "suspended" && (
