@@ -1,168 +1,93 @@
 "use client";
 
+import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
+import { API_BASE_URL, TOKEN_STORAGE_KEY } from "@/lib/api";
 
-declare global {
-  interface Window {
-    google?: {
-      accounts: {
-        id: {
-          initialize: (config: {
-            client_id: string;
-            callback: (response: { credential?: string }) => void;
-            auto_select?: boolean;
-            cancel_on_tap_outside?: boolean;
-          }) => void;
-          renderButton: (
-            parent: HTMLElement,
-            options: {
-              theme?: "outline" | "filled_blue" | "filled_black";
-              size?: "large" | "medium" | "small";
-              text?: "signin_with" | "signup_with" | "continue_with" | "signin";
-              shape?: "rectangular" | "pill" | "circle" | "square";
-              width?: number;
-            }
-          ) => void;
-        };
-      };
-    };
-  }
+let handledCallback = false;
+
+function GoogleMark() {
+  return (
+    <svg className="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" aria-hidden>
+      <path
+        fill="#4285F4"
+        d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
+      />
+    </svg>
+  );
 }
 
-const GIS_SCRIPT_ID = "google-identity-services";
-
-// Module-level singleton so multiple mounted instances (desktop + mobile)
-// never call google.accounts.id.initialize() more than once.
-let initializedClientId: string | null = null;
-let latestCredentialHandler: ((credential: string) => void) | null = null;
+const ERROR_MESSAGES: Record<string, string> = {
+  not_configured: "Google Sign-In is not configured on the server yet.",
+  cancelled: "Google Sign-In was cancelled.",
+  account_suspended: "This account has been suspended.",
+  token_exchange_failed: "Could not complete Google authentication.",
+  missing_email: "Your Google account did not return an email address.",
+  oauth_failed: "Google Sign-In failed. Please try again.",
+};
 
 export function GoogleSignInButton({
   text = "continue_with",
 }: {
   text?: "signin_with" | "signup_with" | "continue_with";
 }) {
-  const { googleLogin } = useAuth();
+  const { refreshUser } = useAuth();
   const router = useRouter();
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [busy, setBusy] = useState(false);
-  const [scriptFailed, setScriptFailed] = useState(false);
-
-  const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
-
-  // Always point the singleton GIS callback to the latest handler
-  useEffect(() => {
-    latestCredentialHandler = async (credential: string) => {
-      setBusy(true);
-      try {
-        const user = await googleLogin(credential);
-        toast.success(`Welcome, ${user.name}!`);
-        router.push(`/dashboard/${user.role}`);
-      } catch (err) {
-        toast.error(
-          err instanceof Error ? err.message : "Google sign-in failed"
-        );
-      } finally {
-        setBusy(false);
-      }
-    };
-  }, [googleLogin, router]);
+  const [redirecting, setRedirecting] = useState(false);
 
   useEffect(() => {
-    if (!clientId || !containerRef.current) return;
-    let cancelled = false;
+    if (handledCallback || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("google_token");
+    const role = params.get("google_role") || "patient";
+    const err = params.get("google_error");
 
-    const renderBtn = () => {
-      const el = containerRef.current;
-      const gsi = window.google?.accounts?.id;
-      if (cancelled || !el || !gsi) return;
+    if (!token && !err) return;
+    handledCallback = true;
 
-      if (initializedClientId !== clientId) {
-        gsi.initialize({
-          client_id: clientId,
-          auto_select: false,
-          cancel_on_tap_outside: true,
-          callback: (response) => {
-            if (!response.credential) {
-              toast.error("Google sign-in did not return a credential");
-              return;
-            }
-            latestCredentialHandler?.(response.credential);
-          },
-        });
-        initializedClientId = clientId;
-      }
+    window.history.replaceState({}, "", window.location.pathname);
 
-      const measured = el.parentElement?.offsetWidth || el.offsetWidth || 320;
-      const width = Math.max(220, Math.min(360, Math.floor(measured)));
-      el.innerHTML = "";
-      gsi.renderButton(el, {
-        theme: "outline",
-        size: "large",
-        shape: "pill",
-        text,
-        width,
-      });
-    };
-
-    const scheduleRender = () => {
-      requestAnimationFrame(() => {
-        if (!cancelled) renderBtn();
-      });
-    };
-
-    if (window.google?.accounts?.id) {
-      scheduleRender();
-      return () => {
-        cancelled = true;
-      };
+    if (err) {
+      toast.error(ERROR_MESSAGES[err] || "Google Sign-In failed.");
+      return;
     }
 
-    const onLoad = () => {
-      setScriptFailed(false);
-      scheduleRender();
-    };
-    const onError = () => {
-      if (!cancelled) setScriptFailed(true);
-    };
-
-    let script = document.getElementById(
-      GIS_SCRIPT_ID
-    ) as HTMLScriptElement | null;
-
-    if (!script) {
-      script = document.createElement("script");
-      script.id = GIS_SCRIPT_ID;
-      script.src = "https://accounts.google.com/gsi/client";
-      script.async = true;
-      script.defer = true;
-      document.head.appendChild(script);
+    if (token) {
+      localStorage.setItem(TOKEN_STORAGE_KEY, token);
+      refreshUser().then(() => {
+        toast.success("Signed in with Google");
+        router.push(`/dashboard/${role}`);
+      });
     }
+  }, [refreshUser, router]);
 
-    script.addEventListener("load", onLoad);
-    script.addEventListener("error", onError);
+  const handleClick = () => {
+    setRedirecting(true);
+    const origin = encodeURIComponent(window.location.origin);
+    window.location.href = `${API_BASE_URL}/auth/google/start?origin=${origin}`;
+  };
 
-    // Fallback check in case the script already finished loading before listener attached
-    const timer = window.setInterval(() => {
-      if (window.google?.accounts?.id) {
-        window.clearInterval(timer);
-        scheduleRender();
-      }
-    }, 250);
-    const stopTimer = window.setTimeout(() => window.clearInterval(timer), 8000);
-
-    return () => {
-      cancelled = true;
-      script?.removeEventListener("load", onLoad);
-      script?.removeEventListener("error", onError);
-      window.clearInterval(timer);
-      window.clearTimeout(stopTimer);
-    };
-  }, [clientId, text]);
-
-  if (!clientId) return null;
+  const label =
+    text === "signup_with"
+      ? "Sign up with Google"
+      : text === "signin_with"
+        ? "Sign in with Google"
+        : "Continue with Google";
 
   return (
     <div className="mt-5">
@@ -174,20 +99,19 @@ export function GoogleSignInButton({
         <span className="h-px flex-1 bg-[#EFEFEB]" />
       </div>
 
-      <div
-        className={`mt-4 flex min-h-[44px] w-full items-center justify-center ${
-          busy ? "pointer-events-none opacity-60" : ""
-        }`}
+      <button
+        type="button"
+        disabled={redirecting}
+        onClick={handleClick}
+        className="mt-4 flex h-[44px] w-full items-center justify-center gap-2.5 rounded-full border border-[#E6E6E3] bg-white px-4 text-sm font-medium text-[#1F1F1F] transition hover:border-[#1256D8]/50 hover:bg-[#FAF9F7] disabled:opacity-60"
       >
-        {scriptFailed ? (
-          <p className="text-center text-xs text-[#7A7B75]">
-            Google Sign-In could not load. Please disable ad blockers or sign in
-            with email.
-          </p>
+        {redirecting ? (
+          <Loader2 className="h-4 w-4 animate-spin text-[#1256D8]" />
         ) : (
-          <div ref={containerRef} className="flex w-full justify-center" />
+          <GoogleMark />
         )}
-      </div>
+        <span>{redirecting ? "Opening Google..." : label}</span>
+      </button>
     </div>
   );
 }
