@@ -455,7 +455,8 @@ export default function PatientDashboardPage() {
                     Next consultation · {nextAppointment.status}
                   </p>
                   <h2 className="mt-1.5 truncate text-[18px] font-medium tracking-[-0.02em] text-[#0D0D0D] dark:text-white">
-                    {typeof nextAppointment.doctorId === "object"
+                    {nextAppointment.doctorId &&
+                    typeof nextAppointment.doctorId === "object"
                       ? nextAppointment.doctorId.name
                       : "Verified specialist"}
                   </h2>
@@ -775,7 +776,7 @@ export default function PatientDashboardPage() {
                     <div key={apt._id} className="flex items-center justify-between gap-3 p-4">
                       <div className="min-w-0">
                         <p className="truncate text-[14px] font-medium text-[#0D0D0D] dark:text-white">
-                          {typeof apt.doctorId === "object"
+                          {apt.doctorId && typeof apt.doctorId === "object"
                             ? apt.doctorId.name
                             : "Specialist"}
                         </p>
@@ -818,7 +819,7 @@ export default function PatientDashboardPage() {
                     {filteredPayments.map((apt) => (
                       <tr key={apt._id}>
                         <td className="px-5 py-3.5 font-medium text-[#0D0D0D] dark:text-white">
-                          {typeof apt.doctorId === "object"
+                          {apt.doctorId && typeof apt.doctorId === "object"
                             ? apt.doctorId.name
                             : "Specialist"}
                         </td>
