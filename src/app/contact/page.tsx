@@ -64,9 +64,9 @@ export default function ContactPage() {
                     <Phone className="h-4 w-4 shrink-0 text-[#1256D8]" />
                     <span>Emergency: 999 · Helpline: +880 9612-345678</span>
                   </div>
-                  <div className="flex items-center gap-3 rounded-xl border border-[#EFEFEB] bg-[#F7F7F5] p-3.5 dark:border-slate-700 dark:bg-slate-800/50">
+                  <div className="flex min-w-0 items-center gap-3 rounded-xl border border-[#EFEFEB] bg-[#F7F7F5] p-3.5 dark:border-slate-700 dark:bg-slate-800/50">
                     <Mail className="h-4 w-4 shrink-0 text-[#1256D8]" />
-                    <span>care@mediconnect.com.bd</span>
+                    <span className="min-w-0 break-all text-xs sm:text-sm">care@mediconnect.com.bd</span>
                   </div>
                   <div className="flex items-center gap-3 rounded-xl border border-[#EFEFEB] bg-[#F7F7F5] p-3.5 dark:border-slate-700 dark:bg-slate-800/50">
                     <MapPin className="h-4 w-4 shrink-0 text-[#1256D8]" />

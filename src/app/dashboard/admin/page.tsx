@@ -412,7 +412,7 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="grid gap-4 lg:grid-cols-12">
-            <div className="rounded-xl border border-black/[0.08] bg-white p-5 sm:p-6 lg:col-span-8 dark:border-white/[0.08] dark:bg-[#141923]">
+            <div className="min-w-0 rounded-xl border border-black/[0.08] bg-white p-5 sm:p-6 lg:col-span-8 dark:border-white/[0.08] dark:bg-[#141923]">
               <h2 className="text-[14px] font-medium text-[#0D0D0D] dark:text-white">
                 Bookings by specialty
               </h2>

@@ -161,7 +161,7 @@ export function SiteHeader() {
           <b>MediConnect</b>
         </Link>
 
-        <nav aria-label="Main">
+        <nav className="hidden lg:block" aria-label="Main">
           <div className="mc-nav-links">
             {(Object.keys(MENUS) as MenuKey[]).map((name) => (
               <button
