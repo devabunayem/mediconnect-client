@@ -161,6 +161,12 @@ export default function PatientDashboardPage() {
         router.push(`/dashboard/${user.role}`);
       } else {
         loadData();
+        const interval = window.setInterval(() => {
+          if (document.visibilityState === "visible") {
+            loadData();
+          }
+        }, 15000);
+        return () => window.clearInterval(interval);
       }
     }
   }, [user, loading, router, loadData]);

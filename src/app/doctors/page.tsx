@@ -194,7 +194,7 @@ function DoctorsCatalogContent() {
                   setPage(1);
                   setSearch(e.target.value);
                 }}
-                placeholder="Search doctor, specialty, clinic..."
+                placeholder="Search doctor, specialty, or condition (e.g. migraine)..."
                 className="w-full min-w-0 bg-transparent text-[13.5px] font-medium text-[#0D0D0D] placeholder:font-normal placeholder:text-[#8D8E88] outline-none dark:text-white"
               />
               {search && (

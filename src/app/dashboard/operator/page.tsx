@@ -125,6 +125,12 @@ export default function OperatorDashboardPage() {
         router.push(`/dashboard/${user.role}`);
       } else {
         loadOperatorData(user._id);
+        const interval = window.setInterval(() => {
+          if (document.visibilityState === "visible") {
+            loadOperatorData(user._id);
+          }
+        }, 15000);
+        return () => window.clearInterval(interval);
       }
     }
   }, [user, loading, router, loadOperatorData]);

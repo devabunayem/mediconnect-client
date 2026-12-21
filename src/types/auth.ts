@@ -19,6 +19,7 @@ export interface AuthUser {
   consultationFee?: number;
   experienceYears?: number;
   qualifications?: string;
+  conditions?: string[];
   licenseNumber?: string;
   licenseDocumentUrl?: string;
   verificationStatus: VerificationStatus;
@@ -37,6 +38,7 @@ export interface Department {
   slug: string;
   description: string;
   icon?: string;
+  isActive?: boolean;
 }
 
 export interface Slot {
