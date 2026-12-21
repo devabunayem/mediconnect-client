@@ -238,8 +238,17 @@ export function SiteHeader() {
                 onClick={() => setUserMenuOpen((prev) => !prev)}
                 aria-expanded={userMenuOpen}
               >
-                <span className="mc-user-avatar">
-                  {user.name.charAt(0).toUpperCase()}
+                <span className="mc-user-avatar overflow-hidden">
+                  {user.profileImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={user.profileImage}
+                      alt={user.name}
+                      className="h-full w-full rounded-full object-cover"
+                    />
+                  ) : (
+                    user.name.charAt(0).toUpperCase()
+                  )}
                 </span>
                 <span className="mc-user-name">{user.name}</span>
                 <span className="mc-user-role-badge">{user.role}</span>

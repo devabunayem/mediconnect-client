@@ -80,6 +80,7 @@ export function AuthSplitShowcase({
   const [regName, setRegName] = useState("");
   const [regEmail, setRegEmail] = useState("");
   const [regPassword, setRegPassword] = useState("");
+  const [regImage, setRegImage] = useState("");
   const [showRegPw, setShowRegPw] = useState(false);
   const [role, setRole] = useState<"patient" | "operator">("patient");
   const [operatorType, setOperatorType] = useState<"doctor" | "clinic">("doctor");
@@ -136,6 +137,7 @@ export function AuthSplitShowcase({
         email: regEmail,
         password: regPassword,
         role,
+        ...(regImage.trim() ? { profileImage: regImage.trim() } : {}),
       };
       if (role === "operator") {
         payload.operatorType = operatorType;
@@ -386,6 +388,20 @@ export function AuthSplitShowcase({
                   )}
                 </button>
               </div>
+            </div>
+
+            <div>
+              <label className="text-xs font-medium text-[#2B2C28]">
+                Profile Image URL{" "}
+                <span className="font-normal text-[#8A8B85]">(optional)</span>
+              </label>
+              <input
+                type="url"
+                value={regImage}
+                onChange={(e) => setRegImage(e.target.value)}
+                placeholder="https://i.ibb.co/..."
+                className="mt-1 w-full rounded-xl border border-[#E6E6E3] bg-white px-3.5 py-2.5 text-sm text-[#0D0D0D] outline-none transition focus:border-[#1256D8] focus:ring-4 focus:ring-[#1256D8]/[0.06]"
+              />
             </div>
 
             {/* Smooth height expand/collapse for Doctor / Clinic fields */}

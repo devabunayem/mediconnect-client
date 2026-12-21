@@ -266,8 +266,22 @@ function Header() {
                 onClick={() => setUserMenuOpen((prev) => !prev)}
                 aria-expanded={userMenuOpen}
               >
-                <span className="user-avatar">
-                  {user.name.charAt(0).toUpperCase()}
+                <span className="user-avatar overflow-hidden">
+                  {user.profileImage ? (
+                    <img
+                      src={user.profileImage}
+                      alt={user.name}
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        borderRadius: "9999px",
+                        display: "block",
+                      }}
+                    />
+                  ) : (
+                    user.name.charAt(0).toUpperCase()
+                  )}
                 </span>
                 <span className="user-name">{user.name}</span>
                 <span className="user-role-badge">{user.role}</span>
