@@ -187,7 +187,7 @@ export default function ContactPage() {
                 </p>
               </div>
               <a
-                href="https://www.openstreetmap.org/?mlat=23.7925&mlon=90.4078#map=15/23.7925/90.4078"
+                href="https://maps.google.com/?q=Gulshan-2,+Dhaka+1212,+Bangladesh"
                 target="_blank"
                 rel="noreferrer"
                 className="text-xs font-medium text-[#1256D8] hover:underline"
@@ -198,7 +198,7 @@ export default function ContactPage() {
             <div className="relative h-[320px] w-full bg-[#F7F7F5]">
               <iframe
                 title="MediConnect Care Hub location map in Gulshan-2, Dhaka"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=90.392%2C23.782%2C90.424%2C23.803&layer=mapnik&marker=23.7925%2C90.4078"
+                src="https://maps.google.com/maps?q=Gulshan-2,%20Dhaka%201212,%20Bangladesh&t=&z=14&ie=UTF8&iwloc=&output=embed"
                 className="h-full w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
