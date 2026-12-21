@@ -7,7 +7,7 @@ const AUTH_ROUTES = new Set(["/login", "/register"]);
 
 export function ConditionalFooter() {
   const pathname = usePathname();
-  if (AUTH_ROUTES.has(pathname)) return null;
+  if (AUTH_ROUTES.has(pathname) || pathname.startsWith("/dashboard")) return null;
   return <Footer />;
 }
 
