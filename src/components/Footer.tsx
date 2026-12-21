@@ -228,6 +228,18 @@ export function Footer() {
                 </ul>
               </div>
             </div>
+
+            <div className="mt-8 border-t border-[#EFEFEB] pt-4 dark:border-slate-800">
+              <p className="text-[11.5px] leading-relaxed text-[#7A7B75] dark:text-slate-400">
+                Medical notice: MediConnect supports appointment scheduling and
+                general triage guidance only and does not replace emergency or
+                in-person physician care. For medical emergencies, call{" "}
+                <strong className="font-semibold text-[#0D0D0D] dark:text-white">
+                  999
+                </strong>{" "}
+                immediately.
+              </p>
+            </div>
           </div>
         </div>
       </div>

@@ -665,11 +665,9 @@ function DoctorsCatalogContent() {
                       </h2>
                     </Link>
 
-                    {doc.qualifications && (
-                      <p className="mt-1 line-clamp-1 text-[13px] font-medium text-[#4A4B47] dark:text-slate-300">
-                        {doc.qualifications}
-                      </p>
-                    )}
+                    <p className="mt-1 min-h-[20px] line-clamp-1 text-[13px] font-medium text-[#4A4B47] dark:text-slate-300">
+                      {doc.qualifications || "Verified Medical Specialist"}
+                    </p>
 
                     <div className="mt-4 space-y-2 border-t border-[#F2F2EE] pt-3.5 text-[12.5px] text-[#61625E] dark:border-slate-800 dark:text-slate-400">
                       <div className="flex items-center gap-2">
@@ -702,11 +700,10 @@ function DoctorsCatalogContent() {
                       </div>
                     </div>
 
-                    {doc.bio && (
-                      <p className="mt-3 line-clamp-2 text-[13px] leading-relaxed text-[#61625E] dark:text-slate-400">
-                        {doc.bio}
-                      </p>
-                    )}
+                    <p className="mt-3 min-h-[42px] line-clamp-2 text-[13px] leading-relaxed text-[#61625E] dark:text-slate-400">
+                      {doc.bio ||
+                        "Experienced specialist offering online and in-person consultations."}
+                    </p>
                   </div>
 
                   {/* Card Footer: Fee & Action */}
