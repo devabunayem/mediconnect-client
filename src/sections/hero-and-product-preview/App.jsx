@@ -419,8 +419,22 @@ function Header() {
                 {user ? (
                   <>
                     <div className="hero-mobile-user">
-                      <span className="hero-mobile-avatar">
-                        {user.name.charAt(0).toUpperCase()}
+                      <span className="hero-mobile-avatar overflow-hidden">
+                        {user.profileImage ? (
+                          <img
+                            src={user.profileImage}
+                            alt={user.name}
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              objectFit: "cover",
+                              borderRadius: "9999px",
+                              display: "block",
+                            }}
+                          />
+                        ) : (
+                          user.name.charAt(0).toUpperCase()
+                        )}
                       </span>
                       <div>
                         <b>{user.name}</b>

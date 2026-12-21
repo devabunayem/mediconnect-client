@@ -231,7 +231,7 @@ export function SiteHeader() {
 
         <div className="mc-nav-actions">
           {user ? (
-            <div className="mc-user-menu-wrap hidden lg:block">
+            <div className="mc-user-menu-wrap hidden md:block">
               <button
                 type="button"
                 className="mc-pill mc-glass mc-user-trigger"
@@ -308,8 +308,32 @@ export function SiteHeader() {
       </div>
 
       {mobileOpen && (
-        <div className="mx-4 mt-2 rounded-2xl border border-white/20 bg-white p-4 text-[#0D0D0D] shadow-xl lg:hidden">
+        <div className="relative z-[99999] mx-4 mt-2 rounded-2xl border border-white/20 bg-white p-4 text-[#0D0D0D] shadow-xl lg:hidden">
           <div className="flex flex-col gap-2.5 text-sm font-medium">
+            {user && (
+              <div className="flex items-center gap-2.5 rounded-xl bg-[#FAF9F7] p-2.5 md:hidden">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1256D8] text-xs font-semibold text-white">
+                  {user.profileImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={user.profileImage}
+                      alt={user.name}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    user.name.charAt(0).toUpperCase()
+                  )}
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-[13px] font-semibold text-[#0D0D0D]">
+                    {user.name}
+                  </p>
+                  <p className="text-[11px] capitalize text-[#61625E]">
+                    {user.role}
+                  </p>
+                </div>
+              </div>
+            )}
             <Link href="/" onClick={() => setMobileOpen(false)}>
               Home
             </Link>
