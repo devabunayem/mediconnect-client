@@ -42,7 +42,10 @@ function PaymentSuccessContent() {
 
   useEffect(() => {
     let active = true;
-    async function verify() {
+    let timer: number | undefined;
+    const MAX_ATTEMPTS = 8;
+
+    async function checkWebhookStatus(attempt = 0) {
       if (!sessionId) {
         setStatus("error");
         setErrorMsg("Missing Stripe session ID in callback URL.");
@@ -52,24 +55,34 @@ function PaymentSuccessContent() {
         const res = await apiFetch<{
           success: boolean;
           paid: boolean;
+          pendingWebhook?: boolean;
           payment: VerifiedPaymentResult["payment"];
           appointment: Appointment;
         }>(`/payments/verify-session/${encodeURIComponent(sessionId)}`);
         if (!active) return;
         setResult(res);
-        setStatus(res.paid ? "paid" : "error");
-        if (!res.paid) {
-          setErrorMsg("Payment has not been completed yet.");
+        if (res.paid) {
+          setStatus("paid");
+          return;
         }
+        if (res.pendingWebhook && attempt < MAX_ATTEMPTS) {
+          timer = window.setTimeout(() => checkWebhookStatus(attempt + 1), 1500);
+          return;
+        }
+        setStatus("error");
+        setErrorMsg(
+          "Waiting for Stripe webhook confirmation. Please check your dashboard shortly."
+        );
       } catch (err) {
         if (!active) return;
         setStatus("error");
         setErrorMsg(err instanceof Error ? err.message : "Payment verification failed");
       }
     }
-    verify();
+    checkWebhookStatus();
     return () => {
       active = false;
+      if (timer) window.clearTimeout(timer);
     };
   }, [sessionId]);
 
