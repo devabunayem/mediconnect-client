@@ -137,7 +137,7 @@ export default function ProfilePage() {
         subtitle={user.email}
       />
 
-      <section className="mx-auto w-full max-w-[860px] flex-1 px-4 py-12 sm:px-6">
+      <section className="mx-auto w-full max-w-[860px] flex-1 px-4 pb-24 pt-12 sm:px-6">
         <div className="mc-bento-shell">
           <form onSubmit={handleSubmit} className="mc-bento-card space-y-5 p-7 sm:p-8">
             <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#939390]">

@@ -62,11 +62,12 @@ export function FloatingAiChat() {
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
-  // Hide floating widget on the dedicated full AI workspace and auth pages
+  // Hide floating widget on the dedicated full AI workspace, auth pages, and dashboards
   if (
     pathname === "/ai-assistant" ||
     pathname === "/login" ||
-    pathname === "/register"
+    pathname === "/register" ||
+    pathname.startsWith("/dashboard")
   ) {
     return null;
   }

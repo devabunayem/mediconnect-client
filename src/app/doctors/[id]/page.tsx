@@ -693,7 +693,7 @@ function DoctorDetailContent() {
                   className="grid divide-y divide-[#EFEFEB] lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-slate-800"
                 >
                 {/* Pane 1: Doctor Summary, Patient Meet Mode Choice & Metadata */}
-                <div className="p-6 lg:col-span-4">
+                <div className="min-w-0 p-4 sm:p-6 lg:col-span-4">
                   <div className="flex items-center gap-3">
                     <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-[#1256D8]">
                       {doctor.profileImage ? (
@@ -809,7 +809,7 @@ function DoctorDetailContent() {
                 </div>
 
                 {/* Pane 2: Interactive Cal.com Monthly Calendar */}
-                <div className="p-6 lg:col-span-5">
+                <div className="min-w-0 p-4 sm:p-6 lg:col-span-5">
                   <div className="flex items-center justify-between">
                     <h3 className="text-base font-medium text-[#0D0D0D] dark:text-white">
                       {monthHeading}
@@ -821,7 +821,7 @@ function DoctorDetailContent() {
                           setViewYearMonth((prev) => shiftYearMonth(prev, -1))
                         }
                         aria-label="Previous month"
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E6E6E3] bg-[#FAF9F7] text-[#4A4B47] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E6E6E3] bg-[#FAF9F7] text-[#4A4B47] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
                       >
                         <ChevronLeft className="h-4 w-4" />
                       </button>
@@ -831,7 +831,7 @@ function DoctorDetailContent() {
                           setViewYearMonth((prev) => shiftYearMonth(prev, 1))
                         }
                         aria-label="Next month"
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E6E6E3] bg-[#FAF9F7] text-[#4A4B47] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E6E6E3] bg-[#FAF9F7] text-[#4A4B47] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
                       >
                         <ChevronRight className="h-4 w-4" />
                       </button>
@@ -839,11 +839,11 @@ function DoctorDetailContent() {
                   </div>
 
                   {/* Weekday Labels */}
-                  <div className="mt-5 grid grid-cols-7 gap-1.5 text-center">
+                  <div className="mt-5 grid grid-cols-7 gap-1 text-center sm:gap-1.5">
                     {WEEKDAYS.map((day) => (
                       <div
                         key={day}
-                        className="py-1 font-mono text-[10px] font-semibold tracking-[0.1em] text-[#939390]"
+                        className="py-1 font-mono text-[10px] font-semibold tracking-[0.06em] text-[#939390] sm:tracking-[0.1em]"
                       >
                         {day}
                       </div>
@@ -851,7 +851,7 @@ function DoctorDetailContent() {
                   </div>
 
                   {/* Day Tiles */}
-                  <div className="mt-2 grid grid-cols-7 gap-1.5">
+                  <div className="mt-2 grid grid-cols-7 gap-1 sm:gap-1.5">
                     {calendarCells.map((cell, idx) => {
                       if (!cell) {
                         return <div key={`empty-${idx}`} className="aspect-square" />;
@@ -918,7 +918,7 @@ function DoctorDetailContent() {
                 </div>
 
                 {/* Pane 3: Available & Unavailable Time Slots for Selected Date */}
-                <div className="flex flex-col justify-between bg-[#FCFBF9] p-6 lg:col-span-3 dark:bg-slate-900/40">
+                <div className="flex min-w-0 flex-col justify-between bg-[#FCFBF9] p-4 sm:p-6 lg:col-span-3 dark:bg-slate-900/40">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-sm font-medium text-[#0D0D0D] dark:text-white">
@@ -937,7 +937,7 @@ function DoctorDetailContent() {
                               key={fmt.label}
                               type="button"
                               onClick={() => setUse24h(fmt.val)}
-                              className={`relative z-10 rounded-md px-2.5 py-0.5 transition-colors ${
+                              className={`relative z-10 rounded-md px-3 py-1.5 transition-colors ${
                                 active
                                   ? "text-white dark:text-[#0D0D0D]"
                                   : "text-[#61625E] hover:text-[#0D0D0D]"

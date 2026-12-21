@@ -186,7 +186,7 @@ export function AuthSplitShowcase({
                       setLoginPassword(acc.password);
                       toast.success(`${acc.label} demo credentials filled`);
                     }}
-                    className={`rounded-xl border px-2 py-2 text-center text-[11.5px] font-medium transition ${
+                    className={`min-h-[38px] rounded-xl border px-2 py-2 text-center text-[11.5px] font-medium transition ${
                       selected
                         ? "border-[#1256D8] bg-[#1256D8]/[0.06] text-[#1256D8]"
                         : "border-[#E6E6E3] bg-white text-[#2B2C28] hover:border-[#1256D8]/50 hover:text-[#1256D8]"
@@ -228,7 +228,7 @@ export function AuthSplitShowcase({
                   required
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
-                  placeholder="Enter your password"
+                  placeholder="Password"
                   className="w-full rounded-xl border border-[#E6E6E3] bg-white py-2.5 pl-10 pr-10 text-sm text-[#0D0D0D] outline-none transition focus:border-[#1256D8] focus:ring-4 focus:ring-[#1256D8]/[0.06]"
                 />
                 <button
@@ -302,7 +302,7 @@ export function AuthSplitShowcase({
                     key={item.id}
                     type="button"
                     onClick={() => setRole(item.id)}
-                    className={`relative z-10 rounded-lg py-2 text-xs font-semibold transition-colors ${
+                    className={`relative z-10 min-h-[38px] rounded-lg py-2 text-xs font-semibold transition-colors ${
                       active
                         ? "text-[#0D0D0D]"
                         : "text-[#5F605B] hover:text-[#0D0D0D]"

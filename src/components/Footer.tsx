@@ -123,10 +123,10 @@ export function Footer() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label="X (formerly Twitter)"
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E6E6E3] bg-[#FAF9F7] text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E6E6E3] bg-[#FAF9F7] text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-slate-800 dark:bg-slate-900 dark:text-white"
                     >
                       <svg
-                        className="h-3 w-3 fill-current"
+                        className="h-3.5 w-3.5 fill-current"
                         viewBox="0 0 24 24"
                         aria-hidden="true"
                       >
@@ -138,7 +138,7 @@ export function Footer() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label="LinkedIn"
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E6E6E3] bg-[#FAF9F7] text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E6E6E3] bg-[#FAF9F7] text-[#0D0D0D] transition hover:border-[#1256D8] hover:text-[#1256D8] dark:border-slate-800 dark:bg-slate-900 dark:text-white"
                     >
                       <svg
                         className="h-3 w-3 fill-current"

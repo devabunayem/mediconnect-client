@@ -421,34 +421,36 @@ export default function AdminDashboardPage() {
                   No booking distribution data yet
                 </p>
               ) : (
-                <div className="mt-4 h-[240px]">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={analytics?.topSpecialties || []}>
-                      <CartesianGrid
-                        strokeDasharray="3 3"
-                        vertical={false}
-                        stroke="rgba(13,13,13,0.06)"
-                      />
-                      <XAxis
-                        dataKey="department"
-                        tick={{ fontSize: 11, fill: "#7A7B75" }}
-                        axisLine={false}
-                        tickLine={false}
-                      />
-                      <YAxis
-                        tick={{ fontSize: 11, fill: "#7A7B75" }}
-                        axisLine={false}
-                        tickLine={false}
-                      />
-                      <Tooltip />
-                      <Bar
-                        dataKey="appointments"
-                        fill="#1256D8"
-                        radius={[6, 6, 0, 0]}
-                        maxBarSize={44}
-                      />
-                    </BarChart>
-                  </ResponsiveContainer>
+                <div className="mt-4 overflow-x-auto pb-1">
+                  <div className="h-[240px] min-w-[380px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={analytics?.topSpecialties || []}>
+                        <CartesianGrid
+                          strokeDasharray="3 3"
+                          vertical={false}
+                          stroke="rgba(13,13,13,0.06)"
+                        />
+                        <XAxis
+                          dataKey="department"
+                          tick={{ fontSize: 11, fill: "#7A7B75" }}
+                          axisLine={false}
+                          tickLine={false}
+                        />
+                        <YAxis
+                          tick={{ fontSize: 11, fill: "#7A7B75" }}
+                          axisLine={false}
+                          tickLine={false}
+                        />
+                        <Tooltip />
+                        <Bar
+                          dataKey="appointments"
+                          fill="#1256D8"
+                          radius={[6, 6, 0, 0]}
+                          maxBarSize={44}
+                        />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
                 </div>
               )}
             </div>

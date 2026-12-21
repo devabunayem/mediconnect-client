@@ -42,11 +42,11 @@ export default function ContactPage() {
         subtitle="Questions about specialist bookings, operator verification, or payments? Submit a support ticket directly."
       />
 
-      <section className="mx-auto w-full max-w-[1160px] flex-1 space-y-6 px-4 py-14 sm:px-6 lg:px-8">
+      <section className="mx-auto w-full max-w-[1160px] flex-1 space-y-6 px-4 pb-24 pt-14 sm:px-6 lg:px-8">
         <div className="mc-bento-shell">
           <div className="grid gap-2 lg:grid-cols-12">
             {/* Left Info Card */}
-            <div className="mc-bento-card flex flex-col justify-between p-7 lg:col-span-5">
+            <div className="mc-bento-card flex min-w-0 flex-col justify-between p-5 sm:p-7 lg:col-span-5">
               <div>
                 <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#939390]">
                   DIRECT CHANNELS
@@ -83,7 +83,7 @@ export default function ContactPage() {
             {/* Right Form Card */}
             <form
               onSubmit={handleSubmit}
-              className="mc-bento-card space-y-4 p-7 lg:col-span-7"
+              className="mc-bento-card min-w-0 space-y-4 p-5 sm:p-7 lg:col-span-7"
             >
               <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#939390]">
                 SUBMIT A TICKET

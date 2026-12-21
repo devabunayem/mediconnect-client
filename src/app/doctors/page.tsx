@@ -501,16 +501,16 @@ function DoctorsCatalogContent() {
             )}
           </AnimatePresence>
 
-          {/* Single-Line Scrollable Specialty Chips + Live Count */}
-          <div className="mt-3.5 flex items-center justify-between gap-3 border-t border-[#EFEFEB] pt-3.5 dark:border-slate-800">
-            <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {/* Specialty Chips + Live Count */}
+          <div className="mt-3.5 flex flex-col gap-2.5 border-t border-[#EFEFEB] pt-3.5 md:flex-row md:items-center md:justify-between dark:border-slate-800">
+            <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] md:flex-wrap md:overflow-visible [&::-webkit-scrollbar]:hidden">
               <button
                 type="button"
                 onClick={() => {
                   setPage(1);
                   setSelectedDepartments([]);
                 }}
-                className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                className={`shrink-0 rounded-full border px-3.5 py-2 text-xs font-medium transition ${
                   selectedDepartments.length === 0
                     ? "border-[#0D0D0D] bg-[#0D0D0D] text-white dark:border-white dark:bg-white dark:text-[#0D0D0D]"
                     : "border-[#E6E6E3] bg-[#F7F7F5] text-[#61625E] hover:border-[#1256D8] hover:text-[#1256D8]"
@@ -526,7 +526,7 @@ function DoctorsCatalogContent() {
                     key={dept._id}
                     type="button"
                     onClick={() => toggleDepartment(dept.name)}
-                    className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                    className={`shrink-0 rounded-full border px-3.5 py-2 text-xs font-medium transition ${
                       isActive
                         ? "border-[#1256D8] bg-[#1256D8] text-white shadow-[0_4px_12px_rgba(18,86,216,0.2)]"
                         : "border-[#E6E6E3] bg-white text-[#4A4B47] hover:border-[#1256D8]/60 hover:text-[#1256D8] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
