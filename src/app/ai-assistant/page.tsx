@@ -20,7 +20,6 @@ import {
   type ChatMessage,
   type ChatModel,
 } from "@/components/ui/chat-composer";
-import { ParticleField } from "@/components/ui/particle-field";
 import { apiFetch } from "@/lib/api";
 import type { AuthUser } from "@/types/auth";
 
@@ -375,8 +374,6 @@ export default function AiAssistantPage() {
       />
 
       <section className="relative flex flex-1 flex-col overflow-hidden bg-[#FAF9F7] px-3 py-6 sm:px-6 sm:py-10 lg:px-8 dark:bg-[#0B0D12]">
-        <ParticleField count={40} colorRgb="18, 86, 216" linkDistance={120} />
-
         <div className="relative z-10 mx-auto flex w-full max-w-[980px] flex-1 flex-col">
           <ChatComposer
             controlledMessages={messages}
