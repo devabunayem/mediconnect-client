@@ -790,11 +790,12 @@ export default function AdminDashboardPage() {
             </table>
           </div>
         </div>
-      ) : filteredTx.length === 0 ? (
+      ) : tab === "transactions" ? (
+        filteredTx.length === 0 ? (
         <div className="rounded-xl border border-black/[0.08] bg-white p-12 text-center text-[13px] text-[#7A7B75] dark:border-white/[0.08] dark:bg-[#141923]">
           No transactions recorded yet
         </div>
-      ) : (
+        ) : (
         <div className="overflow-hidden rounded-xl border border-black/[0.08] bg-white dark:border-white/[0.08] dark:bg-[#141923]">
           <div className="divide-y divide-black/[0.06] md:hidden dark:divide-white/[0.06]">
             {filteredTx.map((tx) => (
@@ -873,7 +874,8 @@ export default function AdminDashboardPage() {
             </tbody>
           </table>
         </div>
-      )}
+        )
+      ) : null}
 
       {tab === "bookings" && (
         <div className="space-y-4">
